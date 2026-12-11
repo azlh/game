@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>拼音动物园 · 跟小动物学拼音</title>
+<meta name="description" content="点一点左边的小动物，听它怎么叫，看它大写怎么写，学会拼音 a o e。" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='24'>🦆</text></svg>" />
+<link rel="preconnect" href="https://miaoda.feishu.cn" />
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=ZCOOL+KuaiLe&family=Baloo+2:wght@600;800&display=swap" />
+<style>
+/* ===================== 基础 ===================== */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --ink:#4b3a2f;
+  --pink:#ff9fb6;  --pink-2:#ffeaf0;
+  --blue:#7fd0f6;  --blue-2:#e2f5ff;
+  --yellow:#ffd166;--yellow-2:#fff4d6;
+  --green:#96e29a; --green-2:#e7fae6;
+  --purple:#c3b0ff;--purple-2:#f0eaff;
+  --orange:#ffb27a;--orange-2:#fff0e0;
+  --mint:#8fe4d4;  --mint-2:#e3fbf7;
+  --ui:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,sans-serif;
+  --fun:'ZCOOL KuaiLe','PingFang SC',"Microsoft YaHei",sans-serif;
+  --num:'Baloo 2',"Trebuchet MS",var(--fun);
+}
+html,body{margin:0;padding:0}
+body{
+  font-family:var(--fun);
+  color:var(--ink);
+  min-height:100vh;
+  background:
+    radial-gradient(circle at 10% 4%, #fff3d6 0%, transparent 42%),
+    radial-gradient(circle at 92% 0%, #ffe2ee 0%, transparent 40%),
+    radial-gradient(circle at 50% 108%, #d9f2ff 0%, transparent 60%),
+    #fdf7ea;
+  padding-bottom:28px;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:radial-gradient(#ffd9e4 2px,transparent 2px),radial-gradient(#cfeaff 2px,transparent 2px);
+  background-size:48px 48px,48px 48px;
+  background-position:0 0,24px 24px;
+  opacity:.45;
+}
+.blob{position:fixed;border-radius:50%;filter:blur(46px);opacity:.5;z-index:0;pointer-events:none}
+.blob.b1{width:260px;height:260px;background:#ffe0a8;left:-80px;top:40%}
+.blob.b2{width:300px;height:300px;background:#ffd3e2;right:-120px;top:18%}
+.blob.b3{width:220px;height:220px;background:#c9ecff;left:38%;bottom:-90px}
+
+/* ===================== 顶栏 ===================== */
+.topbar{
+  position:sticky;top:0;z-index:20;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  max-width:1480px;margin:0 auto;padding:12px 16px;
+  backdrop-filter:blur(8px);
+}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{
+  width:54px;height:54px;flex:0 0 54px;display:grid;place-items:center;font-size:28px;
+  background:#fff;border:3px solid var(--ink);border-radius:18px;
+  box-shadow:0 5px 0 var(--ink);transform:rotate(-4deg);
+}
+.brand h1{margin:0;font-size:26px;letter-spacing:2px;line-height:1.1;white-space:nowrap}
+.brand p{margin:3px 0 0;font-family:var(--ui);font-size:12px;color:#8a7462;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sound-toggle{
+  font-family:var(--fun);font-size:14px;color:var(--ink);cursor:pointer;
+  padding:9px 16px;border:3px solid var(--ink);border-radius:999px;background:#fff;
+  box-shadow:0 4px 0 var(--ink);white-space:nowrap;transition:transform .12s,box-shadow .12s,background .2s;
+}
+.sound-toggle:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--ink)}
+.sound-toggle:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.sound-toggle[aria-pressed="false"]{background:#ffe3e3;color:#b4555a}
+
+/* ===================== 布局 ===================== */
+.layout{
+  position:relative;z-index:1;
+  max-width:1480px;margin:0 auto;padding:0 16px 24px;
+  display:grid;grid-template-columns:minmax(0,1fr) 430px;gap:18px;align-items:start;
+}
+.card{
+  background:#fff;border:3px solid var(--ink);border-radius:28px;
+  box-shadow:0 7px 0 var(--ink),0 16px 30px rgba(75,58,47,.10);
+}
+
+/* ===================== 左：拼音表 ===================== */
+.panel{padding:14px 0 18px;overflow:hidden}
+.panel-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:0 18px 12px;flex-wrap:wrap}
+.panel-top h2{margin:0;font-size:20px;letter-spacing:1px}
+.panel-top span{font-family:var(--ui);font-size:12px;color:#a08f80}
+.table{display:grid;grid-template-columns:.9fr 1.25fr 1.25fr;gap:10px;padding:0 14px}
+.col{display:flex;flex-direction:column;gap:8px;min-width:0}
+.col-head{
+  display:flex;align-items:center;gap:6px;font-size:14px;font-family:var(--ui);font-weight:700;
+  color:#6b5445;padding:5px 2px;
+}
+.col-head i{
+  font-style:normal;width:20px;height:20px;display:grid;place-items:center;border-radius:7px;
+  background:var(--c,#ffd166);border:2px solid var(--ink);font-size:11px;color:var(--ink);font-family:var(--num);
+}
+.tiles{display:grid;gap:8px}
+.col-1 .tiles{grid-template-columns:1fr}
+.col-2 .tiles,.col-3 .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+.tile{
+  position:relative;font-family:inherit;cursor:pointer;color:var(--ink);
+  display:flex;align-items:center;justify-content:center;gap:3px;
+  min-height:54px;padding:6px 4px;
+  background:var(--bg,#fff);
+  border:2.5px solid var(--ink);border-radius:16px;
+  box-shadow:0 4px 0 var(--ink);
+  transition:transform .13s cubic-bezier(.34,1.56,.64,1),box-shadow .13s,background .18s;
+}
+.tile:hover{transform:translateY(-3px) rotate(-2deg);box-shadow:0 7px 0 var(--ink)}
+.tile:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.tile .tl{font-family:var(--num);font-weight:800;font-size:23px;line-height:1}
+.tile .te{font-size:18px;line-height:1}
+.tile .tg{
+  position:absolute;top:-7px;right:-5px;font-family:var(--num);font-size:10px;font-weight:800;
+  background:var(--ink);color:#fff;border-radius:7px;padding:0 5px;line-height:15px;
+}
+.tile.on{
+  background:var(--c,var(--yellow));
+  box-shadow:0 4px 0 var(--ink),inset 0 0 0 4px rgba(255,255,255,.9);
+  transform:translateY(-2px) scale(1.06);
+  color:#3b2c22;
+}
+.tips{
+  margin-top:auto;position:relative;
+  background:var(--mint-2);border:2.5px dashed #6fd3b9;border-radius:16px;
+  padding:12px 12px 12px 40px;font-family:var(--ui);font-size:12px;line-height:1.7;color:#4d6d63;
+}
+.tips .tips-emoji{position:absolute;left:11px;top:12px;font-size:18px}
+.tips b{display:block;font-family:var(--fun);font-size:15px;color:#2f8b74;margin-bottom:3px;letter-spacing:1px}
+.tips p{margin:0}
+
+/* ===================== 右：详情 ===================== */
+.detail{position:sticky;top:82px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.d-top{display:flex;align-items:stretch;gap:10px}
+.d-letter{
+  flex:1;min-width:0;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(180deg,#fffdf6,#fff2cf);
+  border:3px solid var(--ink);border-radius:20px;padding:6px 10px;box-shadow:0 4px 0 var(--ink);
+}
+.d-letter .ll{font-family:var(--num);font-weight:800;font-size:64px;line-height:1;letter-spacing:0}
+.d-upper{
+  flex:0 0 128px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  background:var(--purple-2);border:3px solid var(--ink);border-radius:20px;padding:6px;box-shadow:0 4px 0 var(--ink);
+}
+.d-label{font-family:var(--ui);font-size:11px;color:#7d6a5c;letter-spacing:1px}
+.d-up{font-family:var(--num);font-weight:800;font-size:44px;line-height:1}
+.d-note{
+  margin:0;font-family:var(--ui);font-size:12px;line-height:1.6;color:#7d6a5c;
+  background:#fffbe8;border:2px dashed #ffc94d;border-radius:14px;padding:7px 10px;
+}
+
+.scene{
+  position:relative;height:236px;border-radius:22px;overflow:hidden;
+  border:3px solid var(--ink);display:grid;place-items:center;
+  background:linear-gradient(180deg,#dff3ff,#f2fbff);
+}
+.scene .ground{position:absolute;left:-12%;right:-12%;bottom:-58px;height:130px;border-radius:50%;background:#9ee6a8}
+.scene .deco{position:absolute;font-size:22px;opacity:.9;z-index:1}
+.scene.water{background:linear-gradient(180deg,#cdeeff,#9fe1fd)}
+.scene.water .ground{background:#63c6f2;box-shadow:inset 0 10px 0 rgba(255,255,255,.35)}
+.scene.grass{background:linear-gradient(180deg,#eafbe2,#fffbe6)}
+.scene.grass .ground{background:#9adf8f}
+.scene.sky{background:linear-gradient(180deg,#dcefff,#fff6da)}
+.scene.sky .ground{background:#b9e6a0}
+.scene.night{background:linear-gradient(180deg,#3b3470,#6f5fae)}
+.scene.night .ground{background:#544b8e}
+.actor{
+  position:relative;z-index:2;font-size:88px;line-height:1;
+  transform-origin:50% 88%;
+  filter:drop-shadow(0 8px 6px rgba(0,0,0,.16));
+}
+.cry{
+  position:absolute;top:12px;right:12px;z-index:3;
+  background:#fff;border:3px solid var(--ink);border-radius:16px;
+  padding:4px 11px;font-size:15px;letter-spacing:1px;
+  box-shadow:0 4px 0 var(--ink);transform:rotate(-4deg);max-width:64%;
+}
+.cry::after{
+  content:"";position:absolute;left:16px;bottom:-11px;width:13px;height:13px;
+  background:#fff;border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:rotate(45deg);
+}
+.fx{position:absolute;inset:0;pointer-events:none;z-index:4}
+.fx span{position:absolute;font-size:20px;animation:rise 1.7s ease-out forwards}
+@keyframes rise{
+  0%{transform:translateY(10px) scale(.5);opacity:0}
+  18%{opacity:1}
+  100%{transform:translateY(-130px) scale(1.15) rotate(12deg);opacity:0}
+}
+
+/* 动物动作动画 */
+.a-swim{animation:swim 3.4s ease-in-out infinite}
+@keyframes swim{0%,100%{transform:translateX(-52px) rotate(-5deg)}50%{transform:translateX(52px) rotate(5deg)}}
+.a-bob{animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(-10px)}50%{transform:translateY(10px)}}
+.a-hop{animation:hop 1.15s ease-in-out infinite}
+@keyframes hop{0%,100%{transform:translateY(0) scale(1,1)}28%{transform:translateY(-40px) scale(.93,1.07)}52%{transform:translateY(0) scale(1.09,.91)}70%{transform:translateY(-12px) scale(.98,1.02)}}
+.a-shake{animation:shake .55s ease-in-out infinite}
+@keyframes shake{0%,100%{transform:rotate(0) translateX(0)}25%{transform:rotate(-9deg) translateX(-7px)}50%{transform:rotate(7deg) translateX(7px)}75%{transform:rotate(-4deg) translateX(-3px)}}
+.a-sway{animation:sway 3s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+.a-gallop{animation:gallop .62s ease-in-out infinite}
+@keyframes gallop{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-24px) rotate(-6deg)}60%{transform:translateY(0) rotate(3deg)}}
+.a-peck{animation:peck .9s ease-in infinite}
+@keyframes peck{0%,100%{transform:rotate(0)}45%{transform:rotate(24deg) translateY(10px)}}
+.a-flutter{animation:flutter .75s ease-in-out infinite}
+@keyframes flutter{0%,100%{transform:translateY(0) scaleX(1)}50%{transform:translateY(-14px) scaleX(.94)}}
+.a-fan{animation:fan 2.6s ease-in-out infinite}
+@keyframes fan{0%{transform:scale(.9) rotate(-6deg)}55%{transform:scale(1.16) rotate(0)}100%{transform:scale(.9) rotate(-6deg)}}
+.a-roar{animation:roar 1.8s ease-in-out infinite}
+@keyframes roar{0%,100%{transform:scale(1)}35%{transform:scale(1.18) translateY(-6px)}60%{transform:scale(1.06)}}
+.a-chatter{animation:chatter .42s ease-in-out infinite}
+@keyframes chatter{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-16px) rotate(3deg)}}
+.a-twitch{animation:twitch .5s steps(2,end) infinite}
+@keyframes twitch{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(5px,-5px) rotate(-4deg)}100%{transform:translate(-4px,3px) rotate(3deg)}}
+.a-crawl{animation:crawl 2.2s ease-in-out infinite}
+@keyframes crawl{0%,100%{transform:translateX(-50px) scaleY(.86)}50%{transform:translateX(50px) scaleY(1.04)}}
+.a-wave{animation:wave 1.8s ease-in-out infinite}
+@keyframes wave{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+.a-swing{animation:swing 3s ease-in-out infinite}
+@keyframes swing{0%,100%{transform:rotate(-13deg)}50%{transform:rotate(13deg)}}
+.a-spin{animation:spin 4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.a-float{animation:float 4s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translate(-30px,-6px) rotate(-6deg)}50%{transform:translate(30px,10px) rotate(6deg)}}
+.a-yawn{animation:yawn 2.6s ease-in-out infinite}
+@keyframes yawn{0%,100%{transform:scale(1) rotate(0)}40%{transform:scale(1.14) rotate(-8deg) translateY(-4px)}70%{transform:scale(1.04) rotate(-3deg)}}
+.a-munch{animation:munch .5s ease-in-out infinite}
+@keyframes munch{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px) scaleY(.94)}}
+.a-vibrate{animation:vibrate .18s linear infinite}
+@keyframes vibrate{0%{transform:translate(0,0)}50%{transform:translate(2px,-2px)}100%{transform:translate(-2px,1px)}}
+.a-puff{animation:puff 1.6s ease-in-out infinite}
+@keyframes puff{0%,100%{transform:scale(1)}45%{transform:scale(1.22)}}
+
+.d-act{margin:0;font-family:var(--ui);font-size:13.5px;line-height:1.7;color:#6b5445;padding:0 2px}
+.d-act b{font-family:var(--fun);font-size:15px;color:#e0654f}
+
+.speak{
+  font-family:var(--fun);font-size:17px;cursor:pointer;color:var(--ink);
+  padding:13px 10px;border:3px solid var(--ink);border-radius:18px;
+  background:linear-gradient(180deg,#ffe9a8,#ffd166);
+  box-shadow:0 6px 0 var(--ink);transition:transform .12s,box-shadow .12s;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.speak:hover{transform:translateY(-2px);box-shadow:0 8px 0 var(--ink)}
+.speak:active{transform:translateY(4px);box-shadow:0 2px 0 var(--ink)}
+.speak.ringing{animation:ring .6s ease}
+@keyframes ring{0%,100%{transform:scale(1)}30%{transform:scale(1.06) rotate(-2deg)}60%{transform:scale(.98) rotate(2deg)}}
+
+.d-chars h3{
+  margin:0 0 8px;font-size:15px;display:flex;align-items:baseline;gap:8px;
+}
+.d-chars h3 small{font-family:var(--ui);font-size:11px;color:#a08f80;font-weight:400}
+.chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.chip{
+  font-family:inherit;cursor:pointer;color:var(--ink);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  padding:8px 2px;background:var(--green-2);
+  border:2.5px solid var(--ink);border-radius:14px;box-shadow:0 3px 0 var(--ink);
+  transition:transform .12s,box-shadow .12s,background .2s;
+}
+.chip b{font-size:22px;line-height:1.1;font-family:var(--fun)}
+.chip i{font-style:normal;font-family:var(--num);font-size:12px;color:#8a7462}
+.chip:hover{transform:translateY(-2px) rotate(-2deg);background:#fff;box-shadow:0 5px 0 var(--ink)}
+.chip:active{transform:translateY(3px);box-shadow:0 0 0 var(--ink)}
+
+/* 空状态 */
+.empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:46px 20px;text-align:center}
+.empty .face{font-size:76px;animation:bob 2.6s ease-in-out infinite}
+.empty h3{margin:0;font-size:20px}
+.empty p{margin:0;font-family:var(--ui);font-size:13px;line-height:1.8;color:#8a7462;max-width:270px}
+
+.foot{
+  position:relative;z-index:1;text-align:center;font-family:var(--ui);font-size:12px;
+  color:#a39284;padding:6px 16px 0;
+}
+
+/* ===================== 响应式 ===================== */
+@media (max-width:1120px){
+  .layout{grid-template-columns:1fr}
+  .detail{position:static;order:-1}
+  .scene{height:210px}
+}
+@media (max-width:640px){
+  .brand h1{font-size:20px}
+  .brand p{display:none}
+  .logo{width:44px;height:44px;flex-basis:44px;font-size:22px;border-radius:14px}
+  .table{grid-template-columns:1fr;gap:14px}
+  .col-1 .tiles{grid-template-columns:repeat(3,1fr)}
+  .col-2 .tiles,.col-3 .tiles{grid-template-columns:repeat(4,1fr)}
+  .tile{min-height:48px}
+  .tile .tl{font-size:19px}
+  .d-letter .ll{font-size:52px}
+  .d-upper{flex-basis:104px}
+  .d-up{font-size:36px}
+  .scene{height:186px}
+  .actor{font-size:70px}
+  .chips{grid-template-columns:repeat(4,1fr)}
+}
+</style>
+</head>
+<body>
+<div class="blob b1" aria-hidden="true"></div>
+<div class="blob b2" aria-hidden="true"></div>
+<div class="blob b3" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">🦆</div>
+    <div>
+      <h1>拼音动物园</h1>
+      <p>点一只小动物，看它大写怎么写，听它怎么叫</p>
+    </div>
+  </div>
+  <button class="sound-toggle" id="soundToggle" aria-pressed="true">🔊 声音开着</button>
+</header>
+
+<main class="layout">
+  <section class="card panel">
+    <div class="panel-top">
+      <h2>点一点，学一个音</h2>
+      <span id="countTip">共 45 个音</span>
+    </div>
+    <div class="table" id="table"></div>
+  </section>
+
+  <aside class="card detail" id="detail" aria-live="polite"></aside>
+</main>
+
+<footer class="foot">阿左 × 豆包 · 给小小朋友的拼音动物园</footer>
+
+<script>
+/* =========================================================
+   1. 数据
+   ========================================================= */
+const GROUPS = [
+  {id:1, title:'单韵母', note:'一个字母，一个音'},
+  {id:2, title:'声母',   note:'轻轻一碰，就出声'},
+  {id:3, title:'组合韵母',note:'两个字母，合成一个音'}
+];
+
+const DATA = [
+  /* ---------- ① 单韵母 ---------- */
+  {g:1, id:'a', letter:'a', upper:'A', color:'#ff9fb6', bg:'water',
+   emoji:'🦆', who:'小鸭子', act:'在池塘里摇摇摆摆地游来游去',
+   cry:'嗄 嗄 嗄', sfx:'quack', anim:'swim', say:'啊', fx:['🫧','💧'],
+   chars:[['啊','ā'],['爸','bà'],['大','dà'],['妈','mā']]},
+
+  {g:1, id:'o', letter:'o', upper:'O', color:'#ffd166', bg:'grass',
+   emoji:'🐓', who:'大公鸡', act:'站在屋顶上把脖子伸得长长的',
+   cry:'哦 哦 哦', sfx:'crow', anim:'sway', say:'哦', fx:['☀️','🎵'],
+   chars:[['哦','ó'],['我','wǒ'],['波','bō'],['摸','mō']]},
+
+  {g:1, id:'e', letter:'e', upper:'E', color:'#96e29a', bg:'water',
+   emoji:'🦢', who:'大白鹅', act:'伸长脖子在水面上慢慢游',
+   cry:'呃 呃 呃', sfx:'honk', anim:'swim', say:'鹅', fx:['💧','🌿'],
+   chars:[['鹅','é'],['饿','è'],['河','hé'],['喝','hē']]},
+
+  {g:1, id:'u', letter:'u', upper:'U', tag:'w', color:'#8fd8f7', bg:'night',
+   emoji:'🐺', who:'小狼', act:'对着圆圆月亮仰头长嚎',
+   cry:'呜—— 呜——', sfx:'howl', anim:'sway', say:'乌', fx:['🌙','✨'],
+   note:'u 自己单独成音节时，要写成 wu（呜）',
+   chars:[['乌','wū'],['书','shū'],['五','wǔ'],['猪','zhū']]},
+
+  {g:1, id:'i', letter:'i', upper:'I', tag:'y', color:'#c3b0ff', bg:'night',
+   emoji:'🦇', who:'小蝙蝠', act:'倒挂在树枝上眨巴眨巴眼睛',
+   cry:'咿 咿 咿', sfx:'squeak', anim:'swing', say:'一', fx:['✨','🌙'],
+   note:'i 自己单独成音节时，要写成 yi（衣）',
+   chars:[['一','yī'],['你','nǐ'],['鸡','jī'],['七','qī']]},
+
+  {g:1, id:'v', letter:'ü', upper:'Ü', tag:'v', color:'#8fe4d4', bg:'water',
+   emoji:'🐬', who:'小海豚', act:'蹦出水面用头顶了一下小球',
+   cry:'吁 吁 吁', sfx:'splash', anim:'hop', say:'鱼', fx:['🫧','🏐'],
+   note:'ü 头顶有两个小点，键盘上打不出来时就写 v',
+   chars:[['鱼','yú'],['雨','yǔ'],['女','nǚ'],['绿','lǜ']]},
+
+  /* ---------- ② 声母 ---------- */
+  {g:2, id:'b', letter:'b', upper:'B', color:'#8fd8f7', bg:'water',
+   emoji:'🐟', who:'小鱼', act:'在水里咕噜咕噜地吐泡泡',
+   cry:'啵 啵 啵', sfx:'bubble', anim:'bob', say:'波', fx:['🫧','🫧'],
+   chars:[['爸','bà'],['白','bái'],['帮','bāng'],['鼻','bí']]},
+
+  {g:2, id:'p', letter:'p', upper:'P', color:'#ffb27a', bg:'grass',
+   emoji:'🐇', who:'小兔子', act:'打了个大大的喷嚏，胡须都翘起来了',
+   cry:'嘭！', sfx:'sneeze', anim:'shake', say:'坡', fx:['💥','✨'],
+   chars:[['怕','pà'],['跑','pǎo'],['皮','pí'],['苹','píng']]},
+
+  {g:2, id:'m', letter:'m', upper:'M', color:'#ffd166', bg:'grass',
+   emoji:'🐂', who:'黄牛', act:'慢悠悠地抬起头，长长地叫了一声',
+   cry:'哞——', sfx:'moo', anim:'sway', say:'摸', fx:['🌾','☁️'],
+   chars:[['妈','mā'],['猫','māo'],['米','mǐ'],['门','mén']]},
+
+  {g:2, id:'f', letter:'f', upper:'F', color:'#c3b0ff', bg:'grass',
+   emoji:'🐱', who:'小花猫', act:'全身的毛都炸起来，冲着人哈气',
+   cry:'咈——', sfx:'hiss', anim:'puff', say:'佛', fx:['💨','⚡'],
+   chars:[['饭','fàn'],['飞','fēi'],['风','fēng'],['分','fēn']]},
+
+  {g:2, id:'d', letter:'d', upper:'D', color:'#96e29a', bg:'grass',
+   emoji:'🐴', who:'小马', act:'哒哒哒地跑过草地，尾巴一甩一甩',
+   cry:'嘚 嘚 嘚', sfx:'hoof', anim:'gallop', say:'得', fx:['🌿','💨'],
+   chars:[['大','dà'],['灯','dēng'],['弟','dì'],['东','dōng']]},
+
+  {g:2, id:'t', letter:'t', upper:'T', color:'#ffb27a', bg:'grass',
+   emoji:'🪶', who:'啄木鸟', act:'用尖尖的嘴笃笃笃地敲树干',
+   cry:'咜 咜 咜', sfx:'peck', anim:'peck', say:'特', fx:['🍂','🪵'],
+   chars:[['他','tā'],['天','tiān'],['兔','tù'],['糖','táng']]},
+
+  {g:2, id:'n', letter:'n', upper:'N', color:'#ff9fb6', bg:'grass',
+   emoji:'🐼', who:'熊猫', act:'抱着竹子蹭来蹭去地撒娇',
+   cry:'呢 呢 呢', sfx:'whine', anim:'munch', say:'呢', fx:['🎍','💗'],
+   chars:[['你','nǐ'],['牛','niú'],['南','nán'],['鸟','niǎo']]},
+
+  {g:2, id:'l', letter:'l', upper:'L', color:'#8fe4d4', bg:'sky',
+   emoji:'🐦', who:'小鸟', act:'站在枝头，尾巴一翘一翘地唱歌',
+   cry:'嘞哩 嘞哩', sfx:'chirp', anim:'hop', say:'勒', fx:['🎵','🎶'],
+   chars:[['来','lái'],['老','lǎo'],['蓝','lán'],['六','liù']]},
+
+  {g:2, id:'g', letter:'g', upper:'G', color:'#ffd166', bg:'grass',
+   emoji:'🐔', who:'母鸡', act:'张开翅膀，咯咯咯地叫个不停',
+   cry:'咯 咯 咯', sfx:'cluck', anim:'flutter', say:'哥', fx:['🥚','🌾'],
+   chars:[['哥','gē'],['高','gāo'],['狗','gǒu'],['国','guó']]},
+
+  {g:2, id:'k', letter:'k', upper:'K', color:'#8fd8f7', bg:'grass',
+   emoji:'🦚', who:'孔雀', act:'抖抖长长的尾巴，慢慢把屏打开',
+   cry:'咳 咳 咳', sfx:'peacock', anim:'fan', say:'科', fx:['🌈','✨'],
+   chars:[['看','kàn'],['口','kǒu'],['快','kuài'],['苦','kǔ']]},
+
+  {g:2, id:'h', letter:'h', upper:'H', color:'#ffb27a', bg:'grass',
+   emoji:'🐯', who:'大老虎', act:'张开大嘴，一声吼啸震得树叶直抖',
+   cry:'呵—— 吼', sfx:'roar', anim:'roar', say:'喝', fx:['💨','🍃'],
+   chars:[['好','hǎo'],['花','huā'],['河','hé'],['红','hóng']]},
+
+  {g:2, id:'j', letter:'j', upper:'J', color:'#96e29a', bg:'grass',
+   emoji:'🐒', who:'小猴子', act:'抓着树枝荡来荡去，叽叽叽地叫',
+   cry:'叽 叽 叽', sfx:'chatter', anim:'chatter', say:'鸡', fx:['🍌','🐒'],
+   chars:[['家','jiā'],['鸡','jī'],['九','jiǔ'],['姐','jiě']]},
+
+  {g:2, id:'q', letter:'q', upper:'Q', color:'#ff9fb6', bg:'grass',
+   emoji:'🐿️', who:'小松鼠', act:'抱着松果，尾巴一抖一抖地嘁嘁叫',
+   cry:'嘁 嘁 嘁', sfx:'squeak', anim:'twitch', say:'七', fx:['🌰','🍃'],
+   chars:[['七','qī'],['桥','qiáo'],['去','qù'],['骑','qí']]},
+
+  {g:2, id:'x', letter:'x', upper:'X', color:'#c3b0ff', bg:'grass',
+   emoji:'🦗', who:'蟋蟀', act:'躲在草丛里，翅膀抖得飞快',
+   cry:'唏 唏 唏', sfx:'chirr', anim:'vibrate', say:'西', fx:['🌾','♪'],
+   chars:[['小','xiǎo'],['西','xī'],['星','xīng'],['学','xué']]},
+
+  {g:2, id:'z', letter:'z', upper:'Z', color:'#8fd8f7', bg:'grass',
+   emoji:'🐀', who:'小老鼠', act:'缩在墙角，胡子一翘一翘地嗞嗞叫',
+   cry:'嗞 嗞 嗞', sfx:'squeal', anim:'twitch', say:'资', fx:['🧀','✨'],
+   chars:[['早','zǎo'],['走','zǒu'],['字','zì'],['在','zài']]},
+
+  {g:2, id:'c', letter:'c', upper:'C', color:'#ff9fb6', bg:'grass',
+   emoji:'🐖', who:'小猪', act:'用鼻子拱拱土，哼哼呲呲',
+   cry:'呲 呲 呲', sfx:'oink', anim:'munch', say:'呲', fx:['🍠','💨'],
+   chars:[['草','cǎo'],['从','cóng'],['菜','cài'],['错','cuò']]},
+
+  {g:2, id:'s', letter:'s', upper:'S', color:'#96e29a', bg:'grass',
+   emoji:'🐍', who:'小蛇', act:'吐着信子，身子一扭一扭地游过来',
+   cry:'嘶 嘶 嘶', sfx:'snake', anim:'sway', say:'丝', fx:['🍃','🫧'],
+   chars:[['三','sān'],['四','sì'],['伞','sǎn'],['送','sòng']]},
+
+  {g:2, id:'r', letter:'r', upper:'R', color:'#c3b0ff', bg:'sky',
+   emoji:'🐨', who:'考拉', act:'抱着树枝，张开大嘴打了个哈欠',
+   cry:'热—— 哈啊', sfx:'yawn', anim:'yawn', say:'日', fx:['💤','🍃'],
+   chars:[['日','rì'],['人','rén'],['热','rè'],['肉','ròu']]},
+
+  {g:2, id:'zh', letter:'zh', upper:'ZH', color:'#8fe4d4', bg:'grass',
+   emoji:'🪳', who:'知了', act:'趴在树干上，翅膀震得嗡嗡响',
+   cry:'织 织 织', sfx:'cicada', anim:'vibrate', say:'知', fx:['🌳','🎵'],
+   note:'zh 是翘舌音：舌尖要翘起来',
+   chars:[['中','zhōng'],['猪','zhū'],['纸','zhǐ'],['站','zhàn']]},
+
+  {g:2, id:'ch', letter:'ch', upper:'CH', color:'#ffb27a', bg:'grass',
+   emoji:'🦔', who:'小刺猬', act:'缩成一个球，把尖刺全都竖起来',
+   cry:'哧 哧 哧', sfx:'prick', anim:'shake', say:'吃', fx:['✨','🍂'],
+   note:'ch 是翘舌音：舌尖翘起来再送气',
+   chars:[['吃','chī'],['车','chē'],['长','cháng'],['出','chū']]},
+
+  {g:2, id:'sh', letter:'sh', upper:'SH', color:'#96e29a', bg:'grass',
+   emoji:'🐛', who:'毛虫', act:'一拱一拱地往前爬，叶子唦唦响',
+   cry:'唦 唦 唦', sfx:'rustle', anim:'crawl', say:'诗', fx:['🍃','🌿'],
+   note:'sh 是翘舌音：舌尖翘起来，轻轻出气',
+   chars:[['山','shān'],['手','shǒu'],['树','shù'],['十','shí']]},
+
+  /* ---------- ③ 组合韵母 ---------- */
+  {g:3, id:'ai', letter:'ai', upper:'AI', color:'#ff9fb6', bg:'grass',
+   emoji:'🐑', who:'小羊', act:'在草地上低头吃草，抬头咩咩叫',
+   cry:'咩——', sfx:'bleat', anim:'hop', say:'哎', fx:['🌼','☁️'],
+   chars:[['爱','ài'],['白','bái'],['海','hǎi'],['买','mǎi']]},
+
+  {g:3, id:'ei', letter:'ei', upper:'EI', color:'#ffd166', bg:'grass',
+   emoji:'🐻', who:'小熊', act:'举起胖爪子，跟小朋友打招呼',
+   cry:'诶——', sfx:'grunt', anim:'wave', say:'诶', fx:['🍯','🐝'],
+   chars:[['黑','hēi'],['飞','fēi'],['北','běi'],['妹','mèi']]},
+
+  {g:3, id:'ui', letter:'ui', upper:'UI', color:'#96e29a', bg:'water',
+   emoji:'🐢', who:'小乌龟', act:'慢慢探出头，抬起爪子挥一挥',
+   cry:'喂——', sfx:'call', anim:'wave', say:'威', fx:['💧','🌿'],
+   chars:[['水','shuǐ'],['对','duì'],['回','huí'],['贵','guì']]},
+
+  {g:3, id:'ao', letter:'ao', upper:'AO', color:'#c3b0ff', bg:'night',
+   emoji:'🦉', who:'猫头鹰', act:'睁着圆眼睛，在树上嗷嗷叫',
+   cry:'嗷——', sfx:'hoot', anim:'puff', say:'熬', fx:['🌙','✨'],
+   chars:[['猫','māo'],['好','hǎo'],['早','zǎo'],['跑','pǎo']]},
+
+  {g:3, id:'ou', letter:'ou', upper:'OU', color:'#ffb27a', bg:'grass',
+   emoji:'🐶', who:'小狗', act:'摇着尾巴，欧欧欧地叫人陪它玩',
+   cry:'欧 欧', sfx:'bark', anim:'wave', say:'欧', fx:['🦴','💗'],
+   chars:[['狗','gǒu'],['手','shǒu'],['头','tóu'],['走','zǒu']]},
+
+  {g:3, id:'iu', letter:'iu', upper:'IU', color:'#ff9fb6', bg:'grass',
+   emoji:'🦊', who:'小狐狸', act:'仰起尖尖的下巴，呦呦地叫',
+   cry:'呦——', sfx:'yelp', anim:'sway', say:'优', fx:['🍇','🍂'],
+   chars:[['牛','niú'],['六','liù'],['秋','qiū'],['九','jiǔ']]},
+
+  {g:3, id:'ie', letter:'ie', upper:'IE', color:'#96e29a', bg:'sky',
+   emoji:'🦜', who:'鹦鹉', act:'歪着脑袋学人说话，耶耶耶',
+   cry:'耶 耶 耶', sfx:'parrot', anim:'chatter', say:'耶', fx:['🎵','✨'],
+   chars:[['谢','xiè'],['姐','jiě'],['写','xiě'],['铁','tiě']]},
+
+  {g:3, id:'ve', letter:'üe', upper:'ÜE', tag:'ve', color:'#8fe4d4', bg:'water',
+   emoji:'🐸', who:'小青蛙', act:'一跳一跳地蹦上荷叶，呱呱叫',
+   cry:'约 约 呱', sfx:'croak', anim:'hop', say:'约', fx:['🫧','🌿'],
+   note:'ü 和 j q x y 在一起时，头上的两点要摘掉：jué、xué',
+   chars:[['月','yuè'],['雪','xuě'],['学','xué'],['约','yuē']]},
+
+  {g:3, id:'er', letter:'er', upper:'ER', color:'#ffd166', bg:'grass',
+   emoji:'🐰', who:'小兔子', act:'竖起两只长耳朵，听远处的声音',
+   cry:'儿——', sfx:'sniff', anim:'twitch', say:'儿', fx:['💗','🌼'],
+   note:'er 很特别，它自己就是一个音节，不和声母拼',
+   chars:[['儿','ér'],['二','èr'],['耳','ěr'],['而','ér']]},
+
+  {g:3, id:'an', letter:'an', upper:'AN', color:'#8fd8f7', bg:'water',
+   emoji:'🐳', who:'鲸鱼', act:'浮出水面，喷出一道高高的水柱',
+   cry:'安——', sfx:'whale', anim:'bob', say:'安', fx:['💦','🫧'],
+   chars:[['山','shān'],['看','kàn'],['蓝','lán'],['饭','fàn']]},
+
+  {g:3, id:'en', letter:'en', upper:'EN', color:'#c3b0ff', bg:'grass',
+   emoji:'🐘', who:'大象', act:'甩着长鼻子，慢慢抬起头恩恩叫',
+   cry:'恩——', sfx:'trumpet', anim:'sway', say:'恩', fx:['🌿','💨'],
+   chars:[['门','mén'],['人','rén'],['很','hěn'],['本','běn']]},
+
+  {g:3, id:'in', letter:'in', upper:'IN', color:'#96e29a', bg:'grass',
+   emoji:'🐞', who:'小瓢虫', act:'在叶子上慢慢爬，翅膀轻轻抖',
+   cry:'因——', sfx:'buzzlight', anim:'crawl', say:'因', fx:['🍃','🌸'],
+   chars:[['金','jīn'],['心','xīn'],['林','lín'],['新','xīn']]},
+
+  {g:3, id:'un', letter:'un', upper:'UN', color:'#8fe4d4', bg:'water',
+   emoji:'🐧', who:'小企鹅', act:'一摇一摆地走过来，肚子挺得高高的',
+   cry:'温——', sfx:'waddle', anim:'wave', say:'温', fx:['❄️','💧'],
+   chars:[['春','chūn'],['蹲','dūn'],['村','cūn'],['论','lùn']]},
+
+  {g:3, id:'vn', letter:'ün', upper:'ÜN', tag:'vn', color:'#ff9fb6', bg:'sky',
+   emoji:'🦋', who:'蝴蝶', act:'绕着花朵一圈一圈地转',
+   cry:'晕——', sfx:'flutter', anim:'spin', say:'晕', fx:['🌸','✨'],
+   note:'ün 和 j q x y 拼时也摘掉两点：jūn、yún',
+   chars:[['云','yún'],['群','qún'],['裙','qún'],['军','jūn']]},
+
+  {g:3, id:'ang', letter:'ang', upper:'ANG', color:'#ffb27a', bg:'grass',
+   emoji:'🦁', who:'狮子', act:'昂起头，冲着远方大吼一声',
+   cry:'昂——', sfx:'roar2', anim:'roar', say:'昂', fx:['💨','🍃'],
+   chars:[['糖','táng'],['羊','yáng'],['帮','bāng'],['上','shàng']]},
+
+  {g:3, id:'eng', letter:'eng', upper:'ENG', color:'#ffd166', bg:'sky',
+   emoji:'🐝', who:'小蜜蜂', act:'在花丛里飞来飞去，嗡嗡嗡地采蜜',
+   cry:'嗡 嗡 嗡', sfx:'buzz', anim:'float', say:'鞥', fx:['🍯','🌸'],
+   chars:[['风','fēng'],['灯','dēng'],['朋','péng'],['冷','lěng']]},
+
+  {g:3, id:'ing', letter:'ing', upper:'ING', color:'#8fd8f7', bg:'sky',
+   emoji:'🦅', who:'老鹰', act:'张开大翅膀，在空中一圈圈盘旋',
+   cry:'英——', sfx:'screech', anim:'float', say:'英', fx:['☁️','💨'],
+   chars:[['星','xīng'],['听','tīng'],['明','míng'],['鹰','yīng']]},
+
+  {g:3, id:'ong', letter:'ong', upper:'ONG', color:'#c3b0ff', bg:'night',
+   emoji:'🦟', who:'小蚊子', act:'绕着耳朵飞来飞去，嗡嗡嗡',
+   cry:'嗡——', sfx:'mosquito', anim:'float', say:'嗡', fx:['💤','✨'],
+   chars:[['红','hóng'],['龙','lóng'],['冬','dōng'],['中','zhōng']]}
+];
+
+/* =========================================================
+   2. 声音：语音发音 + 动物叫声合成（Web Audio）
+   ========================================================= */
+let AC = null, master = null, muted = false;
+
+function ac(){
+  if(!AC){
+    const C = window.AudioContext || window.webkitAudioContext;
+    if(!C) return null;
+    AC = new C();
+    master = AC.createGain();
+    master.gain.value = .85;
+    master.connect(AC.destination);
+  }
+  if(AC.state === 'suspended') AC.resume();
+  return AC;
+}
+
+function osc(o){
+  const c = ac(); if(!c) return;
+  const t0 = c.currentTime + (o.delay || 0);
+  const dur = o.dur || .2;
+  const n = c.createOscillator();
+  n.type = o.type || 'sine';
+  n.frequency.setValueAtTime(o.f, t0);
+  if(o.f2 && o.f2 !== o.f) n.frequency.exponentialRampToValueAtTime(Math.max(20, o.f2), t0 + dur);
+  if(o.vib){
+    const l = c.createOscillator(), lg = c.createGain();
+    l.frequency.value = o.vibRate || 6; lg.gain.value = o.vib;
+    l.connect(lg); lg.connect(n.frequency);
+    l.start(t0); l.stop(t0 + dur + .1);
+  }
+  const g = c.createGain();
+  let tail = n;
+  if(o.filt){
+    const b = c.createBiquadFilter();
+    b.type = o.filt.type || 'lowpass';
+    b.frequency.value = o.filt.f || 1200;
+    b.Q.value = o.filt.q || 1;
+    n.connect(b); tail = b;
+  }
+  tail.connect(g); g.connect(master);
+  const at = Math.min(o.at || .012, dur * .6);
+  g.gain.setValueAtTime(.0001, t0);
+  g.gain.exponentialRampToValueAtTime(o.vol || .15, t0 + at);
+  g.gain.exponentialRampToValueAtTime(.0001, t0 + dur);
+  n.start(t0); n.stop(t0 + dur + .05);
+}
+
+function noise(o){
+  const c = ac(); if(!c) return;
+  const t0 = c.currentTime + (o.delay || 0);
+  const dur = o.dur || .2;
+  const len = Math.max(1, Math.floor(c.sampleRate * dur));
+  const buf = c.createBuffer(1, len, c.sampleRate);
+  const d = buf.getChannelData(0);
+  for(let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+  const s = c.createBufferSource(); s.buffer = buf;
+  const b = c.createBiquadFilter();
+  b.type = o.type || 'bandpass';
+  b.frequency.setValueAtTime(o.f || 2000, t0);
+  b.Q.value = o.q || 1;
+  if(o.sweepTo) b.frequency.exponentialRampToValueAtTime(o.sweepTo, t0 + dur);
+  const g = c.createGain();
+  const at = Math.min(o.at || .008, dur * .5);
+  g.gain.setValueAtTime(.0001, t0);
+  g.gain.exponentialRampToValueAtTime(o.vol || .12, t0 + at);
+  g.gain.exponentialRampToValueAtTime(.0001, t0 + dur);
+  s.connect(b); b.connect(g); g.connect(master);
+  s.start(t0); s.stop(t0 + dur + .02);
+}
+
+const SFX = {
+  quack(){ osc({f:480,f2:300,dur:.13,type:'sawtooth',vol:.16,filt:{f:1700}});
+           osc({f:510,f2:310,dur:.14,type:'sawtooth',vol:.14,delay:.2,filt:{f:1700}});
+           osc({f:450,f2:270,dur:.16,type:'sawtooth',vol:.12,delay:.42,filt:{f:1500}}); },
+  crow(){ osc({f:300,f2:520,dur:.26,type:'sawtooth',vol:.12,vib:12,vibRate:18,filt:{f:1900}});
+          osc({f:520,f2:400,dur:.5,type:'sawtooth',vol:.1,delay:.26,vib:16,vibRate:22,filt:{f:1600}}); },
+  honk(){ osc({f:420,f2:320,dur:.22,type:'square',vol:.1,vib:14,vibRate:14,filt:{f:1100}});
+          osc({f:410,f2:310,dur:.26,type:'square',vol:.09,delay:.32,vib:14,vibRate:14,filt:{f:1100}}); },
+  howl(){ osc({f:250,f2:430,dur:.5,type:'sine',vol:.2,at:.14,vib:7,vibRate:5});
+          osc({f:430,f2:290,dur:.75,type:'sine',vol:.17,delay:.44,at:.08,vib:9,vibRate:5}); },
+  squeak(){ osc({f:1400,f2:1050,dur:.07,vol:.11});
+            osc({f:1500,f2:1150,dur:.07,vol:.09,delay:.14});
+            osc({f:1300,f2:980,dur:.08,vol:.09,delay:.28}); },
+  splash(){ noise({dur:.34,vol:.15,f:2400,q:.7,sweepTo:600});
+            osc({f:620,f2:200,dur:.2,vol:.09,type:'sine',delay:.05}); },
+  bubble(){ [0,1,2,3].forEach(i=>osc({f:260+i*90,f2:520+i*120,dur:.1,vol:.08,delay:i*.13})); },
+  sneeze(){ noise({dur:.26,vol:.2,f:1700,q:.8,sweepTo:520});
+            osc({f:540,f2:180,dur:.16,vol:.12,type:'sawtooth',delay:.02,filt:{f:2000}}); },
+  moo(){ osc({f:150,f2:108,dur:.95,vol:.2,type:'sawtooth',at:.12,vib:5,vibRate:4,filt:{f:650,q:2}}); },
+  hiss(){ noise({dur:.65,vol:.12,f:2600,q:.8,sweepTo:1500,at:.07}); },
+  hoof(){ [0,1,2,3,4].forEach(i=>{
+            noise({dur:.05,vol:i%2?.08:.12,f:520,q:1.2,type:'lowpass',delay:i*.16});
+            osc({f:150,f2:90,dur:.06,vol:.08,delay:i*.16}); }); },
+  peck(){ [0,1,2,3,4,5].forEach(i=>noise({dur:.045,vol:.15,f:1300,q:2.4,delay:i*.14})); },
+  whine(){ osc({f:520,f2:760,dur:.24,vol:.13,vib:18,vibRate:11});
+           osc({f:760,f2:420,dur:.34,vol:.11,delay:.24,vib:14,vibRate:9}); },
+  chirp(){ osc({f:1600,f2:2300,dur:.09,vol:.12});
+           osc({f:1900,f2:2600,dur:.09,vol:.11,delay:.14});
+           osc({f:1500,f2:2200,dur:.1,vol:.09,delay:.3}); },
+  cluck(){ [0,1,2,3].forEach(i=>osc({f:720-i*40,f2:420,dur:.09,vol:.12,type:'square',delay:i*.19,filt:{f:2200}})); },
+  peacock(){ osc({f:900,f2:680,dur:.28,vol:.1,type:'sawtooth',vib:18,vibRate:16,filt:{f:2400}});
+             osc({f:700,f2:500,dur:.5,vol:.09,type:'sawtooth',delay:.26,vib:12,vibRate:12,filt:{f:2000}}); },
+  roar(){ osc({f:110,f2:68,dur:.85,vol:.22,type:'sawtooth',at:.06,vib:9,vibRate:7,filt:{f:600,q:1.5}});
+          noise({dur:.7,vol:.1,f:900,q:.6,sweepTo:300,at:.06}); },
+  roar2(){ osc({f:130,f2:80,dur:.75,vol:.2,type:'sawtooth',at:.06,vib:10,vibRate:8,filt:{f:700,q:1.5}});
+           noise({dur:.6,vol:.09,f:1100,q:.6,sweepTo:350,at:.06}); },
+  chatter(){ for(let i=0;i<8;i++){
+      osc({f:900+Math.random()*700,f2:600+Math.random()*500,dur:.05,vol:.09,type:'square',delay:i*.07,filt:{f:2500}}); } },
+  chirr(){ for(let i=0;i<16;i++) noise({dur:.03,vol:.07,f:4200,q:2,delay:i*.045}); },
+  squeal(){ osc({f:900,f2:1500,dur:.14,vol:.1});
+            osc({f:1100,f2:1700,dur:.14,vol:.09,delay:.16}); },
+  oink(){ osc({f:220,f2:150,dur:.13,vol:.12,type:'sawtooth',filt:{f:900,q:2}});
+          osc({f:200,f2:140,dur:.15,vol:.1,type:'sawtooth',delay:.2,filt:{f:900,q:2}}); },
+  snake(){ noise({dur:.6,vol:.1,f:5200,q:1.4,sweepTo:2600});
+           noise({dur:.4,vol:.07,f:4200,q:1.4,delay:.3,sweepTo:3000}); },
+  yawn(){ osc({f:320,f2:200,dur:.7,vol:.13,type:'sine',at:.25,vib:6,vibRate:4});
+          noise({dur:.5,vol:.06,f:1200,q:.7,delay:.4,at:.2}); },
+  cicada(){ for(let i=0;i<22;i++) noise({dur:.035,vol:.055,f:5200,q:3,delay:i*.042});
+            osc({f:3600,f2:3400,dur:.9,vol:.02,vib:120,vibRate:80}); },
+  prick(){ [0,1,2].forEach(i=>noise({dur:.06,vol:.12,f:3000,q:1.8,delay:i*.16})); },
+  rustle(){ [0,1,2,3,4,5].forEach(i=>noise({dur:.11,vol:.07,f:2600,q:.9,delay:i*.12,sweepTo:4200})); },
+  bleat(){ osc({f:420,f2:380,dur:.5,vol:.11,type:'sawtooth',vib:30,vibRate:11,filt:{f:1800}}); },
+  grunt(){ osc({f:180,f2:130,dur:.14,vol:.12,type:'sawtooth',filt:{f:800,q:2}});
+           noise({dur:.1,vol:.06,f:800,q:1,delay:.05}); },
+  call(){ osc({f:620,f2:520,dur:.18,vol:.13}); osc({f:600,f2:500,dur:.22,vol:.11,delay:.24}); },
+  hoot(){ osc({f:400,f2:340,dur:.32,vol:.13,type:'sine',vib:8,vibRate:7});
+          osc({f:380,f2:320,dur:.4,vol:.11,delay:.38,vib:8,vibRate:7}); },
+  bark(){ osc({f:320,f2:200,dur:.11,vol:.15,type:'sawtooth',filt:{f:1400}});
+          osc({f:340,f2:210,dur:.11,vol:.13,type:'sawtooth',delay:.19,filt:{f:1400}});
+          osc({f:310,f2:190,dur:.13,vol:.12,type:'sawtooth',delay:.4,filt:{f:1300}}); },
+  yelp(){ osc({f:600,f2:900,dur:.16,vol:.12}); osc({f:850,f2:600,dur:.24,vol:.1,delay:.16}); },
+  parrot(){ osc({f:1000,f2:760,dur:.16,vol:.11,type:'sawtooth',vib:20,vibRate:20,filt:{f:2600}});
+            osc({f:820,f2:1080,dur:.14,vol:.09,type:'sawtooth',delay:.19,vib:20,vibRate:20,filt:{f:2400}}); },
+  croak(){ for(let i=0;i<5;i++){
+      osc({f:190,f2:150,dur:.07,vol:.1,type:'sawtooth',delay:i*.13,filt:{f:900,q:2},vib:22,vibRate:40}); } },
+  sniff(){ [0,1].forEach(i=>noise({dur:.08,vol:.09,f:1900,q:1.6,delay:i*.18})); },
+  whale(){ osc({f:200,f2:340,dur:.7,vol:.15,type:'sine',at:.2,vib:6,vibRate:4});
+           osc({f:340,f2:220,dur:.7,vol:.13,type:'sine',delay:.6,at:.1,vib:6,vibRate:4}); },
+  trumpet(){ osc({f:400,f2:520,dur:.45,vol:.12,type:'sawtooth',at:.08,vib:10,vibRate:9,filt:{f:1500}});
+             osc({f:520,f2:380,dur:.4,vol:.1,type:'sawtooth',delay:.44,vib:10,vibRate:9,filt:{f:1400}}); },
+  buzzlight(){ osc({f:240,f2:230,dur:.6,vol:.07,type:'sawtooth',vib:40,vibRate:26,filt:{f:900}}); },
+  waddle(){ [0,1,2].forEach(i=>{ osc({f:170,f2:110,dur:.09,vol:.1,delay:i*.34}); noise({dur:.06,vol:.06,f:600,q:1,delay:i*.34}); }); },
+  flutter(){ for(let i=0;i<10;i++) noise({dur:.04,vol:.05,f:3000,q:2,delay:i*.07}); },
+  buzz(){ osc({f:220,f2:205,dur:.9,vol:.09,type:'sawtooth',vib:26,vibRate:24,filt:{f:900,q:2}}); },
+  screech(){ osc({f:1400,f2:900,dur:.3,vol:.09,type:'sawtooth',vib:22,vibRate:15,filt:{f:3000}});
+             osc({f:1200,f2:800,dur:.3,vol:.07,type:'sawtooth',delay:.32,vib:20,vibRate:14,filt:{f:2800}}); },
+  mosquito(){ osc({f:760,f2:720,dur:1.1,vol:.05,type:'sine',vib:30,vibRate:10}); }
+};
+
+function playSfx(name){
+  if(muted) return;
+  const fn = SFX[name];
+  if(!fn) return;
+  try{ fn(); }catch(e){ /* 浏览器不支持就静音 */ }
+}
+
+/* ---- 语音朗读 ---- */
+let voices = [];
+function loadVoices(){
+  if(!('speechSynthesis' in window)) return;
+  voices = window.speechSynthesis.getVoices() || [];
+}
+loadVoices();
+if('speechSynthesis' in window && window.speechSynthesis.onvoiceschanged !== undefined){
+  window.speechSynthesis.onvoiceschanged = loadVoices;
+}
+
+function pickVoice(){
+  const zh = voices.filter(v => /^(zh|cmn)/i.test(v.lang));
+  if(!zh.length) return null;
+  const prefer = /Xiaoxiao|Xiaoyi|Yaoyao|Huihui|Tingting|Mei|Google|Natural|Online/i;
+  return zh.find(v => prefer.test(v.name)) || zh[0];
+}
+
+/* 没有中文语音时，用合成的元音兜底，保证按下去一定有声音 */
+function vowelFallback(){
+  const base = [[700,1200],[500,900],[600,1000],[320,780],[250,650]][Math.floor(Math.random()*5)];
+  osc({f:base[0], dur:.5, vol:.14, type:'sawtooth', filt:{type:'bandpass', f:base[1], q:4}});
+  osc({f:base[0]/2, dur:.5, vol:.07, type:'sine'});
+}
+
+function speak(text, opts){
+  if(muted) return;
+  const o = opts || {};
+  if(!('speechSynthesis' in window)){ vowelFallback(); return; }
+  try{
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'zh-CN';
+    u.rate = o.rate || .78;
+    u.pitch = o.pitch || 1.25;
+    u.volume = 1;
+    const v = pickVoice();
+    if(v) u.voice = v;
+    window.speechSynthesis.speak(u);
+  }catch(e){ vowelFallback(); }
+}
+
+/* =========================================================
+   3. 渲染
+   ========================================================= */
+const tableEl = document.getElementById('table');
+const detailEl = document.getElementById('detail');
+const countTip = document.getElementById('countTip');
+let current = null;
+
+const byId = {};
+DATA.forEach(d => { byId[d.id] = d; });
+
+function buildTable(){
+  let html = '';
+  GROUPS.forEach(g => {
+    const items = DATA.filter(d => d.g === g.id);
+    html += '<div class="col col-' + g.id + '">';
+    html += '<div class="col-head"><i style="--c:' + colorOf(g.id) + '">' + g.id + '</i>' + g.title + '</div>';
+    html += '<div class="tiles">';
+    items.forEach(d => {
+      html += '<button class="tile" data-id="' + d.id + '" style="--c:' + d.color + ';--bg:' + tintOf(d.color) + '" title="' + d.letter + ' · ' + d.who + '">'
+            + '<span class="tl">' + d.letter + '</span>'
+            + '<span class="te">' + d.emoji + '</span>'
+            + (d.tag ? '<span class="tg">' + d.tag + '</span>' : '')
+            + '</button>';
+    });
+    html += '</div>';
+    if(g.id === 1){
+      html += '<div class="tips">'
+            +   '<span class="tips-emoji">🌱</span>'
+            +   '<b>怎么玩</b>'
+            +   '<p>点一个音 → 听动物叫 → 跟着念</p>'
+            + '</div>';
+    }
+    html += '</div>';
+  });
+  tableEl.innerHTML = html;
+  countTip.textContent = '共 ' + DATA.length + ' 个音';
+}
+
+function colorOf(g){
+  return ['#ff9fb6','#ffd166','#96e29a'][g-1] || '#ffd166';
+}
+
+function tintOf(hex){
+  /* 把主题色淡化成背景 */
+  const n = parseInt(hex.slice(1), 16);
+  const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+  const mix = (c, w) => Math.round(c + (255 - c) * w);
+  return 'rgb(' + mix(r,.62) + ',' + mix(g,.62) + ',' + mix(b,.62) + ')';
+}
+
+function emptyState(){
+  detailEl.innerHTML = ''
+    + '<div class="empty">'
+    + '  <div class="face">🦆</div>'
+    + '  <h3>先点左边一个小动物吧</h3>'
+    + '  <p>它会告诉你：大写怎么写、怎么动、怎么叫，还会念给你听。</p>'
+    + '</div>';
+}
+
+function renderDetail(d){
+  current = d;
+  detailEl.innerHTML = ''
+    + '<div class="d-top">'
+    + '  <div class="d-letter"><span class="ll">' + d.letter + '</span></div>'
+    + '  <div class="d-upper"><span class="d-label">大写写法</span><span class="d-up">' + d.upper + '</span></div>'
+    + '</div>'
+    + (d.note ? '<p class="d-note">💡 ' + d.note + '</p>' : '')
+    + '<div class="scene ' + d.bg + '">'
+    + '  <div class="ground"></div>'
+    + '  <div class="actor a-' + d.anim + '">' + d.emoji + '</div>'
+    + '  <div class="cry">' + d.cry + '</div>'
+    + '  <div class="fx" id="fx"></div>'
+    + '</div>'
+    + '<p class="d-act"><b>' + d.who + '</b>' + d.act + '，发出“' + d.cry + '”的声音。</p>'
+    + '<button class="speak" id="speakBtn">🔊 听一听「' + d.letter + '」怎么读</button>'
+    + '<div class="d-chars">'
+    + '  <h3>常见汉字 <small>点一下就念给你听</small></h3>'
+    + '  <div class="chips">'
+    + d.chars.map(c => '<button class="chip" data-say="' + c[0] + '"><b>' + c[0] + '</b><i>' + c[1] + '</i></button>').join('')
+    + '  </div>'
+    + '</div>';
+
+  spawnFx(d);
+
+  const btn = document.getElementById('speakBtn');
+  if(btn){
+    btn.addEventListener('click', () => {
+      btn.classList.remove('ringing');
+      void btn.offsetWidth;
+      btn.classList.add('ringing');
+      speak(d.say);
+    });
+  }
+
+  detailEl.querySelectorAll('.chip').forEach(ch => {
+    ch.addEventListener('click', () => speak(ch.dataset.say, {rate:.75}));
+  });
+
+  /* 选中后稍等一下再念拼音，让动物叫声先出来 */
+  window.setTimeout(() => speak(d.say), 950);
+}
+
+function spawnFx(d){
+  const layer = document.getElementById('fx');
+  if(!layer) return;
+  const list = d.fx && d.fx.length ? d.fx : ['✨'];
+  for(let i = 0; i < 6; i++){
+    const s = document.createElement('span');
+    s.textContent = list[i % list.length];
+    s.style.left = (12 + Math.random() * 72) + '%';
+    s.style.bottom = (10 + Math.random() * 30) + '%';
+    s.style.animationDelay = (i * .12) + 's';
+    s.style.fontSize = (15 + Math.random() * 10) + 'px';
+    layer.appendChild(s);
+    window.setTimeout(() => s.remove(), 2200);
+  }
+}
+
+/* 点击拼音格子 */
+function select(id, noSound){
+  const d = byId[id];
+  if(!d) return;
+  ac(); /* 用户点一下再激活音频，避免被浏览器拦截 */
+  tableEl.querySelectorAll('.tile').forEach(t => {
+    t.classList.toggle('on', t.dataset.id === id);
+  });
+  renderDetail(d);
+  if(!noSound){
+    window.setTimeout(() => playSfx(d.sfx), 160);
+    /* 手机上是上下排布，选完自动滚到详情 */
+    if(window.matchMedia('(max-width:1120px)').matches){
+      window.setTimeout(() => detailEl.scrollIntoView({behavior:'smooth', block:'start'}), 80);
+    }
+  }
+}
+
+tableEl.addEventListener('click', e => {
+  const tile = e.target.closest('.tile');
+  if(!tile) return;
+  select(tile.dataset.id);
+});
+
+/* 声音开关 */
+const soundToggle = document.getElementById('soundToggle');
+soundToggle.addEventListener('click', () => {
+  muted = !muted;
+  soundToggle.setAttribute('aria-pressed', String(!muted));
+  soundToggle.textContent = muted ? '🔇 声音关了' : '🔊 声音开着';
+  if(muted && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+});
+
+/* 启动 */
+buildTable();
+emptyState();
+
+/* 支持 #a、#zh 这样的直达链接，也方便老师投屏时固定一个音 */
+const h = decodeURIComponent((location.hash || '').replace('#',''));
+if(h && byId[h]){ select(h, true); }
+</script>
+</body>
+</html>
