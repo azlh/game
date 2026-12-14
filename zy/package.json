@@ -1,0 +1,10 @@
+{
+  "name": "sanguo-qi",
+  "version": "0.1.0",
+  "private": true,
+  "description": "三国棋 · 漢吳魏 三人象棋变体（纯前端单文件）",
+  "scripts": {
+    "test": "node tests/test-engine.cjs",
+    "fuzz": "node tests/fuzz.cjs 60 200"
+  }
+}
