@@ -32,6 +32,22 @@ for (let g = 0; g < GAMES; g++) {
     const mv = all[Math.floor(rnd() * all.length)];
     E.applyMove(S, mv[0], mv[1], mv[2], mv[3]);
     ply++;
+
+    /* 不变量：王必在本宫；轮到的一方必有子可动（不卡死） */
+    if (!S.over) {
+      for (const side of ["wei", "han", "wu"]) {
+        if (!S.alive[side]) continue;
+        const k = S.kings[side], bx = S.seat[side];
+        if (!bx || k.x < bx[0] || k.x > bx[1] || k.y < bx[2] || k.y > bx[3]) {
+          console.error(`局 ${g} 第 ${ply} 手：${side} 王 (${k.x},${k.y}) 跑出行宫 ${bx}`);
+          process.exit(1);
+        }
+      }
+      if (S.alive[S.turn] && !E.hasLegalMove(S, S.turn)) {
+        console.error(`局 ${g} 第 ${ply} 手：轮到 ${S.turn} 却无子可动（卡死）`);
+        process.exit(1);
+      }
+    }
   }
   maxPly = Math.max(maxPly, ply);
   if (S.phase === 2) phase2++;
