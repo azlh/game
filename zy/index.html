@@ -500,6 +500,131 @@
   .unC.back .unBig{display:none}
   [data-g="uno"] .cpTable{max-width:560px}
   [data-g="mahjong"] .mjTable{max-width:800px}
+
+  /* ===== 塔罗牌 ===== */
+  .twFrame{width:100%; padding:14px; border-radius:12px; display:flex; flex-direction:column; gap:12px;
+    background:radial-gradient(120% 120% at 50% 0%, #2a2350, #1b1738 62%, #120f26 100%);
+    box-shadow:inset 0 0 0 1px rgba(220,205,255,.14), 0 14px 30px rgba(0,0,0,.4)}
+  .twBar{display:flex; gap:8px; flex-wrap:wrap; justify-content:center}
+  .twBoard{display:flex; gap:18px; align-items:flex-start; justify-content:center; flex-wrap:wrap}
+  .twDeck{position:relative; width:104px; height:168px; margin:8px 4px 0; cursor:pointer; flex:0 0 auto}
+  .twDeckCard{position:absolute; inset:0; border-radius:9px; display:grid; place-items:center;
+    background:
+      repeating-linear-gradient(45deg, rgba(226,205,255,.08) 0 4px, rgba(0,0,0,0) 4px 8px),
+      linear-gradient(160deg,#3b3170,#241d4c 72%,#171230);
+    box-shadow:0 4px 10px rgba(0,0,0,.5), inset 0 0 0 1px rgba(226,205,255,.35),
+      inset 0 0 0 3px rgba(20,14,42,.9), inset 0 0 0 4px rgba(214,183,110,.5)}
+  .twDeckG{font-size:40px; color:#e6cd8f; font-family:"Segoe UI Symbol","Noto Sans Symbols 2",serif;
+    text-shadow:0 1px 4px rgba(0,0,0,.6)}
+  .twDeckN{position:absolute; left:0; right:0; bottom:-22px; text-align:center; font-size:11px;
+    letter-spacing:1px; color:#b9aee0}
+  .twDeck:hover .twDeckCard{box-shadow:0 8px 16px rgba(0,0,0,.55), inset 0 0 0 1px rgba(226,205,255,.5),
+    inset 0 0 0 3px rgba(20,14,42,.9), inset 0 0 0 4px rgba(214,183,110,.8)}
+  .twStageWrap{flex:1 1 520px; min-width:320px}
+  .twStage{position:relative; width:100%; max-width:720px; margin:0 auto}
+  .twSlot{position:absolute; transform:translate(-50%,-50%); display:flex; flex-direction:column;
+    align-items:center; gap:5px}
+  .twLab{font-size:10.5px; letter-spacing:1px; color:#b6aada; text-align:center; max-width:120px}
+  .twCard{width:96px; height:156px; border-radius:8px; position:relative; perspective:700px; cursor:pointer}
+  .twInner{width:100%; height:100%; transition:transform .16s ease-in-out; transform-style:preserve-3d}
+  .twBack{width:100%; height:100%; border-radius:8px; display:grid; place-items:center; font-size:26px;
+    color:#e6cd8f; font-family:"Segoe UI Symbol","Noto Sans Symbols 2",serif;
+    background:
+      repeating-linear-gradient(45deg, rgba(226,205,255,.08) 0 4px, rgba(0,0,0,0) 4px 8px),
+      linear-gradient(160deg,#3b3170,#241d4c 72%,#171230);
+    box-shadow:0 4px 10px rgba(0,0,0,.5), inset 0 0 0 1px rgba(226,205,255,.35),
+      inset 0 0 0 3px rgba(20,14,42,.9), inset 0 0 0 4px rgba(214,183,110,.5)}
+  .twFace{width:100%; height:100%; border-radius:8px; display:grid; place-items:center;
+    background:linear-gradient(160deg,#fdf8ec,#f1e6cf 70%,#ded0b2);
+    box-shadow:0 5px 12px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.85),
+      inset 0 0 0 2px rgba(150,120,70,.22)}
+  .twFace .twBody{display:flex; flex-direction:column; align-items:center; justify-content:space-between;
+    height:100%; padding:7px 6px; text-align:center}
+  .twFace.rev .twBody{transform:rotate(180deg)}
+  .twNum{font-size:10px; letter-spacing:1px; color:#8a7346; font-family:Cambria,serif}
+  .twIcon{font-size:26px; line-height:1; font-family:"Segoe UI Emoji","Apple Color Emoji",sans-serif}
+  .twName{font-size:12px; font-weight:700; color:#33291c; letter-spacing:.5px}
+  .twEn{font-size:8px; color:#8a7346; letter-spacing:.3px; line-height:1.2}
+  .twCard:hover .twInner{transform:translateY(-4px)}
+  .twCard.twEmpty .twBack{opacity:.5; box-shadow:0 4px 10px rgba(0,0,0,.35), inset 0 0 0 1px rgba(226,205,255,.2)}
+  .twCard.twEmpty:hover .twBack{opacity:.85}
+  .twCard.sm{width:72px; height:117px}
+  .twCard.sm .twIcon{font-size:19px}
+  .twCard.sm .twName{font-size:10px}
+  .twCard.sm .twEn{font-size:7px}
+  .twCard.sm .twNum{font-size:8px}
+  .twCard.sm .twFace .twBody{padding:5px 4px}
+  .twList{max-width:820px; margin:14px auto 0; display:flex; flex-direction:column; gap:8px}
+  .twItem{padding:10px 12px; border-radius:10px; background:rgba(255,250,240,.05);
+    box-shadow:inset 0 0 0 1px rgba(220,205,255,.14)}
+  .twItemH{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:4px}
+  .twIdx{font-size:11.5px; color:#c9bdea; letter-spacing:1px}
+  .twCardName{font-size:13.5px; font-weight:700; color:#f2e6c8}
+  .twPos{font-size:10.5px; padding:1px 7px; border-radius:999px; background:#2f4d3a; color:#bfe3c9}
+  .twPos.rev{background:#5a2f38; color:#f0c3cb}
+  .twText{font-size:12.5px; line-height:1.7; color:#d8cfbe}
+  .twSum{padding:12px 14px; border-radius:10px; background:rgba(214,183,110,.1);
+    box-shadow:inset 0 0 0 1px rgba(214,183,110,.35)}
+  .twSumH{font-size:13px; font-weight:700; color:#f0d9a8; margin-bottom:5px; letter-spacing:2px}
+
+  /* ===== 中国跳棋 ===== */
+  .cncFrame{display:flex; justify-content:center; padding:8px; border-radius:16px;
+    background:radial-gradient(120% 120% at 50% 0%, #3a3021, #241d14 70%, #17120c 100%);
+    box-shadow:inset 0 0 0 1px rgba(255,235,200,.14), 0 14px 30px rgba(0,0,0,.4)}
+  .cncSvg{height:min(68vh, 620px); width:auto; max-width:100%; display:block;
+    filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
+
+  /* ===== 九井棋 ===== */
+  [data-g="jj"] .gb{box-shadow:inset 0 0 28px rgba(120,80,30,.3), inset 0 0 0 2px rgba(92,62,24,.5)}
+  [data-g="jj"] .gc.jjc{font-family:"Noto Sans Symbols 2","Segoe UI Symbol",Cambria,serif;
+    font-weight:700; font-size:24px; transition:background .15s}
+  [data-g="jj"] .gc.jjc:hover{background:rgba(200,150,80,.14)}
+  [data-g="jj"] .pc.o{color:#c8402c}
+  [data-g="jj"] .pc.x{color:#2b6ea8}
+  [data-g="jj"] .gb > .gc.mo, [data-g="jj"] .gb > .gc.mx{overflow:visible; position:relative; z-index:3}
+  [data-g="jj"] .pc.bigm{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+    font-size:148px; line-height:1; opacity:.26; pointer-events:none}
+  [data-g="jj"] .gc.mo{background:rgba(200,64,44,.10)}
+  [data-g="jj"] .gc.mx{background:rgba(43,110,168,.10)}
+  [data-g="jj"] .gc.q{box-shadow:inset 0 0 0 2px rgba(212,158,64,.85), inset 0 0 14px rgba(212,158,64,.22)}
+
+  /* ===== 播棋（卡拉哈）===== */
+  .manWrap{display:flex; flex-direction:column; align-items:center; margin:0 auto; width:max-content;
+    padding:18px 20px; border-radius:16px;
+    background:linear-gradient(158deg,#7d5f3e 0%,#5b432b 48%,#3b2a19 100%);
+    box-shadow:0 24px 48px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.16)}
+  .manBoard{display:flex; align-items:center; gap:14px}
+  .manMid{display:flex; flex-direction:column; gap:12px}
+  .manRow{display:grid; grid-template-columns:repeat(6, 70px); gap:10px}
+  .manPit{position:relative; width:70px; height:70px; border-radius:50%; cursor:pointer;
+    background:radial-gradient(circle at 50% 26%, #8a5f38 0%, #6a472a 52%, #432b15 100%);
+    box-shadow:inset 0 7px 13px rgba(0,0,0,.6), inset 0 -7px 12px rgba(255,215,160,.12),
+      0 0 0 2px rgba(96,64,30,.55), inset 0 0 0 2px rgba(255,235,200,.08),
+      0 2px 6px rgba(0,0,0,.35); transition:box-shadow .15s}
+  .manPit.a{box-shadow:inset 0 7px 13px rgba(0,0,0,.6), inset 0 -7px 12px rgba(255,215,160,.12),
+      0 0 0 2px rgba(196,74,52,.55), inset 0 0 0 2px rgba(255,180,160,.10), 0 2px 6px rgba(0,0,0,.35)}
+  .manPit.b{box-shadow:inset 0 7px 13px rgba(0,0,0,.6), inset 0 -7px 12px rgba(255,215,160,.12),
+      0 0 0 2px rgba(66,124,178,.55), inset 0 0 0 2px rgba(170,210,250,.10), 0 2px 6px rgba(0,0,0,.35)}
+  .manPit.act{box-shadow:inset 0 8px 16px rgba(0,0,0,.5), 0 0 0 3px rgba(226,182,88,.95),
+      0 0 16px rgba(226,182,88,.45)}
+  .manPit.act:hover{box-shadow:inset 0 8px 16px rgba(0,0,0,.45), 0 0 0 3px #ffd76a,
+      0 0 20px rgba(255,215,106,.6)}
+  .manPit.dis{cursor:default; opacity:.9}
+  .manPit .seed{position:absolute; width:13px; height:13px; margin:-6.5px 0 0 -6.5px; border-radius:50%;
+    background:radial-gradient(circle at 34% 30%, #fff8e6, #e2c496 44%, #9c7440 100%);
+    box-shadow:0 1px 3px rgba(0,0,0,.6), inset 0 -1px 2px rgba(120,80,30,.6)}
+  .manPit .cnt{position:absolute; right:-2px; bottom:-2px; min-width:20px; height:20px; padding:0 4px;
+    border-radius:10px; display:grid; place-items:center; font-size:12px; font-weight:800;
+    color:#2a1a0c; background:linear-gradient(180deg,#f0dcaa,#cba965);
+    box-shadow:0 1px 3px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.55)}
+  .manStore{width:80px; height:164px; border-radius:40px; display:grid; place-items:center;
+    background:radial-gradient(circle at 36% 24%, #2b2114, #17110a 78%);
+    box-shadow:inset 0 10px 22px rgba(0,0,0,.75), inset 0 -6px 14px rgba(120,86,40,.28),
+      0 0 0 2px rgba(255,240,214,.14); transition:box-shadow .15s}
+  .manStore.act{box-shadow:inset 0 10px 22px rgba(0,0,0,.7), 0 0 0 3px rgba(226,182,88,.85),
+      0 0 18px rgba(226,182,88,.35)}
+  .manStore .mcnt{font-size:30px; font-weight:800; color:#f2dfb4;
+    text-shadow:0 2px 6px rgba(0,0,0,.75); font-family:Cambria,'Songti SC',serif}
 </style>
 </head>
 <body>
@@ -524,7 +649,7 @@
 <main class="wrap home" id="view-home">
   <section class="homeBox">
     <h1 class="homeTitle">桌 游 大 厅</h1>
-    <p class="homeSub">棋类 · 牌类 · 共 19 款，点卡片直接进入</p>
+    <p class="homeSub">棋类 · 牌类 · 共 23 款，点卡片直接进入</p>
     <div class="homeGrid" id="homeGrid"></div>
   </section>
 </main>
@@ -2091,6 +2216,7 @@ if (typeof document !== "undefined") (function () {
   /* ---------------- 菜单与切换 ---------------- */
   var ICONS = { sanguo: "漢", xiangqi: "帥", chess: "♞", draughts: "⛂", jungle: "🐯",
     othello: "◐", gomoku: "五", go: "碁", shogi: "☖", ludo: "✈", hive: "🐝", peg: "◉", junqi: "軍",
+    tarot: "🔮", cnchk: "⭐", jj: "井", mancala: "🌰",
     ddz: "🃏", pdk: "🂡", w50k: "伍", turtle: "🐢", mahjong: "🀄", uno: "🅾" };
 
   function buildHome() {
@@ -2116,7 +2242,7 @@ if (typeof document !== "undefined") (function () {
     listEl.innerHTML = "";
     var h = E("div", "gitem" + (viewId === "home" ? " on" : ""));
     h.appendChild(E("b", null, "桌游大厅"));
-    h.appendChild(E("span", null, "全部 19 款棋牌桌游"));
+    h.appendChild(E("span", null, "全部 23 款棋牌桌游"));
     h.onclick = function () { menu.classList.remove("show"); show("home"); };
     listEl.appendChild(h);
     var s = E("div", "gitem" + (viewId === "sanguo" ? " on" : ""));
@@ -5385,6 +5511,1125 @@ if (typeof document !== "undefined") (function () {
         }
         BG.info(over ? "<b>" + msg + "</b>" : "轮到 <b>" + (turn === 0 ? "你" : "电脑") + "</b> · " + hands[turn].length + " 张" + (msg ? "<br>" + msg : ""));
       }
+      reset();
+    }
+  });
+
+  /* ============================================================
+   *  16. 塔罗牌（78 张 · 常用牌阵 · 解读）
+   * ============================================================ */
+  var TW_MAJOR = [
+    { num: "0", cn: "愚者", en: "The Fool", g: "🤡", kw: "自由 · 新的开始 · 冒险", rk: "鲁莽 · 逃避 · 没有方向",
+      t: "一切从零开始，带着好奇迈出第一步，不必等到万事俱备。", rt: "所谓自由成了逃避，先看清脚下再谈远方。" },
+    { num: "I", cn: "魔术师", en: "The Magician", g: "🧙", kw: "创造 · 意志 · 资源到位", rk: "空谈 · 虚张声势 · 用力过猛",
+      t: "条件已经齐了，把想法变成动作，主动去促成它。", rt: "只有姿态没有落实，先把手上的事做完一件。" },
+    { num: "II", cn: "女祭司", en: "The High Priestess", g: "👩‍🎤", kw: "直觉 · 静观 · 隐而未发", rk: "疏离 · 信息不明 · 自我怀疑",
+      t: "答案在心里，别急着表态，安静观察比行动更有用。", rt: "想得太多反而听不见内心，先把噪音关掉。" },
+    { num: "III", cn: "女皇", en: "The Empress", g: "👸", kw: "丰盛 · 滋养 · 创造力", rk: "过度依赖 · 消耗 · 空转",
+      t: "给的东西正在长出来，照顾人和被照顾都是此刻的主题。", rt: "付出过了头，先补自己再谈照顾别人。" },
+    { num: "IV", cn: "皇帝", en: "The Emperor", g: "🤴", kw: "秩序 · 权威 · 掌控", rk: "专断 · 僵化 · 失控",
+      t: "立规矩、定边界，把结构搭起来，事情才稳得住。", rt: "管得太紧会反弹，留一点余地。" },
+    { num: "V", cn: "教皇", en: "The Hierophant", g: "👨‍🎓", kw: "传统 · 教导 · 信念", rk: "教条 · 叛逆 · 走形式",
+      t: "向有经验的人请教，走一条被验证过的路更省力。", rt: "规矩成了束缚，是时候问一句为什么。" },
+    { num: "VI", cn: "恋人", en: "The Lovers", g: "💑", kw: "结合 · 选择 · 吸引", rk: "犹豫 · 失衡 · 价值观冲突",
+      t: "一段关系或一次选择摆在面前，跟着真正的价值取向走。", rt: "两边都想抓，先弄清自己到底要什么。" },
+    { num: "VII", cn: "战车", en: "The Chariot", g: "🏎", kw: "前进 · 意志 · 胜利", rk: "失控 · 内耗 · 方向偏了",
+      t: "把力量集中到一个方向，冲过去就能赢。", rt: "油门踩太狠，缰绳松了，先稳住再跑。" },
+    { num: "VIII", cn: "力量", en: "Strength", g: "🏋", kw: "温柔的坚定 · 耐心 · 自制", rk: "逞强 · 压抑 · 失控",
+      t: "不用力压，用耐心驯服，柔软比强硬更有力量。", rt: "硬撑只会更累，承认脆弱也是力量。" },
+    { num: "IX", cn: "隐者", en: "The Hermit", g: "🧕", kw: "独处 · 内省 · 指引", rk: "孤僻 · 回避 · 走不出来",
+      t: "退一步独处，答案在安静里，不在人群里。", rt: "独处成了躲藏，是时候重新连接。" },
+    { num: "X", cn: "命运之轮", en: "Wheel of Fortune", g: "🎡", kw: "转机 · 周期 · 时机", rk: "阻滞 · 重复 · 时机未到",
+      t: "局势正在转动，抓住窗口，别跟周期较劲。", rt: "同样的关口又来了，这次换个反应方式。" },
+    { num: "XI", cn: "正义", en: "Justice", g: "💂", kw: "公正 · 取舍 · 因果", rk: "偏颇 · 逃避责任 · 失衡",
+      t: "该算的账会算清，按事实和原则做决定。", rt: "回避的那部分迟早要面对，先诚实一点。" },
+    { num: "XII", cn: "倒吊人", en: "The Hanged Man", g: "🤸", kw: "悬停 · 换个视角 · 暂时的牺牲", rk: "无谓等待 · 拖延 · 自我消耗",
+      t: "停下来不是失败，换个角度看，僵局自己会松。", rt: "等太久了，该动的还是得动。" },
+    { num: "XIII", cn: "死神", en: "Death", g: "💀", kw: "终结 · 蜕变 · 放下", rk: "抗拒改变 · 停滞 · 拖尾",
+      t: "一个阶段确实结束了，放手才有新的开始。", rt: "明知该结束却拖着，痛感只会更长。" },
+    { num: "XIV", cn: "节制", en: "Temperance", g: "👼", kw: "调和 · 耐心 · 中庸", rk: "失衡 · 过犹不及 · 急躁",
+      t: "慢慢调比例，火候到了自然成，不必求快。", rt: "要么太满要么太缺，先把节奏找回来。" },
+    { num: "XV", cn: "恶魔", en: "The Devil", g: "🧛", kw: "欲望 · 束缚 · 执念", rk: "挣脱 · 看清 · 松开手",
+      t: "被什么绑住了？锁链其实没上锁，是你不肯松手。", rt: "开始看清那个执念，松一点就自由一点。" },
+    { num: "XVI", cn: "塔", en: "The Tower", g: "🏰", kw: "突变 · 崩塌 · 真相", rk: "勉力维持 · 延迟的崩 · 余震",
+      t: "旧的撑不住了，塌下来是为了让真的东西露出来。", rt: "还在硬撑，越早承认越少损失。" },
+    { num: "XVII", cn: "星星", en: "The Star", g: "🌟", kw: "希望 · 疗愈 · 灵感", rk: "失望 · 信心不足 · 遥不可及",
+      t: "风浪之后的一点光，许个愿，然后慢慢走。", rt: "光还在，只是你暂时不肯抬头。" },
+    { num: "XVIII", cn: "月亮", en: "The Moon", g: "🌙", kw: "迷雾 · 潜意识 · 不安", rk: "拨云见日 · 隐忧浮现 · 误解",
+      t: "路看不清就先别走快，情绪里的信息比逻辑更真。", rt: "雾正在散，看清之后再决定。" },
+    { num: "XIX", cn: "太阳", en: "The Sun", g: "☀", kw: "明亮 · 成功 · 活力", rk: "过度曝光 · 短暂阴霾 · 得意忘形",
+      t: "一切摊在阳光下，坦荡地开心就好。", rt: "光有点刺眼，收着点，别把好运当理所当然。" },
+    { num: "XX", cn: "审判", en: "Judgement", g: "🧝", kw: "唤醒 · 清算 · 关键决定", rk: "逃避 · 自我怀疑 · 迟迟不判",
+      t: "该做决定了，心里的声音已经很清楚。", rt: "还在拖那个决定，拖久了代价更大。" },
+    { num: "XXI", cn: "世界", en: "The World", g: "🌐", kw: "完成 · 圆满 · 整合", rk: "未竟 · 延迟收尾 · 差一步",
+      t: "一个循环走完了，收好成果，再开下一段。", rt: "就差最后一里，别在终点前松手。" }
+  ];
+
+  var TW_SUIT = [
+    { cn: "权杖", en: "Wands", g: "🦯", t: "以行动与热情推动局面", rt: "热情与行动受阻" },
+    { cn: "圣杯", en: "Cups", g: "🍷", t: "以情感与关系为线索", rt: "情绪内耗、关系失衡" },
+    { cn: "宝剑", en: "Swords", g: "🗡", t: "以思考与沟通为主轴", rt: "思绪混乱、言语伤人" },
+    { cn: "钱币", en: "Pentacles", g: "🪙", t: "以资源与实务为落点", rt: "资源不足、实务卡顿" }
+  ];
+
+  var TW_RANK = [
+    { cn: "一", en: "Ace", kw: "种子 · 开端", rk: "起步乏力" },
+    { cn: "二", en: "Two", kw: "平衡 · 抉择", rk: "摇摆不定" },
+    { cn: "三", en: "Three", kw: "生长 · 合作", rk: "协作不顺" },
+    { cn: "四", en: "Four", kw: "稳定 · 守成", rk: "过度保守" },
+    { cn: "五", en: "Five", kw: "冲突 · 失落", rk: "争执难解" },
+    { cn: "六", en: "Six", kw: "和谐 · 给予", rk: "施受失衡" },
+    { cn: "七", en: "Seven", kw: "试探 · 坚持", rk: "方向可疑" },
+    { cn: "八", en: "Eight", kw: "进展 · 精进", rk: "原地打转" },
+    { cn: "九", en: "Nine", kw: "接近 · 忍耐", rk: "疲惫将满" },
+    { cn: "十", en: "Ten", kw: "达成 · 负荷", rk: "过载" },
+    { cn: "侍者", en: "Page", kw: "好奇心 · 消息", rk: "浮躁、只想不做" },
+    { cn: "骑士", en: "Knight", kw: "行动力 · 推进", rk: "莽撞、冲过头" },
+    { cn: "王后", en: "Queen", kw: "成熟 · 滋养", rk: "情绪化、掌控欲" },
+    { cn: "国王", en: "King", kw: "掌控 · 担当", rk: "专断、固守" }
+  ];
+
+  var TW_SPREADS = [
+    { id: "one", nm: "单张 · 指引", h: 320, slots: [{ x: 50, y: 48, lab: "此刻的指引" }] },
+    { id: "three", nm: "三张 · 过去 现在 未来", h: 330, slots: [
+      { x: 20, y: 48, lab: "过去" }, { x: 50, y: 48, lab: "现在" }, { x: 80, y: 48, lab: "未来" }] },
+    { id: "four", nm: "四元素 · 火 水 风 土", h: 430, slots: [
+      { x: 30, y: 28, lab: "火 · 行动" }, { x: 70, y: 28, lab: "水 · 情感" },
+      { x: 30, y: 74, lab: "风 · 思维" }, { x: 70, y: 74, lab: "土 · 物质" }] },
+    { id: "choice", nm: "二选一 · 五张", h: 440, slots: [
+      { x: 16, y: 50, lab: "现状" },
+      { x: 52, y: 24, lab: "A 方案" }, { x: 84, y: 24, lab: "A 结果" },
+      { x: 52, y: 76, lab: "B 方案" }, { x: 84, y: 76, lab: "B 结果" }] },
+    { id: "celtic", nm: "凯尔特十字 · 十张", h: 700, sm: 1, slots: [
+      { x: 27, y: 44, lab: "1 现状" }, { x: 27, y: 44, lab: "2 阻碍", rot: 90 },
+      { x: 27, y: 74, lab: "3 根基" }, { x: 27, y: 15, lab: "4 显意识" },
+      { x: 9, y: 44, lab: "5 过去" }, { x: 45, y: 44, lab: "6 近未来" },
+      { x: 82, y: 84, lab: "7 自我" }, { x: 82, y: 61, lab: "8 环境" },
+      { x: 82, y: 38, lab: "9 希望与恐惧" }, { x: 82, y: 15, lab: "10 结局" }] }
+  ];
+
+  BG.reg({
+    id: "tarot", name: "塔罗牌", desc: "78 张 · 五种牌阵 · 逐牌解读",
+    help: "<p>一副完整的 78 张塔罗：<b>大阿尔卡那 22 张</b>（愚者 0 到世界 XXI）＋<b>小阿尔卡那 56 张</b>（权杖 🦯 / 圣杯 🍷 / 宝剑 🗡 / 钱币 🪙，各 14 张：A–10 与侍者、骑士、王后、国王）。</p>" +
+      "<p>用法：先选牌阵 → 点牌堆依次抽牌（可开「逆位」，抽到逆位会倒置）→ 全部抽满后点「解读」，逐位给出牌意与整体提示。点已翻开的牌可以再看一次它的含义。</p>" +
+      "<p>牌阵：单张指引、三张（过去/现在/未来）、四元素（火/水/风/土）、二选一（五张）、凯尔特十字（十张）。</p>" +
+      "<p>解读取传统韦特体系的常见牌义，属象征性的自我梳理工具，不构成任何预测或建议。</p>",
+    build: function () {
+      var host2 = document.createElement("div");
+      var f = E("div", "gbf twFrame");
+      var bar = E("div", "twBar");
+      var stage = E("div", "twStage");
+      var list = E("div", "twList");
+      f.appendChild(bar); f.appendChild(stage); f.appendChild(list);
+      host.appendChild(f);
+
+      var sp = TW_SPREADS[1];
+      var deck = [], drawn = [], rev_on = true, cur = 0, allDone = false;
+
+      function buildDeck() {
+        var d = [];
+        TW_MAJOR.forEach(function (m) { d.push({ major: m }); });
+        TW_SUIT.forEach(function (s) {
+          TW_RANK.forEach(function (r) { d.push({ suit: s, rank: r }); });
+        });
+        return d;
+      }
+      function shuffleDeck() {
+        deck = buildDeck();
+        for (var i = deck.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1)), t = deck[i]; deck[i] = deck[j]; deck[j] = t;
+        }
+        drawn = []; allDone = false;
+      }
+
+      function cardName(c) {
+        return c.major ? (c.major.cn + "（" + c.major.en + "）") : (c.suit.cn + "·" + c.rank.cn + "（" + c.rank.en + " of " + c.suit.en + "）");
+      }
+      function meaning(c, rev) {
+        if (c.major) return rev ? (c.major.rk + "。" + c.major.rt) : (c.major.kw + "。" + c.major.t);
+        return rev
+          ? (c.rank.rk + "，" + c.suit.rt + "。")
+          : (c.rank.kw + "，" + c.suit.t + "。");
+      }
+
+      function faceEl(c, rev) {
+        var d = E("div", "twFace");
+        var body = E("div", "twBody");
+        body.appendChild(E("div", "twNum", c.major ? c.major.num : c.rank.en));
+        body.appendChild(E("div", "twIcon", c.major ? c.major.g : c.suit.g));
+        body.appendChild(E("div", "twName", c.major ? c.major.cn : (c.suit.cn + "·" + c.rank.cn)));
+        body.appendChild(E("div", "twEn", c.major ? c.major.en : (c.rank.en + " of " + c.suit.en)));
+        d.appendChild(body);
+        if (rev) d.className += " rev";
+        return d;
+      }
+
+      function drawSlots() {
+        stage.innerHTML = "";
+        stage.style.height = sp.h + "px";
+        sp.slots.forEach(function (s, i) {
+          var box = E("div", "twSlot");
+          box.style.left = s.x + "%";
+          box.style.top = s.y + "%";
+          box.dataset.i = i;
+          stage.appendChild(box);
+          var c = drawn[i];
+          var szCls = sp.sm ? " sm" : "";
+          var cardEl;
+          if (c) {
+            cardEl = E("div", "twCard" + szCls);
+            var inner = E("div", "twInner");
+            var face = faceEl(c.card, c.rev);
+            cardEl.appendChild(inner);
+            inner.appendChild(face);
+            cardEl.onclick = function () {
+              BG.log(cardName(c.card) + "（" + (c.rev ? "逆位" : "正位") + "）：" + meaning(c.card, c.rev));
+            };
+          } else {
+            cardEl = E("div", "twCard twEmpty" + szCls);
+            var pi = E("div", "twInner");
+            pi.appendChild(E("div", "twBack", "🃪"));
+            cardEl.appendChild(pi);
+            cardEl.onclick = drawOne;
+          }
+          if (s.rot) cardEl.style.transform = "rotate(" + s.rot + "deg)";
+          box.appendChild(cardEl);
+          box.appendChild(E("div", "twLab", (sp.slots.length > 3 ? (i + 1) + ". " : "") + s.lab));
+        });
+      }
+
+      function deckEl() {
+        var d = E("div", "twDeck");
+        for (var i = 0; i < 3; i++) {
+          var b = E("div", "twDeckCard");
+          b.style.transform = "translate(" + (i * 2) + "px," + (-i * 2) + "px)";
+          b.appendChild(E("span", "twDeckG", "🃪"));
+          d.appendChild(b);
+        }
+        var n = E("div", "twDeckN", "牌堆 " + (78 - cur) + " / 78");
+        d.appendChild(n);
+        d.onclick = drawOne;
+        return d;
+      }
+
+      function drawOne() {
+        if (cur >= sp.slots.length) { BG.info("牌阵已满，点「解读」看结果"); return; }
+        var c = deck.pop();
+        var rev = rev_on && Math.random() < 0.42;
+        drawn.push({ card: c, rev: rev });
+        cur++;
+        render(true);
+        BG.log("第 " + cur + " 位：" + cardName(c) + "（" + (rev ? "逆位" : "正位") + "）");
+      }
+
+      function render(animate) {
+        bar.innerHTML = "";
+        TW_SPREADS.forEach(function (s) {
+          cpBtn(bar, s.nm, function () {
+            sp = s; shuffleDeck(); cur = 0; list.innerHTML = "";
+            render();
+            BG.info("牌阵：" + s.nm + " · 点牌堆抽牌");
+          }, s.id === sp.id);
+        });
+        var t = E("button", "cbtn" + (rev_on ? " on" : ""), rev_on ? "逆位：开" : "逆位：关");
+        t.onclick = function () { rev_on = !rev_on; render(); };
+        bar.appendChild(t);
+        var r = E("button", "cbtn", "重新洗牌");
+        r.onclick = function () { shuffleDeck(); cur = 0; list.innerHTML = ""; render(); BG.log("重新洗牌"); };
+        bar.appendChild(r);
+        if (drawn.length) {
+          var sh = E("button", "cbtn on", "解读");
+          sh.onclick = doRead;
+          bar.appendChild(sh);
+        }
+
+        var wrap = E("div", "twBoard");
+        wrap.appendChild(deckEl());
+        var stageWrap = E("div", "twStageWrap");
+        stageWrap.appendChild(stage);
+        wrap.appendChild(stageWrap);
+        var old = f.querySelector(".twBoard");
+        drawSlots();
+        if (old) f.replaceChild(wrap, old); else f.insertBefore(wrap, list);
+
+        BG.info(sp.nm + " · 已抽 " + drawn.length + " / " + sp.slots.length +
+          (drawn.length === sp.slots.length ? " · 点「解读」" : " · 点牌堆抽牌"));
+      }
+
+      var SUMM = [
+        { n: 0, s: "正位较多，整体偏顺：眼下这条路是走得通的，趁势推进。" },
+        { n: 1, s: "逆位较多，阻力明显：先把卡住的那一环拆开，别硬推。" },
+        { n: 2, s: "正逆各半，处在摇摆期：把最在意的那一件事排到第一位。" }
+      ];
+
+      function doRead() {
+        list.innerHTML = "";
+        var up = 0, revN = 0, maj = 0;
+        drawn.forEach(function (d, i) {
+          if (d.rev) revN++; else up++;
+          if (d.card.major) maj++;
+          var item = E("div", "twItem");
+          var h = E("div", "twItemH");
+          h.appendChild(E("span", "twIdx", (sp.slots.length > 3 ? (i + 1) + ". " : "") + sp.slots[i].lab));
+          h.appendChild(E("span", "twCardName", cardName(d.card)));
+          h.appendChild(E("span", "twPos" + (d.rev ? " rev" : ""), d.rev ? "逆位" : "正位"));
+          item.appendChild(h);
+          item.appendChild(E("div", "twText", meaning(d.card, d.rev)));
+          list.appendChild(item);
+        });
+        var sum = E("div", "twSum");
+        var k = up > revN ? 0 : (revN > up ? 1 : 2);
+        var extra = maj >= Math.ceil(drawn.length / 2) ? "大阿尔卡那占多数，这局事关较长远的结构性问题。" :
+          "小阿尔卡那占多数，事情多落在日常的具体细节上。";
+        sum.appendChild(E("div", "twSumH", "整体解读"));
+        sum.appendChild(E("div", "twText", SUMM[k].s + extra + "（正位 " + up + " · 逆位 " + revN + " · 大牌 " + maj + "）"));
+        list.appendChild(sum);
+        BG.log("解读完成：正位 " + up + " / 逆位 " + revN);
+        list.scrollIntoView({ block: "nearest" });
+        BG.info("解读已生成，见牌阵下方");
+      }
+
+      shuffleDeck();
+      render();
+    }
+  });
+
+  /* ============================================================
+   *  17. 中国跳棋（六芒星 121 孔 · 2 / 4 / 6 人）
+   * ============================================================ */
+  BG.reg({
+    id: "cnchk", name: "中国跳棋", desc: "六芒星 121 孔 · 2/4/6 人",
+    help: "<p>六芒星棋盘共 <b>121 个孔</b>：中央六边形 61 孔 ＋ 六个角各 10 孔，双方各占一个角、各 10 子。</p>" +
+      "<p><b>人数</b>：可选 <b>2 人</b>（下 ↔ 上）、<b>4 人</b>（下 · 右上 · 上 · 左下）、<b>6 人</b>（六个角各一方）。你执<b>红</b>、坐在下方，其余各方由电脑托管。</p>" +
+      "<p>走法：① 向相邻空孔<b>走一步</b>；② 跳过相邻的一枚棋子（敌我皆可）落到正后方的空孔，<b>可以连跳</b>，一次连跳算一着，可随时按「结束连跳」收手。</p>" +
+      "<p>目标：把自己 10 枚棋子全部送进<b>正对面的角</b>，先达成者胜。</p>",
+    build: function () {
+      var ROWS = [1, 2, 3, 4, 13, 12, 11, 10, 9, 10, 11, 12, 13, 4, 3, 2, 1];
+      var HEXC = [5, 6, 7, 8, 9, 8, 7, 6, 5];
+      var DY = 0.866;
+      var ANGMAP = { bottom: -90, lr: -30, ur: 30, top: 90, ul: 150, ll: 210 };
+      var OPP = { bottom: "top", top: "bottom", lr: "ul", ul: "lr", ur: "ll", ll: "ur" };
+      var SETUPS = { 2: ["bottom", "top"], 4: ["bottom", "ur", "top", "ll"], 6: ["bottom", "lr", "ur", "top", "ul", "ll"] };
+      var COLS = [
+        { n: "红", a: "#ff8f78", b: "#d84630", c: "#7d1a12" },
+        { n: "蓝", a: "#93c8f7", b: "#2f6fb5", c: "#0f3560" },
+        { n: "绿", a: "#9be0b0", b: "#2f9e5f", c: "#0d4b2b" },
+        { n: "黄", a: "#ffe09a", b: "#d9a521", c: "#7d5a0c" },
+        { n: "紫", a: "#c9a8f0", b: "#8352c6", c: "#3d1a70" },
+        { n: "青", a: "#9fdfe4", b: "#1f97a4", c: "#0a4f57" }
+      ];
+
+      var holes = [], byKey = {}, byId = [];
+      ROWS.forEach(function (n, r) {
+        for (var i = 0; i < n; i++) {
+          var hx = 2 * i - (n - 1);
+          var h = { id: holes.length, r: r, i: i, hx: hx, hy: r,
+            x: (i - (n - 1) / 2), y: r * DY };
+          h.key = hx + "," + r;
+          h.arm = armOf(r, i, n);
+          byKey[h.key] = h; byId[h.id] = h; holes.push(h);
+        }
+      });
+      function armOf(r, i, n) {
+        if (r <= 3) return "top";
+        if (r >= 13) return "bottom";
+        var hc = HEXC[r - 4], extra = (n - hc) / 2;
+        if (i < extra) return r <= 7 ? "ul" : "ll";
+        if (i >= n - extra) return r <= 7 ? "ur" : "lr";
+        return "hex";
+      }
+      var DIRS = [[2, 0], [-2, 0], [1, 1], [1, -1], [-1, 1], [-1, -1]];
+      holes.forEach(function (h) {
+        h.nb = DIRS.map(function (d) { return byKey[(h.hx + d[0]) + "," + (h.hy + d[1])]; }).filter(Boolean);
+      });
+
+      function distMap(arm) {
+        var d = {}, q = [];
+        holes.forEach(function (h) { if (h.arm === arm) { d[h.id] = 0; q.push(h); } });
+        for (var k = 0; k < q.length; k++) {
+          var cur = q[k];
+          cur.nb.forEach(function (n2) { if (d[n2.id] === undefined) { d[n2.id] = d[cur.id] + 1; q.push(n2); } });
+        }
+        return d;
+      }
+      var DCACHE = {};
+      function dist(arm) { return DCACHE[arm] || (DCACHE[arm] = distMap(arm)); }
+
+      var bbox = { x0: 1e9, y0: 1e9, x1: -1e9, y1: -1e9 };
+      holes.forEach(function (h) {
+        bbox.x0 = Math.min(bbox.x0, h.x); bbox.x1 = Math.max(bbox.x1, h.x);
+        bbox.y0 = Math.min(bbox.y0, h.y); bbox.y1 = Math.max(bbox.y1, h.y);
+      });
+      var PAD = 1.05, OFFX = -bbox.x0 + PAD, OFFY = -bbox.y0 + PAD;
+      holes.forEach(function (h) { h.px = h.x + OFFX; h.py = h.y + OFFY; });
+      var VW = (bbox.x1 - bbox.x0) + PAD * 2, VH = (bbox.y1 - bbox.y0) + PAD * 2;
+      var CX = (bbox.x0 + bbox.x1) / 2 + OFFX, CY = (bbox.y0 + bbox.y1) / 2 + OFFY;
+      holes.forEach(function (h) { h.dc = Math.sqrt((h.px - CX) * (h.px - CX) + (h.py - CY) * (h.py - CY)); });
+
+      var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("class", "cncSvg");
+      svg.setAttribute("viewBox", "0 0 " + VW.toFixed(2) + " " + VH.toFixed(2));
+
+      /* ---- 星形轮廓 ---- */
+      var R_TIP = (CY - OFFY) + 0.5, R_NOTCH = 4.0 + 0.5;
+      function starPoly(m) {
+        var ps = [];
+        for (var si = 0; si < 12; si++) {
+          var ang = (90 - si * 30) * Math.PI / 180, rad = ((si % 2 === 0) ? R_TIP : R_NOTCH) * m;
+          ps.push((CX + Math.cos(ang) * rad).toFixed(3) + "," + (CY - Math.sin(ang) * rad).toFixed(3));
+        }
+        return ps.join(" ");
+      }
+      var poly = starPoly(1);
+
+      var defs = document.createElementNS("http://www.w3.org/2000/svg", "defs");
+      var gradHtml = '<radialGradient id="cncW1" cx="32%" cy="20%" r="96%">' +
+        '<stop offset="0" stop-color="#f0d9a6"/><stop offset="38%" stop-color="#dcbd88"/>' +
+        '<stop offset="74%" stop-color="#bd9765"/><stop offset="100%" stop-color="#8a6a44"/></radialGradient>' +
+        '<radialGradient id="cncHole" cx="40%" cy="30%" r="80%">' +
+        '<stop offset="0" stop-color="#33220e"/><stop offset="52%" stop-color="#5b3f1e"/>' +
+        '<stop offset="88%" stop-color="#8a6a3e"/><stop offset="100%" stop-color="#a98a58"/></radialGradient>' +
+        '<linearGradient id="cncRim" x1="0" y1="0" x2="0" y2="1">' +
+        '<stop offset="0" stop-color="rgba(255,246,226,.85)"/><stop offset="1" stop-color="rgba(255,246,226,.15)"/></linearGradient>' +
+        '<radialGradient id="cncVig" cx="50%" cy="45%" r="60%">' +
+        '<stop offset="52%" stop-color="rgba(60,34,8,0)"/><stop offset="100%" stop-color="rgba(58,30,6,.38)"/></radialGradient>' +
+        '<filter id="cncSh" x="-60%" y="-60%" width="220%" height="220%">' +
+        '<feDropShadow dx="0" dy="0.045" stdDeviation="0.055" flood-color="#2a1a08" flood-opacity="0.55"/></filter>' +
+        '<filter id="cncIn" x="-20%" y="-20%" width="140%" height="140%">' +
+        '<feDropShadow dx="0" dy="0.05" stdDeviation="0.06" flood-color="#3a2410" flood-opacity="0.45"/></filter>';
+      COLS.forEach(function (c, i) {
+        gradHtml += '<radialGradient id="cncP' + (i + 1) + '" cx="33%" cy="26%" r="80%">' +
+          '<stop offset="0" stop-color="' + c.a + '"/><stop offset="46%" stop-color="' + c.b + '"/>' +
+          '<stop offset="100%" stop-color="' + c.c + '"/></radialGradient>';
+      });
+      defs.innerHTML = gradHtml + '<clipPath id="cncClip"><polygon points="' + poly + '"/></clipPath>';
+      svg.appendChild(defs);
+
+      var NS = "http://www.w3.org/2000/svg";
+      function mk(tag, at) {
+        var n = document.createElementNS(NS, tag);
+        for (var k in at) n.setAttribute(k, at[k]);
+        return n;
+      }
+      /* 木面 + 木纹（裁剪在星形内） */
+      var gWood = mk("g", { "clip-path": "url(#cncClip)" });
+      gWood.appendChild(mk("rect", { x: 0, y: 0, width: VW, height: VH, fill: "url(#cncW1)" }));
+      for (var gi = 0; gi < 15; gi++) {
+        var gy = 0.55 + gi * 1.02;
+        gWood.appendChild(mk("path", {
+          d: "M -1 " + gy.toFixed(2) + " Q " + (VW / 2).toFixed(1) + " " + (gy + (gi % 2 ? 0.34 : -0.34)).toFixed(2) +
+            " " + (VW + 1).toFixed(1) + " " + (gy + (gi % 3 ? 0.1 : -0.22)).toFixed(2),
+          fill: "none", stroke: "rgba(112,80,42,.16)", "stroke-width": gi % 4 === 0 ? 0.07 : 0.04
+        }));
+      }
+      gWood.appendChild(mk("rect", { x: 0, y: 0, width: VW, height: VH, fill: "url(#cncVig)" }));
+      /* 边缘：暗底托 + 双线描边 */
+      svg.appendChild(mk("polygon", { points: starPoly(1.055), fill: "#3b2716", stroke: "#20150b",
+        "stroke-width": 0.05, "stroke-linejoin": "round" }));
+      svg.appendChild(gWood);
+      svg.appendChild(mk("polygon", { points: poly, fill: "none", stroke: "rgba(70,44,18,.85)", "stroke-width": 0.13,
+        "stroke-linejoin": "round" }));
+      svg.appendChild(mk("polygon", { points: poly, fill: "none", stroke: "rgba(255,243,214,.55)", "stroke-width": 0.04,
+        "stroke-linejoin": "round", filter: "url(#cncIn)" }));
+      svg.appendChild(mk("polygon", { points: starPoly(0.955), fill: "none", stroke: "rgba(92,60,26,.22)",
+        "stroke-width": 0.05, "stroke-linejoin": "round" }));
+
+      var gHole = mk("g", {}), gTip = mk("g", {}), gMark = mk("g", {}), gPiece = mk("g", {});
+      svg.appendChild(gHole); svg.appendChild(gTip); svg.appendChild(gMark); svg.appendChild(gPiece);
+
+      var holeEls = [], pieceEls = [];
+      holes.forEach(function (h) {
+        var ring = mk("circle", { cx: h.px, cy: h.py, r: 0.36, fill: "none",
+          stroke: "rgba(255,244,222,.22)", "stroke-width": 0.028 });
+        gHole.appendChild(ring);
+        var c = mk("circle", { cx: h.px, cy: h.py, r: 0.315, fill: "url(#cncHole)" });
+        gHole.appendChild(c);
+        holeEls[h.id] = c;
+
+        var p = mk("g", {});
+        p.style.display = "none";
+        p.style.cursor = "pointer";
+        var body = mk("circle", { cx: h.px, cy: h.py, r: 0.3, filter: "url(#cncSh)",
+          stroke: "rgba(255,255,255,.42)", "stroke-width": 0.022 });
+        var gl = mk("circle", { cx: h.px - 0.085, cy: h.py - 0.095, r: 0.088, fill: "rgba(255,255,255,.52)" });
+        var gl2 = mk("ellipse", { cx: h.px, cy: h.py + 0.17, rx: 0.16, ry: 0.06, fill: "rgba(0,0,0,.14)" });
+        p.appendChild(body); p.appendChild(gl2); p.appendChild(gl);
+        p.onclick = function () { onHole(h.id); };
+        gPiece.appendChild(p);
+        pieceEls[h.id] = { g: p, body: body };
+      });
+
+      var wrap = E("div", "cncFrame");
+      wrap.appendChild(svg);
+      host.appendChild(wrap);
+
+      /* ---------- 状态 ---------- */
+      var n = 2, seats = SETUPS[2], occ = {}, turn = 0, over = false;
+      var sel = null, moves = { steps: [], jumps: [] }, chainFrom = null, chainPath = [], busy = false;
+
+      function seatArm(s) { return seats[s]; }
+      function seatGoal(s) { return OPP[seats[s]]; }
+      function reset(np) {
+        n = np || n; seats = SETUPS[n];
+        holes.forEach(function (h) { occ[h.id] = 0; });
+        for (var s = 0; s < n; s++)
+          holes.forEach(function (h) { if (h.arm === seats[s]) occ[h.id] = s + 1; });
+        turn = 0; over = false; sel = null; chainFrom = null; chainPath = [];
+        moves = { steps: [], jumps: [] }; busy = false;
+        paintArmRings();
+        render();
+        BG.resetLog();
+        BG.log("开局：" + n + " 人 · 你执红（下方）");
+      }
+
+      function paintArmRings() {
+        holes.forEach(function (h) {
+          var s = -1;
+          for (var k = 0; k < n; k++) if (seats[k] === h.arm) s = k;
+          var c = holeEls[h.id];
+          if (s >= 0) {
+            c.setAttribute("fill", "url(#cncHole)");
+            c.setAttribute("stroke", COLS[s].b);
+            c.setAttribute("stroke-width", "0.1");
+          } else {
+            c.setAttribute("stroke", "none");
+          }
+        });
+        while (gTip.firstChild) gTip.removeChild(gTip.firstChild);
+        for (var s2 = 0; s2 < n; s2++) {
+          var arm = seats[s2], tip = null;
+          holes.forEach(function (h) { if (h.arm === arm && (!tip || h.dc > tip.dc)) tip = h; });
+          gTip.appendChild(mk("circle", { cx: tip.px, cy: tip.py, r: 0.46, fill: "none",
+            stroke: COLS[s2].b, "stroke-width": 0.09, opacity: 0.9 }));
+        }
+      }
+
+      function piecesOf(p) { return holes.filter(function (h) { return occ[h.id] === p; }); }
+      function stepTargets(id) {
+        return byId[id].nb.filter(function (x) { return !occ[x.id]; }).map(function (x) { return x.id; });
+      }
+      function jumpTargets(id) {
+        var out = [];
+        byId[id].nb.forEach(function (mid) {
+          if (!occ[mid.id]) return;
+          var dx = mid.hx - byId[id].hx, dy = mid.hy - byId[id].hy;
+          var bey = byKey[(mid.hx + dx) + "," + (mid.hy + dy)];
+          if (bey && !occ[bey.id]) out.push(bey.id);
+        });
+        return out;
+      }
+      function countIn(s) {
+        var g = seatGoal(s), c = 0;
+        holes.forEach(function (h) { if (h.arm === g && occ[h.id] === s + 1) c++; });
+        return c;
+      }
+      function won(s) { return countIn(s) === 10; }
+
+      function clearMarks() { while (gMark.firstChild) gMark.removeChild(gMark.firstChild); }
+      function mark(id, kind) {
+        var h = byId[id], c;
+        if (kind === "step") {
+          c = mk("circle", { cx: h.px, cy: h.py, r: 0.125, fill: "#3fd487", stroke: "rgba(0,40,20,.35)", "stroke-width": 0.02 });
+        } else {
+          c = mk("circle", { cx: h.px, cy: h.py, r: 0.315, fill: "none", stroke: "#ffcf4d", "stroke-width": 0.075 });
+        }
+        c.style.cursor = "pointer";
+        c.onclick = function () { onHole(id); };
+        gMark.appendChild(c);
+      }
+
+      function render() {
+        holes.forEach(function (h) {
+          var pe = pieceEls[h.id], v = occ[h.id];
+          if (!v) { pe.g.style.display = "none"; return; }
+          pe.g.style.display = "";
+          pe.body.setAttribute("fill", "url(#cncP" + v + ")");
+          var on = (sel === h.id);
+          pe.body.setAttribute("stroke", on ? "#fff3c4" : "rgba(255,255,255,.42)");
+          pe.body.setAttribute("stroke-width", on ? "0.075" : "0.022");
+        });
+        clearMarks();
+        moves.steps.forEach(function (id) { mark(id, "step"); });
+        moves.jumps.forEach(function (id) { mark(id, "jump"); });
+
+        var head;
+        if (over) head = "<b>" + COLS[turn].n + "方 完成 10 子 · 对局结束</b>";
+        else if (turn === 0) {
+          head = "轮到你（<b style='color:" + COLS[0].b + "'>红</b>） · 角内 " + countIn(0) + " / 10";
+          if (chainFrom !== null) head += " · 可继续连跳";
+          else if (busy) head += " · 走子中…";
+        } else head = "轮到 <b style='color:" + COLS[turn].b + "'>" + COLS[turn].n + "</b>方（电脑）…";
+        var chips = [];
+        for (var s = 0; s < n; s++)
+          chips.push("<span style='color:" + COLS[s].b + "'>" + COLS[s].n + " " + countIn(s) + "/10</span>");
+        BG.info(head + "<br>" + chips.join(" · ") + "<br><span style='opacity:.7'>各方目标＝正对面的角</span>");
+
+        var bt = document.getElementById("ogOpts");
+        bt.innerHTML = "";
+        if (chainFrom !== null) cpBtn(bt, "结束连跳", function () { endChain(); }, 1);
+        [2, 4, 6].forEach(function (k) {
+          cpBtn(bt, k + " 人", function () { reset(k); }, k === n ? 1 : 0);
+        });
+        cpBtn(bt, "重开", function () { reset(n); });
+      }
+
+      function endChain() {
+        chainFrom = null; chainPath = []; sel = null;
+        moves = { steps: [], jumps: [] };
+        nextTurn();
+      }
+
+      function selectPiece(id) {
+        sel = id;
+        moves = { steps: stepTargets(id), jumps: jumpTargets(id) };
+        render();
+      }
+
+      function onHole(id) {
+        if (over || turn !== 0 || busy) return;
+        if (occ[id] === 1) {
+          if (chainFrom !== null) return;
+          selectPiece(id); return;
+        }
+        if (sel === null) return;
+        if (moves.steps.indexOf(id) >= 0) {
+          var from = sel;
+          occ[sel] = 0; occ[id] = 1; sel = null; moves = { steps: [], jumps: [] };
+          BG.log("你 " + nm(from) + " → " + nm(id));
+          if (checkEnd(0)) return;
+          nextTurn(); return;
+        }
+        if (moves.jumps.indexOf(id) >= 0) {
+          var from0 = chainPath.length ? chainPath[0] : sel;
+          occ[sel] = 0; occ[id] = 1; sel = id;
+          var more = jumpTargets(id);
+          if (more.length) {
+            chainFrom = id; chainPath.push(id);
+            moves = { steps: [], jumps: more };
+            render();
+          } else {
+            var hops = chainPath.length + 1;
+            chainFrom = null; chainPath = []; moves = { steps: [], jumps: [] };
+            BG.log("你 " + nm(from0) + " → " + nm(id) + (hops > 1 ? "（连跳 " + hops + "）" : ""));
+            if (checkEnd(0)) return;
+            nextTurn();
+          }
+        }
+      }
+      function nm(id) { var h = byId[id]; return (h.i + 1) + "·" + (h.r + 1); }
+
+      function checkEnd(s) {
+        if (!won(s)) return false;
+        over = true; turn = s; sel = null; chainFrom = null; moves = { steps: [], jumps: [] };
+        render();
+        BG.log(COLS[s].n + "方 10 子全部到位，获胜");
+        return true;
+      }
+
+      function nextTurn() {
+        turn = (turn + 1) % n;
+        sel = null; chainFrom = null; chainPath = []; moves = { steps: [], jumps: [] };
+        render();
+        if (!over && turn !== 0) setTimeout(aiTurn, 280);
+      }
+
+      /* ---------- 电脑 ---------- */
+      function aiTurn() {
+        if (over || turn === 0) return;
+        var s = turn, D = dist(seatGoal(s));
+        var base = 0, mine = [];
+        holes.forEach(function (h) {
+          if (occ[h.id] === s + 1) { base += D[h.id]; mine.push(h.id); }
+        });
+        var best = null, bestScore = 1e9, budget = 6000;
+        function consider(from, to, jumps) {
+          var df = D[from], dt = D[to];
+          if (jumps && dt >= df) return;
+          var sc = base - df + dt - jumps * 0.01;
+          if (sc < bestScore) { bestScore = sc; best = { from: from, to: to, j: jumps }; }
+        }
+        function jt(id, vis) {
+          var out = [];
+          byId[id].nb.forEach(function (mid) {
+            if (!occ[mid.id]) return;
+            var dx = mid.hx - byId[id].hx, dy = mid.hy - byId[id].hy;
+            var bey = byKey[(mid.hx + dx) + "," + (mid.hy + dy)];
+            if (bey && !occ[bey.id] && !vis[bey.id]) out.push(bey.id);
+          });
+          return out;
+        }
+        function dfs(from, cur, vis, depth, jumps) {
+          if (budget-- < 0 || depth > 10) return;
+          if (depth > 0) consider(from, cur, jumps);
+          jt(cur, vis).forEach(function (nx) {
+            vis[nx] = 1; dfs(from, nx, vis, depth + 1, jumps + 1); delete vis[nx];
+          });
+        }
+        mine.forEach(function (h) {
+          var vis = {}; vis[h] = 1;
+          dfs(h, h, vis, 0, 0);
+          stepTargets(h).forEach(function (t) { consider(h, t, 0); });
+        });
+        if (!best) { nextTurn(); return; }
+        occ[best.from] = 0; occ[best.to] = s + 1;
+        BG.log(COLS[s].n + " " + nm(best.from) + " → " + nm(best.to) + (best.j > 1 ? "（连跳 " + best.j + "）" : ""));
+        render();
+        if (checkEnd(s)) return;
+        setTimeout(function () { if (!over) nextTurn(); }, 200);
+      }
+
+      reset(2);
+    }
+  });
+
+  /* ============================================================
+   *  18. 九井棋（9×9 大井套小井）
+   * ============================================================ */
+  BG.reg({
+    id: "jj", name: "九井棋", desc: "9×9 大井套小井 · 连三占地",
+    help: "<p>9×9 盘分成 <b>9 个大格</b>，每个大格是一个 3×3 的井字棋。</p>" +
+      "<p>① 先手执 <b>○</b>、后手执 <b>✕</b>，轮流落子在任一空格。<br>" +
+      "② <b>落点决定对手的落区</b>：你在某个大格里的第几行第几列落子，对手下一步就必须去<b>对应位置的大格</b>里落子。<br>" +
+      "③ 若指定的大格已被占下或已下满，对手可<b>任选</b>一个还能下的大格。<br>" +
+      "④ 在某个大格里先连成三子，就<b>占下这个大格</b>（整格锁定，显示大号 ○／✕）。<br>" +
+      "⑤ 在 3×3 的大格层面先连成三格者胜；9 个大格全部分出胜负仍无三连，则占地多者胜。</p>",
+    build: function () {
+      var SIZE = 50, nd = BG.grid(9, 9, SIZE), cells = nd.cells;
+      var B, M, turn, over, forced, aiSide, aiOn;
+      var lines3 = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+
+      for (var y = 0; y < 9; y++) for (var x = 0; x < 9; x++) {
+        var c = cells[y][x];
+        if (x % 3 === 2 && x !== 8) c.style.borderRight = "3px solid rgba(86,54,20,.75)";
+        if (y % 3 === 2 && y !== 8) c.style.borderBottom = "3px solid rgba(86,54,20,.75)";
+      }
+
+      function reset() {
+        B = []; M = [];
+        for (var y = 0; y < 9; y++) { B[y] = []; for (var x = 0; x < 9; x++) B[y][x] = 0; }
+        for (var i = 0; i < 3; i++) M[i] = [0, 0, 0];
+        turn = 1; over = false; forced = null;
+        render();
+        BG.resetLog();
+        BG.log("开局：○ 先行");
+      }
+      function mark(p) { return p === 1 ? "○" : "✕"; }
+      function name(p) { return p === 1 ? "○ 方" : "✕ 方"; }
+
+      /* 判定某个大格的三连（内部 3×3） */
+      function cellWinner(mx, my) {
+        var g = [], i, j;
+        for (j = 0; j < 3; j++) for (i = 0; i < 3; i++) g.push(B[my * 3 + j][mx * 3 + i]);
+        for (var k = 0; k < 8; k++) {
+          var L = lines3[k];
+          if (g[L[0]] && g[L[0]] === g[L[1]] && g[L[1]] === g[L[2]]) return g[L[0]];
+        }
+        return 0;
+      }
+      function cellFull(mx, my) {
+        for (var j = 0; j < 3; j++) for (var i = 0; i < 3; i++) if (!B[my * 3 + j][mx * 3 + i]) return false;
+        return true;
+      }
+      function macroWinner() {
+        for (var k = 0; k < 8; k++) {
+          var L = lines3[k];
+          var a = M[Math.floor(L[0] / 3)][L[0] % 3], b = M[Math.floor(L[1] / 3)][L[1] % 3], c = M[Math.floor(L[2] / 3)][L[2] % 3];
+          if (a && a === b && b === c) return a;
+        }
+        return 0;
+      }
+      function macroLeft() {
+        var cnt = { 1: 0, 2: 0, open: 0 };
+        for (var j = 0; j < 3; j++) for (var i = 0; i < 3; i++) {
+          if (M[j][i]) cnt[M[j][i]]++;
+          else if (!cellFull(i, j)) cnt.open++;
+        }
+        return cnt;
+      }
+      function legalMoves() {
+        var out = [];
+        if (forced && !M[forced[1]][forced[0]] && !cellFull(forced[0], forced[1])) {
+          var mx = forced[0], my = forced[1];
+          for (var j = 0; j < 3; j++) for (var i = 0; i < 3; i++) {
+            var x = mx * 3 + i, yy = my * 3 + j;
+            if (!B[yy][x]) out.push({ x: x, y: yy });
+          }
+        } else {
+          for (var yy2 = 0; yy2 < 9; yy2++) for (var xx2 = 0; xx2 < 9; xx2++) {
+            var mb = ((xx2 / 3) | 0), mbY = ((yy2 / 3) | 0);
+            if (M[mbY][mb] || cellFull(mb, mbY)) continue;
+            if (!B[yy2][xx2]) out.push({ x: xx2, y: yy2 });
+          }
+        }
+        return out;
+      }
+      function place(x, y, p) {
+        B[y][x] = p;
+        var mx = (x / 3) | 0, my = (y / 3) | 0;
+        var w = cellWinner(mx, my);
+        if (w) {
+          M[my][mx] = w;
+          BG.log(name(w) + " 占下大格 " + "(" + (mx + 1) + "," + (my + 1) + ")");
+        }
+        forced = [x % 3, y % 3];
+        if (M[y % 3][x % 3] || cellFull(x % 3, y % 3)) forced = null;
+        BG.log(name(p) + " 落子 (" + (x + 1) + "," + (y + 1) + ")" + (forced ? " → 对手须下 (" + (forced[0] + 1) + "," + (forced[1] + 1) + ") 区" : " → 对手自由选格"));
+      }
+
+      function render() {
+        for (var y = 0; y < 9; y++) for (var x = 0; x < 9; x++) {
+          var c = cells[y][x], mx = (x / 3) | 0, my = (y / 3) | 0, v = B[y][x];
+          c.className = "gc jjc";
+          c.innerHTML = "";
+          if (M[my][mx]) {
+            c.classList.add(M[my][mx] === 1 ? "mo" : "mx");
+            c.style.cursor = "default";
+            if (x % 3 === 1 && y % 3 === 1) {
+              var sp = E("span", "pc bigm " + (M[my][mx] === 1 ? "o" : "x"), mark(M[my][mx]));
+              c.appendChild(sp);
+            }
+          } else {
+            if (v) BG.put(c, mark(v), v === 1 ? "o" : "x");
+            if (forced && forced[0] === mx && forced[1] === my) c.classList.add("q");
+          }
+        }
+        var head;
+        if (over) head = "<b>" + (over === "draw" ? "和局" : name(over) + " 获胜") + "</b>";
+        else head = "轮到 <b>" + name(turn) + "</b>" + (forced ? " · 须在 (" + (forced[0] + 1) + "," + (forced[1] + 1) + ") 区落子" : " · 可任选空格");
+        var cnt = macroLeft();
+        BG.info(head + "<br>大格：○ " + cnt[1] + " · ✕ " + cnt[2] + " · 未定 " + cnt.open);
+
+        var bt = document.getElementById("ogOpts");
+        bt.innerHTML = "";
+        cpBtn(bt, aiOn ? "对手：电脑" : "对手：双人", function () { aiOn = !aiOn; reset(); }, aiOn ? 1 : 0);
+        cpBtn(bt, "重开", reset);
+      }
+
+      function checkOver() {
+        var w = macroWinner();
+        if (w) { over = w; render(); BG.log(name(w) + " 大格三连，获胜"); return true; }
+        var cnt = macroLeft();
+        if (cnt.open === 0) {
+          over = (cnt[1] === cnt[2]) ? "draw" : (cnt[1] > cnt[2] ? 1 : 2);
+          render();
+          BG.log(over === "draw" ? "九格已定，和局" : name(over) + " 占地更多，获胜");
+          return true;
+        }
+        return false;
+      }
+
+      function done(x, y, p) {
+        place(x, y, p);
+        if (checkOver()) { turn = p; return; }
+        turn = p === 1 ? 2 : 1;
+        render();
+        if (aiOn && turn === 2) setTimeout(aiMove, 240);
+      }
+
+      function aiMove() {
+        if (over || turn !== 2 || !aiOn) return;
+        var list = legalMoves();
+        if (!list.length) { render(); return; }
+        var best = null, bestSc = -1e9;
+        list.forEach(function (m, idx) {
+          var sc = evalMove(m.x, m.y, 2) - idx * 0.001;
+          if (sc > bestSc) { bestSc = sc; best = m; }
+        });
+        done(best.x, best.y, 2);
+      }
+      /* 粗略估值：自己吃掉大格 + 阻断对方 + 把对手送进烂格子 */
+      function evalMove(x, y, p) {
+        var mx = (x / 3) | 0, my = (y / 3) | 0;
+        var save = B[y][x];
+        B[y][x] = p;
+        var w = cellWinner(mx, my), sc = 0;
+        if (w === p) {
+          M[my][mx] = p;
+          var mw = macroWinner();
+          sc += mw === p ? 400 : 60;
+          M[my][mx] = 0;
+        } else {
+          /* 阻断：对方若占此处会成三 */
+          B[y][x] = p === 1 ? 2 : 1;
+          if (cellWinner(mx, my) === (p === 1 ? 2 : 1)) sc += 34;
+          B[y][x] = save;
+        }
+        B[y][x] = save;
+        /* 送去的大格是否有价值 */
+        var tx = x % 3, ty = y % 3;
+        if (M[ty][tx] || cellFull(tx, ty)) sc -= 8;   /* 送对手自由选格，略亏 */
+        else {
+          var open = 0, mine = 0;
+          for (var j = 0; j < 3; j++) for (var i = 0; i < 3; i++) {
+            var v = B[ty * 3 + j][tx * 3 + i];
+            if (!v) open++; else if (v === p) mine++;
+          }
+          sc += mine * 0.6 - open * 0.2;
+        }
+        /* 位置分散一点：中心略优 */
+        if (x % 3 === 1 && y % 3 === 1) sc += 1.2;
+        return sc;
+      }
+
+      nd.el.addEventListener("click", function (ev) {
+        var t = BG.cellAt(ev);
+        if (!t || over) return;
+        if (aiOn && turn === 2) return;
+        var legal = legalMoves(), ok = false;
+        for (var i = 0; i < legal.length; i++) if (legal[i].x === t.x && legal[i].y === t.y) { ok = true; break; }
+        if (!ok) { BG.log("此格不可落子"); return; }
+        done(t.x, t.y, turn);
+      });
+
+      aiOn = true;
+      BG.opt("对手：电脑", function () { reset(); });
+      reset();
+    }
+  });
+
+  /* ============================================================
+   *  19. 播棋（Kalah 6＋6 洞）
+   * ============================================================ */
+  BG.reg({
+    id: "mancala", name: "播棋", desc: "卡拉哈 · 6 洞 4 子 · 抢先收子",
+    help: "<p><b>卡拉哈（Kalah）</b>，播棋家族最流行的一种：双方各 6 个小洞（每洞 4 颗种子）与 1 个大仓库，先手在下。</p>" +
+      "<p>① 轮到你时，点自己半场任一有子的洞，<b>取出全部种子</b>，逆时针逐洞播下，每洞 1 颗；经过<b>自己的仓库</b>放 1 颗，<b>跳过对方的仓库</b>。<br>" +
+      "② 最后一颗落进<b>自己的仓库</b> → 可以再走一手（可连续）。<br>" +
+      "③ 最后一颗落进<b>自己半场原本空的洞</b> → 把这一颗和<b>对面洞里全部种子</b>一起收进自己的仓库（吃子）。<br>" +
+      "④ 一方半场 6 洞全空即终局，另一方把剩余种子全部扫进仓库；<b>仓库种子多者胜</b>，相同为和。</p>",
+    build: function () {
+      var PITS = 6, SEEDS = 4;
+      var COLS = ["#c8402c", "#2f6fb5"];
+      var st, turn, over, busy, aiOn;
+
+      var wrap = E("div", "manWrap");
+      var board = E("div", "manBoard");
+      board.dataset.g = "mancala";
+      var storeL = E("div", "manStore sl");
+      var mid = E("div", "manMid");
+      var topRow = E("div", "manRow"), botRow = E("div", "manRow");
+      var storeR = E("div", "manStore sr");
+      mid.appendChild(topRow); mid.appendChild(botRow);
+      board.appendChild(storeL); board.appendChild(mid); board.appendChild(storeR);
+      wrap.appendChild(board);
+      host.appendChild(wrap);
+      storeL.innerHTML = '<div class="mcnt">0</div>';
+      storeR.innerHTML = '<div class="mcnt">0</div>';
+
+      var pitEls = [];
+      function mkPit(idx, hostRow) {
+        var p = E("div", "manPit");
+        p.dataset.i = idx;
+        p.onclick = function () { clickPit(idx); };
+        hostRow.appendChild(p);
+        pitEls[idx] = p;
+      }
+      /* 下排：位置 0(左)…5(右)；上排：位置 12(左)…7(右) */
+      for (var i = 0; i < 6; i++) mkPit(i, botRow);
+      for (var j = 12; j >= 7; j--) mkPit(j, topRow);
+
+      function own(s) { return s === 0 ? [0, 1, 2, 3, 4, 5] : [7, 8, 9, 10, 11, 12]; }
+      function storeOf(s) { return s === 0 ? 6 : 13; }
+      function oppStore(s) { return s === 0 ? 13 : 6; }
+      function isOwn(s, i) { return own(s).indexOf(i) >= 0; }
+      function opposite(i) {
+        if (i <= 5) return 12 - i;
+        return 12 - i;
+      }
+
+      function reset() {
+        st = { pit: [], store: [0, 0] };
+        for (var i = 0; i < 14; i++) st.pit[i] = 0;
+        for (var k = 0; k < 6; k++) { st.pit[k] = SEEDS; st.pit[7 + k] = SEEDS; }
+        turn = 0; over = false; busy = false;
+        render();
+        BG.resetLog();
+        BG.log("开局：你（红 · 下方）先行");
+      }
+
+      function render() {
+        var list = [0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12];
+        for (var q = 0; q < list.length; q++) {
+          var i = list[q];
+          var el = pitEls[i], c = st.pit[i];
+          el.innerHTML = "";
+          el.className = "manPit" + (isOwn(0, i) ? " a" : " b");
+          if (over) el.classList.add("dis");
+          if (!over && turn === 0 && !busy && isOwn(0, i) && c > 0) el.classList.add("act");
+          layout(el, c, i);
+        }
+        storeL.innerHTML = '<div class="mcnt">' + st.store[1] + "</div>";
+        storeR.innerHTML = '<div class="mcnt">' + st.store[0] + "</div>";
+        storeL.className = "manStore sl" + (turn === 1 && !over ? " act" : "");
+        storeR.className = "manStore sr" + (turn === 0 && !over ? " act" : "");
+
+        var head;
+        if (over) head = "<b>" + (over === "draw" ? "和局" : (over === 1 ? "你" : "电脑") + " 获胜") + "</b>";
+        else head = "轮到 <b style='color:" + COLS[turn] + "'>" + (turn === 0 ? "你（红）" : "电脑（蓝）") + "</b>" + (busy ? " · 播种中…" : "");
+        BG.info(head + "<br>你 <b>" + st.store[0] + "</b> ： <b>" + st.store[1] + "</b> 电脑　" +
+          "<br><span style='opacity:.7'>仓库＝右侧（你）／左侧（电脑）</span>");
+
+        var bt = document.getElementById("ogOpts");
+        bt.innerHTML = "";
+        cpBtn(bt, aiOn ? "对手：电脑" : "对手：双人", function () { aiOn = !aiOn; reset(); }, aiOn ? 1 : 0);
+        cpBtn(bt, "重开", reset);
+      }
+
+      function layout(el, c, i) {
+        if (c <= 0) return;
+        var show = Math.min(c, 14);
+        var rings = [[0.17, 5], [0.29, 9], [0.385, 14]];
+        var left = show, k = 0;
+        for (var r = 0; r < rings.length && left > 0; r++) {
+          var cap = rings[r][1] - (r ? rings[r - 1][1] : 0);
+          var cnt = Math.min(left, cap);
+          for (var t = 0; t < cnt; t++) {
+            var a = (t / cnt) * Math.PI * 2 - Math.PI / 2 + r * 0.5;
+            var s = E("i", "seed");
+            s.style.left = (50 + Math.cos(a) * rings[r][0] * 100) + "%";
+            s.style.top = (50 + Math.sin(a) * rings[r][0] * 100) + "%";
+            el.appendChild(s);
+          }
+          left -= cnt; k += cnt;
+        }
+        var lab = E("b", "cnt", String(c));
+        el.appendChild(lab);
+      }
+
+      /* 播种：返回 {extra, captured} */
+      function sow(s, i) {
+        var hand = st.pit[i];
+        st.pit[i] = 0;
+        var opp = oppStore(s), idx = i, landed = -1;
+        while (hand > 0) {
+          idx = (idx + 1) % 14;
+          if (idx === opp) continue;
+          if (idx === storeOf(s)) st.store[s]++; else st.pit[idx]++;
+          hand--;
+          landed = idx;
+        }
+        /* 最后一颗：判断额外回合 / 吃子 */
+        var extra = false, captured = 0;
+        if (landed === storeOf(s)) extra = true;
+        else if (isOwn(s, landed) && st.pit[landed] === 1) {
+          var oi = opposite(landed), got = st.pit[oi];
+          if (got > 0 && !isOwn(s, oi)) {
+            captured = got + 1;
+            st.store[s] += captured;
+            st.pit[oi] = 0; st.pit[landed] = 0;
+          }
+        }
+        return { extra: extra, captured: captured };
+      }
+
+      function animSow(s, i, cb) {
+        /* 逐步播：视觉上一次一颗 */
+        var hand = st.pit[i];
+        st.pit[i] = 0;
+        var opp = oppStore(s), idx = i, left = hand, landed = -1;
+        busy = true;
+        (function step() {
+          if (left <= 0) {
+            busy = false;
+            var res = { extra: false, captured: 0 };
+            if (landed === storeOf(s)) res.extra = true;
+            else if (isOwn(s, landed) && st.pit[landed] === 1) {
+              var oi = opposite(landed), got = st.pit[oi];
+              if (got > 0 && !isOwn(s, oi)) {
+                res.captured = got + 1;
+                st.store[s] += res.captured;
+                st.pit[oi] = 0; st.pit[landed] = 0;
+              }
+            }
+            render();
+            cb(res);
+            return;
+          }
+          idx = (idx + 1) % 14;
+          if (idx === opp) { step(); return; }
+          if (idx === storeOf(s)) st.store[s]++; else st.pit[idx]++;
+          left--; landed = idx;
+          render();
+          setTimeout(step, 70);
+        })();
+      }
+
+      function afterMove(s, res) {
+        if (res.captured) BG.log((s === 0 ? "你" : "电脑") + " 吃子 +" + res.captured);
+        var e0 = own(0).every(function (i) { return !st.pit[i]; });
+        var e1 = own(1).every(function (i) { return !st.pit[i]; });
+        if (e0 || e1) {
+          own(0).forEach(function (i) { st.store[0] += st.pit[i]; st.pit[i] = 0; });
+          own(1).forEach(function (i) { st.store[1] += st.pit[i]; st.pit[i] = 0; });
+          over = st.store[0] === st.store[1] ? "draw" : (st.store[0] > st.store[1] ? 1 : 2);
+          render();
+          BG.log(over === "draw" ? "终局：和局" : (over === 1 ? "你" : "电脑") + " 获胜 " + st.store[0] + ":" + st.store[1]);
+          return;
+        }
+        if (res.extra) { BG.log((s === 0 ? "你" : "电脑") + " 落进仓库，再来一手"); render(); }
+        else turn = 1 - s;
+        render();
+        if (!over && turn === 1 && aiOn) setTimeout(aiMove, 320);
+      }
+
+      function clickPit(i) {
+        i = +i;
+        if (over || busy) return;
+        if (aiOn && turn !== 0) return;
+        if (!isOwn(turn, i) || !st.pit[i]) { BG.log("只能播自己半场有子的洞"); return; }
+        var s = turn;
+        animSow(s, i, function (res) { afterMove(s, res); });
+      }
+
+      /* ---------- 电脑 ---------- */
+      function clone(s) {
+        return { pit: s.pit.slice(), store: s.store.slice() };
+      }
+      function simOnce(s, i) {
+        var sv = st; st = clone(sv);
+        var r = sow(s, i);
+        var out = { st: st, extra: r.extra, captured: r.captured };
+        st = sv;
+        return out;
+      }
+      function oppBest(s, p) {
+        var best = 0;
+        own(p).forEach(function (i) {
+          if (!s.pit[i]) return;
+          var r = simOnce(s, i);
+          var sc = r.captured * 1.0 + (r.extra ? 0.8 : 0);
+          if (sc > best) best = sc;
+        });
+        return best;
+      }
+      function aiMove() {
+        if (over || turn !== 1 || !aiOn) return;
+        var legal = own(1).filter(function (i) { return st.pit[i] > 0; });
+        if (!legal.length) { render(); return; }
+        var best = legal[0], bestSc = -1e9;
+        legal.forEach(function (i) {
+          var r = simOnce(st, i);
+          var st2 = r.st;
+          var sc = (st2.store[1] - st2.store[0]) * 2 + r.captured * 6;
+          if (r.extra) {
+            var follow = 0;
+            own(1).forEach(function (k) {
+              if (!st2.pit[k]) return;
+              var r2 = simOnce(st2, k);
+              var s2sc = (r2.st.store[1] - r2.st.store[0]) * 2 + r2.captured * 6;
+              if (s2sc > follow) follow = s2sc;
+            });
+            sc += 6 + follow * 0.6;
+          } else {
+            sc -= oppBest(st2, 0) * 7;
+          }
+          if (sc > bestSc) { bestSc = sc; best = i; }
+        });
+        animSow(1, best, function (res) { afterMove(1, res); });
+      }
+
+      aiOn = true;
+      BG.opt("对手：电脑", function () { reset(); });
       reset();
     }
   });
