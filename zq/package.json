@@ -1,0 +1,13 @@
+{
+  "name": "zq",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "三国战棋 · 网页战棋框架 Demo",
+  "scripts": {
+    "start": "python tools/serve.py 8000",
+    "serve": "python tools/serve.py 8000",
+    "sim": "node tools/sim.mjs",
+    "test": "node tools/rules.mjs"
+  }
+}

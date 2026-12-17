@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>逆转英杰传</title>
+  <link rel="icon" href="assets/icon.png" />
+  <link rel="stylesheet" href="style.css?v=18" />
+</head>
+<body>
+  <div id="home" class="home hidden"></div>
+  <div id="intro" class="intro hidden"></div>
+  <div id="story" class="story hidden"></div>
+  <div id="app">
+    <header id="topbar">
+      <a class="brand" href="#" title="逆转英杰传">
+        <img class="logo" src="assets/icon.png" alt="逆转英杰传" />
+        <span class="title">逆转英杰传</span>
+        <span class="ver" id="verTag" title="顶栏版本号：看不到 v18 说明浏览器吃的是旧缓存，按 Ctrl+F5 硬刷新">v18</span>
+      </a>
+      <div class="spacer"></div>
+      <div class="menu-wrap">
+        <button id="btnMenu" class="btn menu-btn" aria-haspopup="true" aria-expanded="false">菜单 ☰</button>
+        <div id="menuPop" class="menu-pop hidden">
+          <button data-menu="save">存档</button>
+          <button data-menu="load">读档</button>
+          <button data-menu="volume">音量<span id="volVal" class="vol-val">40%</span></button>
+          <div id="volRow" class="vol-row hidden">
+            <input id="volRange" type="range" min="0" max="100" step="5" value="40" />
+          </div>
+          <button data-menu="end">结束回合</button>
+          <button data-menu="restart">重新开始</button>
+          <hr />
+          <button data-menu="home">返回首页</button>
+          <a href="debug.html" target="_blank">调试台 ↗</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div id="stage">
+        <div id="boardBar" class="board-bar">
+          <span id="mapName" class="map-name">新野前哨</span>
+          <span class="bar-div"></span>
+          <span id="turnTag" class="tag">第 1 回合</span>
+          <span id="phaseTag" class="tag good">我军行动</span>
+          <span id="weatherTag" class="tag">晴 · 日</span>
+        </div>
+
+        <canvas id="board"></canvas>
+        <div id="banner" class="banner hidden"></div>
+        <div id="overlay" class="overlay hidden">
+          <div class="overlay-inner">
+            <h2 id="overTitle">胜</h2>
+            <p id="overText"></p>
+            <button id="btnAgain" class="btn primary">再来一局</button>
+          </div>
+        </div>
+
+        <div id="infoBar" class="info-bar">
+          <div id="barUnit" class="bar-unit"></div>
+          <div class="bar-sep"></div>
+          <div id="tileInfo" class="tile-info"></div>
+          <div id="hint" class="hint"></div>
+        </div>
+      </div>
+
+      <aside id="panel">
+        <section class="card">
+          <h2>武将</h2>
+          <div id="unitCard"></div>
+        </section>
+        <section class="card">
+          <h2>指令</h2>
+          <div id="commands" class="commands"></div>
+        </section>
+        <section class="card">
+          <h2>战况</h2>
+          <div id="forceList"></div>
+        </section>
+        <section class="card log-card">
+          <h2>战报</h2>
+          <ul id="log"></ul>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <!-- 旧缓存自检：新版一定会创建武将详情窗；等 10 秒还没有就说明浏览器吃的是旧 JS -->
+  <script>
+    (function () {
+      var tries = 0;
+      var bar = null;
+      function check() {
+        if (document.querySelector('.unit-modal')) {
+          if (bar) bar.remove();
+          return;
+        }
+        tries++;
+        if (tries > 25) {
+          bar = document.createElement('div');
+          bar.style.cssText =
+            'position:fixed;left:0;right:0;top:0;padding:8px 12px;background:#8a2f1f;color:#fff;' +
+            'font:13px/1.7 system-ui,sans-serif;z-index:9999;text-align:center;letter-spacing:1px';
+          bar.textContent = '页面加载的是旧缓存（新版应该有武将详情窗）。按 Ctrl+F5 硬刷新，或关掉本页重新打开。';
+          document.body.appendChild(bar);
+          return;
+        }
+        setTimeout(check, 400);
+      }
+      setTimeout(check, 400);
+    })();
+  </script>
+
+  <script type="module" src="src/main.js?v=18"></script>
+</body>
+</html>

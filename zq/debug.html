@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>逆转英杰传 · 调试台</title>
+  <link rel="stylesheet" href="src/debug/editor.css?v=2" />
+</head>
+<body>
+  <header class="db-top">
+    <h1>调试台 <span class="ver">v2</span></h1>
+    <div class="db-actions">
+      <button id="btnSave" class="btn primary">保存到服务器</button>
+      <button id="btnReload" class="btn">重新载入</button>
+      <button id="btnReset" class="btn danger">恢复默认</button>
+      <button id="btnExport" class="btn">导出 JSON</button>
+      <button id="btnImport" class="btn">导入 JSON</button>
+      <a class="btn link" href="index.html" target="_blank">打开游戏 ↗</a>
+    </div>
+    <div id="dbStatus" class="db-status">载入中…</div>
+  </header>
+
+  <nav class="db-tabs" id="dbTabs">
+    <button data-tab="classes" class="on">兵种 bz</button>
+    <button data-tab="skills">技能 jn</button>
+    <button data-tab="heroes">武将 wj</button>
+    <button data-tab="items">装备 zb / 道具 dj</button>
+    <button data-tab="maps">战局 zj</button>
+    <button data-tab="check">校验</button>
+  </nav>
+
+  <main class="db-main">
+    <aside class="db-list">
+      <div class="db-list-head">
+        <input id="dbSearch" placeholder="搜索 ID / key / 名称" />
+        <button id="btnNew" class="btn small">＋ 新建</button>
+      </div>
+      <div id="dbList" class="db-list-body"></div>
+    </aside>
+    <section id="dbPane" class="db-pane"></section>
+  </main>
+
+  <input id="fileInput" type="file" accept="application/json" hidden />
+  <script type="module" src="src/debug/editor.js?v=2"></script>
+</body>
+</html>
