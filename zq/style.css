@@ -138,6 +138,9 @@ html, body {
 .tag.good { color: #cfe0ff; border-color: #35507d; background: #1d2a3d; }
 .tag.bad { color: #ffd3c8; border-color: #7a3a2c; background: #3a201b; }
 .tag.night { color: #b9c4f0; border-color: #3d3f74; background: #1f2140; }
+/* 行动方：我方红、敌方蓝 */
+.tag.own { color: #ffd9d0; border-color: #8f3a2b; background: #3d1d17; }
+.tag.foe { color: #d6e4ff; border-color: #34518a; background: #17243d; }
 
 .spacer { flex: 1; }
 
@@ -207,10 +210,13 @@ main {
 #board {
   display: block;
   max-width: 100%;
+  max-height: calc(100vh - 198px);
   height: auto !important;
+  width: auto;
   border-radius: 6px;
   cursor: pointer;
   image-rendering: auto;
+  margin: 0 auto;
 }
 
 /* 底部信息栏：武将 | 地块 | 提示 */
@@ -910,6 +916,8 @@ main {
   border-bottom: 2px solid #b78f3f;
   outline: none;
   padding: 0 4px 2px;
+  line-height: 1.25;
+  height: 30px;
 }
 .intro-name::placeholder { color: #6b6350; letter-spacing: 2px; }
 
@@ -1364,6 +1372,14 @@ main {
   cursor: pointer;
 }
 .st-choice:hover { color: #ffe6a8; border-color: #907643; background: rgba(58, 49, 30, 0.9); }
+/* 键控高亮：与全站高亮统一 */
+.st-choice.kb-on,
+.st-next.kb-on {
+  color: #ffe6a8;
+  border-color: #d8b56a;
+  background: rgba(66, 56, 34, 0.95);
+  box-shadow: 0 0 0 1px rgba(216, 181, 106, .55) inset, 0 0 10px rgba(216, 181, 106, .35);
+}
 .st-next {
   margin-left: auto;
   font: inherit;
@@ -1470,3 +1486,501 @@ main {
 .st-log-row span { flex: 1; }
 .st-log-row.plain span { color: #9c968a; }
 .st-log-empty { color: #7d838f; font-size: 13px; padding: 16px; text-align: center; }
+
+/* 剧情播放期间藏起战局，避免露出战场与顶栏 */
+#app.app-hidden { display: none !important; }
+
+/* ===== 小世界 · 灵山四合院 ===== */
+.estate { position: fixed; inset: 0; z-index: 240; overflow: hidden;
+  background: #07090c; color: #e8e2d4; display: flex; align-items: center; justify-content: center; }
+.estate.hidden { display: none; }
+.est-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  image-rendering: pixelated; filter: saturate(.9) brightness(1); }
+.est-veil { position: absolute; inset: 0;
+  background: radial-gradient(125% 105% at 50% 42%, rgba(6,9,13,.06), rgba(6,9,13,.55)); }
+.est-head { position: absolute; top: 0; left: 0; right: 0; padding: 16px 22px; z-index: 3;
+  display: flex; align-items: baseline; gap: 16px;
+  background: linear-gradient(180deg, rgba(6,9,13,.86), rgba(6,9,13,0)); }
+.est-title { font: 700 18px/1.3 "STKaiti","KaiTi",serif; letter-spacing: .16em; color: #f0e7cf;
+  text-shadow: 0 2px 10px rgba(0,0,0,.8); }
+.est-hint { font-size: 12px; color: #9aa6b4; letter-spacing: .06em; }
+.est-wrap { position: relative; z-index: 2; width: min(94vw, 78vh, 820px); aspect-ratio: 1 / 1; }
+.est-grid { position: relative; width: 100%; height: 100%; display: grid;
+  grid-template-columns: repeat(7, 1fr); grid-template-rows: repeat(7, 1fr); gap: 3px;
+  padding: 3px; border: 1px solid rgba(200,184,146,.28); border-radius: 6px;
+  background: rgba(10,14,19,.42); box-shadow: 0 24px 70px rgba(0,0,0,.6), inset 0 0 60px rgba(0,0,0,.5); }
+.est-room { position: relative; cursor: pointer; border-radius: 3px; overflow: hidden;
+  border: 1px solid rgba(200,184,146,.18); background: rgba(20,26,33,.30);
+  transition: background .15s, border-color .15s, box-shadow .15s; }
+.est-room:hover { background: rgba(210,190,140,.16); border-color: rgba(236,220,170,.65); }
+.est-room.act { border-color: rgba(160,200,160,.4); }
+.est-room.act:hover { box-shadow: 0 0 16px rgba(140,210,150,.35) inset; }
+.est-room.locked { background: rgba(10,12,16,.62); border-color: rgba(120,120,130,.22); }
+.est-room.locked:hover { background: rgba(20,22,28,.7); border-color: rgba(160,160,170,.4); }
+.est-room.here { background: rgba(240,226,180,.07); border-color: rgba(246,232,186,.95);
+  box-shadow: 0 0 22px rgba(240,226,180,.30), inset 0 0 18px rgba(240,226,180,.18); }
+.est-room-name { position: absolute; left: 6px; bottom: 4px; font: 600 12px/1.2 "STKaiti","KaiTi",serif;
+  letter-spacing: .1em; color: #eae1c8; text-shadow: 0 1px 4px rgba(0,0,0,.9); }
+.est-room.locked .est-room-name { color: #7f8794; }
+.est-lock { position: absolute; left: 6px; top: 4px; font-size: 10px; color: #6f7784; letter-spacing: .08em; }
+.est-hero { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px;
+  transform: translate(0,0); transition: left .12s linear, top .12s linear; z-index: 5;
+  display: flex; flex-direction: column; align-items: center; pointer-events: none; }
+.est-hero img { width: 38px; height: 38px; image-rendering: pixelated; border-radius: 4px;
+  border: 2px solid #f0e2b4; background: #1a2129; box-shadow: 0 0 14px rgba(240,226,180,.55); }
+.est-hero-name { margin-top: 1px; font-size: 10px; color: #f4ecd6; text-shadow: 0 1px 3px #000;
+  background: rgba(8,10,14,.7); padding: 0 4px; border-radius: 2px; white-space: nowrap; }
+.est-tip { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 4;
+  min-height: 30px; padding: 7px 18px; border-radius: 999px; font-size: 13px; letter-spacing: .04em;
+  color: #f2e8cf; background: rgba(10,14,19,.86); border: 1px solid rgba(200,184,146,.32);
+  box-shadow: 0 8px 26px rgba(0,0,0,.55); }
+.est-tip.pop { animation: estPop .28s ease; }
+@keyframes estPop { from { opacity: .2; transform: translateX(-50%) translateY(6px); } to { opacity: 1; transform: translateX(-50%); } }
+
+.est-modal { position: fixed; inset: 0; z-index: 320; display: flex; align-items: center; justify-content: center;
+  background: rgba(4,6,9,.72); }
+.est-modal.hidden { display: none; }
+.est-panel { width: min(92vw, 520px); max-height: 78vh; display: flex; flex-direction: column;
+  background: linear-gradient(180deg, #171e26, #10151b); border: 1px solid rgba(200,184,146,.38);
+  border-radius: 8px; box-shadow: 0 30px 90px rgba(0,0,0,.75); }
+.est-panel-head { display: flex; align-items: center; justify-content: space-between; padding: 13px 16px;
+  border-bottom: 1px solid rgba(200,184,146,.22); font: 700 15px/1 "STKaiti","KaiTi",serif; letter-spacing: .14em; color: #f1e7cd; }
+.est-x { background: none; border: 0; color: #9aa6b4; font-size: 20px; cursor: pointer; line-height: 1; }
+.est-x:hover { color: #f1e7cd; }
+.est-panel-body { padding: 16px; overflow: auto; font-size: 13.5px; line-height: 1.75; color: #cdd4dc; }
+.est-p { margin: 0 0 10px; }
+.est-empty { color: #7f8794; margin: 0 0 10px; }
+.est-sub { margin: 14px 0 6px; font: 700 12px/1 "STKaiti","KaiTi",serif; letter-spacing: .18em; color: #c8b992; }
+.est-list { margin: 0; padding-left: 18px; color: #d7dde4; }
+.est-kv { display: grid; gap: 8px; }
+.est-kv > div { display: flex; gap: 12px; align-items: baseline; padding-bottom: 7px;
+  border-bottom: 1px dashed rgba(200,184,146,.16); }
+.est-kv b { flex: 0 0 76px; font-weight: 600; color: #c8b992; letter-spacing: .1em; font-size: 12.5px; }
+.est-kv span { color: #dde3ea; }
+.est-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.est-talk { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 6px; }
+.est-talk-pic { width: 72px; height: 72px; image-rendering: pixelated; border-radius: 6px;
+  border: 1px solid rgba(200,184,146,.4); background: #0b1015; }
+.est-talk-txt p { margin: 0 0 8px; }
+body.estate-on #app { display: none; }
+
+
+
+
+/* ===== 十字悬浮窗 / 标签页窗口 / 提示 ===== */
+.cross { position: fixed; left: 50%; top: 50%; width: 300px; height: 300px; margin: -150px 0 0 -150px;
+  z-index: 470; }
+.cross.hidden { display: none; }
+.cross-core { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: 86px; height: 86px; display: flex; align-items: center; justify-content: center;
+  border-radius: 10px; background: rgba(14,19,26,.95); border: 1px solid rgba(200,184,146,.5);
+  color: #f0e7cf; font: 700 13px/1.2 "STKaiti","KaiTi",serif; letter-spacing: .1em; text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,.6); }
+.cross-item { position: absolute; min-width: 96px; min-height: 44px; padding: 6px 12px;
+  background: rgba(18,24,31,.95); border: 1px solid rgba(200,184,146,.45); border-radius: 8px;
+  color: #eee5cf; font: 600 14px/1.2 "STKaiti","KaiTi",serif; letter-spacing: .12em; cursor: pointer;
+  box-shadow: 0 8px 22px rgba(0,0,0,.5); }
+.cross-item:hover { background: rgba(46,54,66,.98); border-color: #e8d8a8; }
+.cross-item.empty { opacity: .18; pointer-events: none; }
+.cross-item.up { left: 50%; top: 0; transform: translateX(-50%); }
+.cross-item.down { left: 50%; bottom: 0; transform: translateX(-50%); }
+.cross-item.left { left: 0; top: 50%; transform: translateY(-50%); }
+.cross-item.right { right: 0; top: 50%; transform: translateY(-50%); }
+
+.mw { position: fixed; inset: 0; z-index: 420; display: flex; align-items: center; justify-content: center;
+  background: rgba(4,6,9,.68); }
+.mw.hidden { display: none; }
+.mw-panel { width: min(94vw, 640px); max-height: 82vh; display: flex; flex-direction: column;
+  background: linear-gradient(180deg, #161d25, #0e1318); border: 1px solid rgba(200,184,146,.4);
+  border-radius: 10px; box-shadow: 0 30px 90px rgba(0,0,0,.75); }
+.mw-head { position: relative; padding: 12px 14px 0; border-bottom: 1px solid rgba(200,184,146,.22); }
+.mw-title { font: 700 16px/1.2 "STKaiti","KaiTi",serif; letter-spacing: .2em; color: #f1e7cd; margin-bottom: 10px; }
+.mw-tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+.mw-tab { background: none; border: 0; border-bottom: 2px solid transparent; padding: 6px 10px;
+  color: #96a1af; font-size: 13px; letter-spacing: .08em; cursor: pointer; }
+.mw-tab.on { color: #f4e6bd; border-bottom-color: #d8c285; }
+.mw-x { position: absolute; right: 10px; top: 8px; background: none; border: 0; color: #9aa6b4; font-size: 20px; cursor: pointer; }
+.mw-body { padding: 12px 14px; overflow: auto; min-height: 180px; }
+.mw-list { display: flex; flex-direction: column; gap: 2px; }
+.mw-row { display: flex; justify-content: space-between; gap: 12px; padding: 8px 10px; border-radius: 6px;
+  color: #ccd4dd; font-size: 13.5px; cursor: pointer; border: 1px solid transparent; }
+.mw-row.on { background: rgba(216,194,133,.14); border-color: rgba(216,194,133,.55); color: #f6eed6; }
+.mw-lab { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mw-val { color: #a9b4c1; flex: 0 0 auto; font-size: 12.5px; }
+.mw-val.danger { color: #e08a72; }
+.mw-empty { color: #6f7885; font-size: 13px; padding: 14px 4px; }
+.mw-note { margin: 10px 2px 0; color: #8792a1; font-size: 12px; line-height: 1.7; }
+.mw-sec { margin: 4px 0 8px; font-size: 12.5px; color: #c8b992; letter-spacing: .1em; }
+.mw-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }
+.mw-chip { padding: 3px 8px; border-radius: 999px; background: rgba(255,255,255,.06);
+  border: 1px solid rgba(200,184,146,.22); font-size: 12px; color: #cbd3dc; }
+.mw-p { margin: 0 0 8px; font-size: 13px; color: #cbd3dc; line-height: 1.8; }
+.mw-foot { padding: 9px 14px; border-top: 1px solid rgba(200,184,146,.18); color: #7f8b99; font-size: 11.5px; letter-spacing: .06em; }
+
+.toast { position: fixed; left: 50%; bottom: 88px; transform: translateX(-50%) translateY(10px);
+  padding: 9px 18px; border-radius: 999px; background: rgba(12,17,23,.94); color: #f2e8cf;
+  border: 1px solid rgba(200,184,146,.4); font-size: 13px; z-index: 500; opacity: 0;
+  transition: opacity .18s, transform .18s; pointer-events: none; }
+.toast.on { opacity: 1; transform: translateX(-50%); }
+
+/* ===== 战场叠层：右上信息 / 右下小地图 / 左下地形 / 武将简表 ===== */
+#stage { position: relative; }
+.battle-hud { position: absolute; inset: 0; pointer-events: none; z-index: 6; }
+.bh-top { position: absolute; right: 10px; top: 8px; display: flex; flex-direction: column; align-items: flex-end; gap: 3px;
+  padding: 7px 11px; border-radius: 8px; background: rgba(10,14,19,.80); border: 1px solid rgba(200,184,146,.30);
+  box-shadow: 0 8px 22px rgba(0,0,0,.45); }
+.bh-top .map-name { font: 700 14px/1.2 "STKaiti","KaiTi",serif; letter-spacing: .18em; color: #f0e2b4; }
+.bh-top .bh-row { display: flex; gap: 6px; }
+.bh-top .tag { font-size: 11px; padding: 1px 7px; }
+.minimap { position: absolute; right: 10px; bottom: 64px; width: 176px; height: 128px;
+  border-radius: 6px; border: 1px solid rgba(200,184,146,.38); background: rgba(8,11,16,.86);
+  box-shadow: 0 8px 22px rgba(0,0,0,.5); image-rendering: pixelated; pointer-events: auto; cursor: pointer; }
+.terrain-hint { position: absolute; left: 10px; bottom: 64px; max-width: 44%;
+  padding: 6px 12px; border-radius: 8px; background: rgba(10,14,19,.82); border: 1px solid rgba(200,184,146,.26);
+  color: #b9c3cf; font-size: 11.5px; line-height: 1.6; }
+.unit-peek { position: absolute; left: 12px; top: 64px; min-width: 132px; padding: 7px 10px; border-radius: 7px;
+  background: rgba(9,13,18,.94); border: 1px solid rgba(200,184,146,.4); color: #dfe5ec; font-size: 11.5px;
+  line-height: 1.6; transform: translate(12px, 12px); pointer-events: none; box-shadow: 0 10px 26px rgba(0,0,0,.6); }
+.unit-peek.hidden { display: none; }
+.unit-peek b { color: #f2e6c4; letter-spacing: .08em; }
+.unit-peek .pk-hp { color: #8fe08f; }
+
+/* 全局地图弹窗 */
+.map-modal { position: fixed; inset: 0; z-index: 430; display: flex; align-items: center; justify-content: center;
+  background: rgba(4,6,9,.78); }
+.map-modal.hidden { display: none; }
+.map-panel { padding: 12px; border-radius: 10px; background: #0d1218; border: 1px solid rgba(200,184,146,.4); }
+.map-panel canvas { display: block; image-rendering: pixelated; border-radius: 5px; }
+.map-cap { margin-top: 8px; color: #93a0ae; font-size: 11.5px; letter-spacing: .08em; text-align: center; }
+
+/* 战斗准备 */
+.prep { position: fixed; inset: 0; z-index: 330; display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(60% 60% at 50% 40%, rgba(10,14,20,.9), rgba(4,6,9,.97)); color: #e7ddc6; }
+.prep.hidden { display: none; }
+.prep-panel { width: min(94vw, 760px); max-height: 88vh; display: flex; gap: 16px;
+  background: linear-gradient(180deg, #161d25, #0e1318); border: 1px solid rgba(200,184,146,.38);
+  border-radius: 12px; padding: 18px 20px; box-shadow: 0 30px 90px rgba(0,0,0,.8); }
+.prep-left { flex: 1 1 58%; min-width: 0; }
+.prep-right { flex: 0 0 40%; }
+.prep-title { font: 700 20px/1.2 "STKaiti","KaiTi",serif; letter-spacing: .2em; color: #f4e8c9; }
+.prep-sub { margin: 6px 0 14px; color: #93a0ae; font-size: 12px; line-height: 1.7; }
+.prep-menu { display: flex; flex-direction: column; gap: 6px; }
+.prep-item { text-align: left; padding: 10px 14px; border-radius: 8px; cursor: pointer; color: #cfd8e2;
+  background: rgba(255,255,255,.03); border: 1px solid rgba(200,184,146,.18); font-size: 14px; letter-spacing: .08em; }
+.prep-item.on { background: rgba(216,194,133,.16); border-color: rgba(216,194,133,.7); color: #f7eed6; }
+.prep-item span { float: right; color: #8d99a7; font-size: 12px; }
+.prep-map { position: relative; border: 1px solid rgba(200,184,146,.3); border-radius: 8px; overflow: hidden; }
+.prep-map canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+.prep-list { margin-top: 10px; display: flex; flex-direction: column; gap: 4px; max-height: 240px; overflow: auto; }
+.prep-unit { display: flex; justify-content: space-between; padding: 7px 10px; border-radius: 6px; font-size: 13px;
+  border: 1px solid transparent; cursor: pointer; color: #c3ccd7; }
+.prep-unit.on { border-color: rgba(216,194,133,.6); background: rgba(216,194,133,.12); color: #f5ecd6; }
+.prep-hint { margin-top: 10px; color: #93a0ae; font-size: 11.5px; line-height: 1.7; }
+
+
+
+
+/* ---------- 捏脸界面（v23） ---------- */
+.intro-choices.avatar-build { display: block; }
+.av-build {
+  display: grid;
+  grid-template-columns: 108px minmax(0, 1fr);
+  gap: 14px;
+  align-items: stretch;
+  min-width: min(560px, 86vw);
+}
+.av-left { display: flex; flex-direction: column; gap: 8px; }
+.av-preview {
+  width: 108px; height: 108px;
+  image-rendering: pixelated;
+  background: #161a22;
+  border: 2px solid #6b5730;
+  border-radius: 8px;
+}
+.av-tools { display: flex; flex-direction: column; gap: 6px; }
+.av-tools .intro-btn { padding: 6px 8px; font-size: 13px; }
+.av-right { display: flex; flex-direction: column; gap: 4px; }
+.av-row {
+  display: grid;
+  grid-template-columns: 40px 22px minmax(78px, 1fr) 22px minmax(96px, 1.1fr);
+  align-items: center;
+  gap: 6px;
+  padding: 4px 6px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+}
+.av-row.kb-on { border-color: #b3924d; background: #232833; }
+.av-name { font-size: 12px; color: #9d927a; letter-spacing: 1px; }
+.av-val { font-size: 13px; color: #ffe6a8; text-align: center; white-space: nowrap; }
+.av-arrow {
+  font: inherit; line-height: 1;
+  padding: 2px 0;
+  color: #d9cda9;
+  background: #1f232c;
+  border: 1px solid #4a4433;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.av-arrow:hover { border-color: #b3924d; color: #fff2cf; }
+.av-color { display: flex; align-items: center; gap: 4px; font-size: 11px; color: #8d846c; }
+.av-color span { color: #8d846c; white-space: nowrap; }
+.av-color input[type="range"] { width: 100%; height: 14px; accent-color: #b3924d; }
+.intro-btn.kb-on { outline: 2px solid #ffe6a8; outline-offset: 2px; }
+
+
+/* ---------- 首页键盘/手柄选中（v24） ---------- */
+.home-menu button.kb-on {
+  font-size: 21px;
+  letter-spacing: 8px;
+  padding: 16px 24px;
+  color: #fff4d2;
+  border: 1px solid #e3c47a;
+  border-left: 3px solid #ffd98a;
+  outline: 2px solid rgba(255, 217, 138, 0.85);
+  outline-offset: 1px;
+  background: linear-gradient(90deg, rgba(88, 70, 34, 0.95), rgba(32, 29, 21, 0.75));
+  box-shadow:
+    0 0 0 1px rgba(255, 228, 156, 0.45),
+    0 0 22px rgba(255, 206, 110, 0.42),
+    inset 0 0 22px rgba(255, 214, 130, 0.14);
+  transform: translateX(6px);
+  text-shadow: 0 0 10px rgba(255, 220, 140, 0.55);
+}
+.home-menu button.kb-on::before {
+  content: "▸";
+  position: absolute;
+  left: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 12px;
+  color: #ffd98a;
+  opacity: 0.9;
+}
+.home-menu button.kb-on .hm-count { color: #ffe0a0; }
+@media (max-width: 640px) {
+  .home-menu button.kb-on { font-size: 17px; letter-spacing: 4px; padding: 12px 16px; }
+}
+
+/* 色板滑块 */
+.av-color input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 12px;
+  border-radius: 6px;
+  border: 1px solid #3d3729;
+  outline: none;
+}
+.av-color input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 10px;
+  height: 15px;
+  border-radius: 3px;
+  background: #fff2cf;
+  border: 1px solid #8a6f38;
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.5);
+}
+.av-color input[type="range"]::-moz-range-thumb {
+  width: 9px;
+  height: 14px;
+  border-radius: 3px;
+  background: #fff2cf;
+  border: 1px solid #8a6f38;
+}
+.av-preview { width: 112px; height: 112px; }
+
+/* 存档格键盘选中 */
+.slot-card.kb-on {
+  border-color: #e3c47a;
+  box-shadow: 0 0 0 1px rgba(255, 228, 156, 0.5), 0 0 20px rgba(255, 206, 110, 0.35);
+  transform: translateY(-2px);
+}
+
+/* 取名：可选中的名字横线 + 无效抖动 */
+.intro-name.intro-blank {
+  border-bottom: 2px solid #4a4433;
+  border-radius: 3px;
+  transition: 0.16s;
+  vertical-align: baseline;
+}
+.intro-name.intro-blank.kb-on {
+  border-bottom-color: #ffd98a;
+  background: transparent;
+  box-shadow: 0 8px 16px -10px rgba(255, 206, 110, 0.55);
+}
+.intro-box.shake { animation: intro-shake 0.4s; }
+@keyframes intro-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(3px); }
+}
+
+
+
+
+/* ===== v27 · 统一视觉语法：字号 / 颜色 / 高亮 / 弹窗外壳 ===== */
+:root {
+  --fs-h1: 20px;      /* 窗口大标题 */
+  --fs-h2: 16px;      /* 分区标题、面板标题 */
+  --fs-body: 13.5px;  /* 正文、列表 */
+  --fs-note: 11.5px;  /* 注脚、页脚提示 */
+  --hl-line: #e8d8a8;
+  --hl-bg: rgba(216,194,133,.16);
+  --hl-glow: 0 0 0 1px rgba(232,216,168,.55), 0 6px 18px rgba(216,194,133,.18);
+  --panel-bg: linear-gradient(180deg, #171e26, #0e1318);
+  --panel-line: rgba(200,184,146,.4);
+  --panel-shadow: 0 30px 90px rgba(0,0,0,.78);
+}
+
+/* 所有窗口外壳同一套皮 */
+.mw-panel, .est-panel, .um-box, .map-panel, .slot-panel, .home-panel, .prep-panel, .nz-panel, .st-box {
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-line);
+  border-radius: 10px;
+  box-shadow: var(--panel-shadow);
+}
+
+/* 标题统一：大标题字距放宽，分区标题用金色小字 */
+.mw-title, .nz-title, .est-panel-head, .home-panel h2, .um-name {
+  font: 700 var(--fs-h2)/1.3 "STKaiti","KaiTi",serif;
+  letter-spacing: .16em;
+  color: #f1e7cd;
+}
+.nz-title { font-size: var(--fs-h1); }
+.mw-sec, .est-sub, .um-section-title { font-size: 12.5px; letter-spacing: .16em; color: #c8b992; }
+.mw-note, .mw-foot, .nz-note, .um-note { font-size: var(--fs-note); color: #8792a1; line-height: 1.7; }
+.mw-p, .est-p, .nz-text { font-size: var(--fs-body); color: #cbd3dc; line-height: 1.8; }
+
+/* 选中/光标只有一种长相：金边 + 淡金底 + 柔光 */
+.mw-row.on,
+.cross-item.on,
+.cross-item:hover,
+.nz-btn.kb-on,
+.home-menu button.kb-on,
+.slot-card.kb-on,
+.prep-item.on,
+.prep-list .on,
+.est-room.here {
+  background: var(--hl-bg);
+  border-color: var(--hl-line);
+  color: #f8f0d8;
+  box-shadow: var(--hl-glow);
+}
+
+/* 列表行：统一内边距与拖拽手感 */
+.mw-row { font-size: var(--fs-body); padding: 9px 11px; transition: background .12s, border-color .12s, box-shadow .12s; }
+.mw-row[draggable="true"] { cursor: grab; }
+.mw-row.dragging { opacity: .45; }
+.mw-row.drop { border-top: 2px solid var(--hl-line); }
+.mw-tab { font-size: 12.5px; }
+.mw-tab.on { color: #f8f0d8; border-bottom-color: var(--hl-line); text-shadow: 0 0 10px rgba(216,194,133,.45); }
+.cross-item { transition: background .12s, border-color .12s, box-shadow .12s, transform .12s; }
+.cross-item.up.on, .cross-item.down.on { transform: translateX(-50%); }
+.cross-item.left.on, .cross-item.right.on { transform: translateY(-50%); }
+.cross-core { font-size: 12.5px; color: #e6dcc2; }
+
+/* 通用弹窗（房间面板、确认框都走这里） */
+.nz-modal { position: fixed; inset: 0; z-index: 460; display: flex; align-items: center; justify-content: center; }
+.nz-modal.hidden { display: none; }
+.nz-backdrop { position: absolute; inset: 0; background: rgba(4,6,9,.74); }
+.nz-panel { position: relative; width: min(92vw, 540px); max-height: 80vh; display: flex; flex-direction: column; }
+.nz-head { display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 13px 16px; border-bottom: 1px solid rgba(200,184,146,.22); }
+.nz-close { background: none; border: 0; color: #9aa6b4; font-size: 20px; line-height: 1; cursor: pointer; }
+.nz-close:hover { color: #f1e7cd; }
+.nz-body { padding: 16px; overflow: auto; font-size: var(--fs-body); line-height: 1.75; color: #cdd4dc; }
+.nz-foot { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; padding: 12px 16px;
+  border-top: 1px solid rgba(200,184,146,.18); }
+.nz-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.nz-foot:empty { display: none; }
+.nz-text { margin: 0 0 10px; }
+
+/* 按钮统一：实体键与幽灵键两档，键盘高亮复用 --hl-* */
+.nz-btn, .nz-body .btn, .est-panel .btn, #prep .btn {
+  padding: 8px 16px; border-radius: 7px; font: 600 13px/1.2 "STKaiti","KaiTi",serif; letter-spacing: .1em;
+  color: #f2e8cf; background: linear-gradient(180deg, #3a2f24, #241d16);
+  border: 1px solid rgba(216,194,133,.45); cursor: pointer; transition: background .12s, border-color .12s, box-shadow .12s;
+}
+.nz-btn.ghost, .nz-body .btn.ghost, .est-panel .btn.ghost, #prep .btn.ghost {
+  background: rgba(255,255,255,.04); color: #c9d2dc; border-color: rgba(200,184,146,.28);
+}
+.nz-btn:hover, .nz-body .btn:hover, .est-panel .btn:hover { border-color: #e8d8a8; }
+
+/* 房间面板沿用统一外壳，旧的 .est-* 只保留内容排版 */
+.est-modal-wrap .nz-panel { width: min(92vw, 540px); }
+.est-modal-wrap .nz-head { font: 700 var(--fs-h2)/1.3 "STKaiti","KaiTi",serif; letter-spacing: .14em; color: #f1e7cd; }
+.est-modal-wrap .nz-body { padding: 16px; }
+.est-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+
+/* 提示层统一字号：toast / banner / 气泡 / 武将简表 */
+.toast, .banner, .tip, .unit-peek { font-size: 12.5px; }
+
+/* 小屏 / 小窗口：十字窗整体收一点，避免贴边溢出 */
+@media (max-height: 700px) { .cross { transform: scale(.86); } }
+@media (max-height: 520px) { .cross { transform: scale(.74); } }
+.cross-item.empty { opacity: .28; }
+
+/* ===== 战役任务 / 战报（v27.1） ===== */
+.nz-sec { margin: 12px 0 6px; font: 700 12.5px/1 "STKaiti","KaiTi",serif; letter-spacing: .18em; color: #c8b992; }
+.nz-sec:first-child { margin-top: 0; }
+.nz-goals { margin: 0 0 6px; padding-left: 20px; color: #e4dcc6; font-size: 13.5px; line-height: 1.9; }
+.nz-goals li::marker { color: #d8c285; }
+.nz-loglist { margin: 0; padding-left: 20px; max-height: 56vh; overflow: auto; font-size: 13px; line-height: 1.8; color: #cbd3dc; }
+.nz-loglist li { margin-bottom: 3px; }
+.nz-loglist .lg-attack { color: #e8c9a0; }
+.nz-loglist .lg-kill { color: #e08a72; }
+.nz-loglist .lg-heal { color: #8fd3a0; }
+.nz-loglist .lg-turn, .nz-loglist .lg-weather { color: #9ab4d6; }
+.nz-empty { color: #7f8794; list-style: none; margin-left: -18px; }
+.log-modal .nz-panel { width: min(94vw, 620px); }
+
+/* 键控高亮兜底：任何 button.kb-on 都要看得见（房间面板 .btn、通用弹窗等） */
+button.kb-on,
+.btn.kb-on {
+  outline: 2px solid #ffdf9b !important;
+  outline-offset: 2px;
+  color: #ffe6a8 !important;
+  border-color: #d8b56a !important;
+  background: rgba(66, 56, 34, 0.92) !important;
+  box-shadow: 0 0 12px rgba(216, 181, 106, 0.4);
+}
+
+/* 战场叠层固定到视口：地图再高，小地图与地形说明也不会被挤出屏幕 */
+.battle-hud .minimap { position: fixed; right: 16px; bottom: 86px; z-index: 8; }
+.battle-hud .terrain-hint { position: fixed; left: 16px; bottom: 86px; z-index: 8; max-width: 42vw; }
+.info-bar { max-height: 76px; overflow: hidden; }
+@media (max-height: 560px) {
+  .battle-hud .minimap { width: 132px; height: 96px; bottom: 74px; }
+  .battle-hud .terrain-hint { bottom: 74px; font-size: 11px; }
+}
+
+/* ===== v31 战场叠层：位置重排 ===== */
+#board { max-height: calc(100vh - 126px); }
+.battle-hud .unit-peek { left: 12px; top: 10px; transform: none; }
+.battle-hud .minimap {
+  position: absolute; right: 12px; bottom: 12px; left: auto; top: auto;
+  width: 160px; height: 116px; z-index: 8;
+}
+.battle-hud .terrain-hint {
+  position: absolute; left: 12px; bottom: 12px; right: auto;
+  max-width: 40%; z-index: 8;
+}
+/* 光标走到小地图底下：小地图与左侧地块说明交换位置 */
+.battle-hud.swap .minimap { left: 12px; right: auto; }
+.battle-hud.swap .terrain-hint { right: 12px; left: auto; }
+@media (max-height: 560px) {
+  .battle-hud .minimap { width: 126px; height: 92px; bottom: 8px; }
+  .battle-hud .terrain-hint { bottom: 8px; font-size: 11px; }
+}
+.est-veil { position: absolute; inset: 0; z-index: 1;
+  background: radial-gradient(120% 100% at 50% 45%, rgba(6,9,13,0), rgba(6,9,13,.38)); }
+.est-wrap > .est-grid { z-index: 2; background: rgba(8,11,16,.16); }
+.est-wrap .est-room { background: rgba(20,26,33,.05); }
+.est-wrap .est-room:hover { background: rgba(210,190,140,.14); }
+.est-wrap .est-room.locked { background: rgba(8,10,14,.26); }
+.est-wrap .est-room.locked:hover { background: rgba(16,18,24,.36); }
+/* v34：背景延展 1.2 倍并与 7×7 格对齐 */
+.est-wrap { overflow: visible; }
+.est-wrap .est-bg { transform: scale(1.3); transform-origin: 50% 50%; }
+.est-head .est-title { letter-spacing: .3em; }

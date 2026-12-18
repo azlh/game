@@ -1,9 +1,9 @@
 // 单位工厂与派生属性
 // 六大属性 → 活力(HP) / 精力(MP) / 信心 / 物攻 / 策攻 / 防御 / 闪避 / 回击 / 暴击 / 策攻闪避
-import { CLASSES, patternOf, WEAPONS } from '../data/classes.js?v=18';
-import { SKILLS } from '../data/skills.js?v=18';
-import { STAT, COMBAT } from '../config.js?v=18';
-import { atkMul, stratMul, defMul, effMov } from './status.js?v=18';
+import { CLASSES, patternOf, WEAPONS } from '../data/classes.js?v=35';
+import { SKILLS } from '../data/skills.js?v=35';
+import { STAT, COMBAT } from '../config.js?v=35';
+import { atkMul, stratMul, defMul, effMov } from './status.js?v=35';
 
 const r1 = (n) => Math.round(n * 10) / 10;
 
@@ -91,3 +91,9 @@ export const movePower = (u) => effMov(u);
 export const hpRatio = (u) => Math.max(0, u.hp / u.maxHp);
 export const mpRatio = (u) => (u.maxMp ? Math.max(0, u.mp / u.maxMp) : 0);
 export const moraleRatio = (u) => Math.max(0, Math.min(1, u.morale / u.maxMorale));
+
+
+
+
+
+

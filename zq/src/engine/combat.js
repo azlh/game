@@ -1,8 +1,8 @@
 // 战斗结算：相克、伤害、命中/闪避、暴击、连击、回击、策略
-import { COUNTER, MUL, COMBAT } from '../config.js?v=18';
-import { attackPower, defendPower, stratPower, moraleRatio } from './unit.js?v=18';
-import { hitDelta } from './status.js?v=18';
-import { tileCanHit } from './grid.js?v=18';
+import { COUNTER, MUL, COMBAT } from '../config.js?v=35';
+import { attackPower, defendPower, stratPower, moraleRatio } from './unit.js?v=35';
+import { hitDelta } from './status.js?v=35';
+import { tileCanHit } from './grid.js?v=35';
 
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
@@ -108,3 +108,9 @@ export function forecast(map, attacker, defender) {
     riposteLethal: canRiposte && ripDmg >= attacker.hp,
   };
 }
+
+
+
+
+
+

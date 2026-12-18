@@ -1,7 +1,8 @@
-import { FACTIONS } from '../config.js?v=18';
-import { CLASSES, rangeLabel, weaponsOf, WEAPONS } from '../data/classes.js?v=18';
-import { skillsOf, canCast, ELEMENTS, TIER_NAME, describe } from '../data/skills.js?v=18';
-import { statusList } from '../engine/status.js?v=18';
+import { FACTIONS } from '../config.js?v=35';
+import { CLASSES, rangeLabel, weaponsOf, WEAPONS } from '../data/classes.js?v=35';
+import { skillsOf, canCast, ELEMENTS, TIER_NAME, describe } from '../data/skills.js?v=35';
+import { statusList } from '../engine/status.js?v=35';
+import { keymap } from './keymap.js?v=35';
 
 const pct = (v) => `${Math.round(v * 100)}%`;
 const one = (v) => Math.round(v * 10) / 10;
@@ -53,6 +54,24 @@ export class UnitModal {
       b.addEventListener('click', () => this.setTab(t.key));
       this.tabsEl.appendChild(b);
     }
+
+    // 键盘 / 手柄：←→ 换页，返回键关闭
+    this.off = keymap.use((a) => {
+      if (!this.visible) return false;
+      if (a === 'cancel' || a === 'menu') {
+        this.hide();
+        return true;
+      }
+      if (a === 'prevTab') { this.cycleTab(-1); return true; }
+      if (a === 'nextTab') { this.cycleTab(1); return true; }
+      return false;
+    });
+  }
+
+  cycleTab(d) {
+    const i = TABS.findIndex((t) => t.key === this.tab);
+    const next = TABS[(i + d + TABS.length) % TABS.length];
+    this.setTab(next.key);
   }
 
   get visible() {
@@ -238,3 +257,9 @@ export class UnitModal {
       </div>`;
   }
 }
+
+
+
+
+
+

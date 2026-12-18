@@ -2200,33 +2200,30 @@
   "heroes": [
     {
       "id": "wj001",
-      "key": "liubei",
-      "name": "刘备",
+      "key": "zhuyunwen",
+      "name": "朱允炆",
       "faction": "shu",
-      "cls": "infantry",
-      "lv": 40,
-      "leader": true,
-      "x": 3,
-      "y": 10,
+      "cls": "sailor",
+      "lv": 20,
+      "leader": false,
+      "x": 1,
+      "y": 1,
       "stat": {
-        "wu": 12,
+        "wu": 6,
         "zhi": 16,
-        "ti": 14,
-        "min": 12,
-        "xing": 15,
-        "le": 18
+        "ti": 10,
+        "min": 11,
+        "xing": 10,
+        "le": 12
       },
-      "bio": "中山靖王之后，织席贩履起家。平生以仁德收人心，得失不离其众。新野小城，是他寄身之所，也是他起势之地。",
+      "bio": "洪武之孙，建文帝。性宽仁而少断，削藩失策，靖难兵起后下落成谜，民间多有出亡之说。",
       "skills": [
         "jn001",
-        "jn005",
-        "jn006",
-        "jn028",
-        "jn040",
+        "jn002",
+        "jn003",
         "jn049",
         "jn053",
-        "jn024",
-        "jn056"
+        "jn040"
       ],
       "bag": [
         {
@@ -2249,29 +2246,30 @@
     },
     {
       "id": "wj002",
-      "key": "guanyu",
-      "name": "关羽",
+      "key": "qijiguang",
+      "name": "戚继光",
       "faction": "shu",
-      "cls": "cavalry",
-      "lv": 40,
+      "cls": "sailor",
+      "lv": 20,
       "leader": false,
-      "x": 1,
-      "y": 9,
+      "x": 2,
+      "y": 1,
       "stat": {
-        "wu": 20,
-        "zhi": 13,
+        "wu": 18,
+        "zhi": 18,
         "ti": 16,
-        "min": 14,
-        "xing": 12,
-        "le": 15
+        "min": 16,
+        "xing": 15,
+        "le": 18
       },
-      "bio": "河东解良人，美髯公。青龙偃月刀在手，万军之中取上将首级。重然诺，傲上而不忍下。",
+      "bio": "登州人，抗倭名将。练义乌兵，创鸳鸯阵，大小八十余战未尝一败，著有《纪效新书》。",
       "skills": [
-        "jn017",
-        "jn040",
+        "jn001",
+        "jn002",
+        "jn003",
         "jn049",
         "jn053",
-        "jn056"
+        "jn040"
       ],
       "bag": [
         {
@@ -2294,32 +2292,30 @@
     },
     {
       "id": "wj003",
-      "key": "zhangfei",
-      "name": "张飞",
+      "key": "limu",
+      "name": "李牧",
       "faction": "shu",
-      "cls": "scout",
-      "lv": 40,
+      "cls": "heavyinf",
+      "lv": 20,
       "leader": false,
-      "x": 2,
-      "y": 9,
+      "x": 3,
+      "y": 1,
       "stat": {
-        "wu": 21,
-        "zhi": 8,
+        "wu": 20,
+        "zhi": 18,
         "ti": 17,
-        "min": 13,
-        "xing": 10,
-        "le": 14
+        "min": 14,
+        "xing": 13,
+        "le": 16
       },
-      "bio": "涿郡屠户出身，性烈如火。长坂桥头横矛一喝，曹军无人敢近。隐刃出手只打斜角，正十字反倒空着。",
+      "bio": "赵国北疆柱石。守雁门，习骑射，一战破匈奴十万；秦人畏之，闻其名而却步。",
       "skills": [
         "jn005",
         "jn006",
-        "jn025",
-        "jn040",
+        "jn007",
+        "jn024",
         "jn049",
-        "jn053",
-        "jn056",
-        "jn024"
+        "jn053"
       ],
       "bag": [
         {
@@ -2342,29 +2338,30 @@
     },
     {
       "id": "wj004",
-      "key": "zhaoyun",
-      "name": "赵云",
+      "key": "sunce",
+      "name": "孙策",
       "faction": "shu",
-      "cls": "cavalry",
-      "lv": 40,
+      "cls": "heavyinf",
+      "lv": 20,
       "leader": false,
-      "x": 3,
-      "y": 9,
+      "x": 4,
+      "y": 1,
       "stat": {
-        "wu": 19,
+        "wu": 20,
         "zhi": 14,
-        "ti": 15,
-        "min": 18,
+        "ti": 16,
+        "min": 17,
         "xing": 14,
-        "le": 16
+        "le": 17
       },
-      "bio": "常山真定人，白袍银枪。长坂坡七进七出，怀抱幼主全身而退。谨慎持重，一生未有过失。",
+      "bio": "孙伯符，江东小霸王。以父旧部起兵，数年间平定江东六郡，性豁达而好杀人。",
       "skills": [
-        "jn017",
-        "jn040",
+        "jn005",
+        "jn006",
+        "jn007",
+        "jn024",
         "jn049",
-        "jn053",
-        "jn056"
+        "jn053"
       ],
       "bag": [
         {
@@ -2387,29 +2384,30 @@
     },
     {
       "id": "wj005",
-      "key": "huangzhong",
-      "name": "黄忠",
+      "key": "tandaoji",
+      "name": "檀道济",
       "faction": "shu",
-      "cls": "archer",
-      "lv": 40,
+      "cls": "heavyinf",
+      "lv": 20,
       "leader": false,
-      "x": 4,
-      "y": 9,
+      "x": 5,
+      "y": 1,
       "stat": {
-        "wu": 18,
-        "zhi": 11,
-        "ti": 13,
-        "min": 15,
-        "xing": 13,
-        "le": 13
+        "wu": 17,
+        "zhi": 17,
+        "ti": 16,
+        "min": 13,
+        "xing": 12,
+        "le": 15
       },
-      "bio": "南阳人，老而弥坚。定军山一役阵斩夏侯渊，年近七旬仍能开三石之弓，箭无虚发。",
+      "bio": "南朝宋名将。北伐中原，唱筹量沙以退敌；后为文帝所忌，叹曰「乃坏汝万里长城」。",
       "skills": [
-        "jn009",
-        "jn040",
+        "jn005",
+        "jn006",
+        "jn007",
+        "jn024",
         "jn049",
-        "jn053",
-        "jn056"
+        "jn053"
       ],
       "bag": [
         {
@@ -2432,84 +2430,30 @@
     },
     {
       "id": "wj006",
-      "key": "zhugeliang",
-      "name": "诸葛亮",
+      "key": "gaochanggong",
+      "name": "高长恭",
       "faction": "shu",
-      "cls": "retainer",
-      "lv": 40,
+      "cls": "heavyinf",
+      "lv": 20,
       "leader": false,
-      "x": 5,
-      "y": 9,
+      "x": 6,
+      "y": 1,
       "stat": {
-        "wu": 8,
-        "zhi": 22,
-        "ti": 12,
-        "min": 15,
-        "xing": 18,
-        "le": 20
+        "wu": 19,
+        "zhi": 12,
+        "ti": 15,
+        "min": 17,
+        "xing": 9,
+        "le": 11
       },
-      "bio": "琅琊阳都人，卧龙。躬耕南阳而知晓天下，一席隆中对定三分之势。此人身兼百家之术，凡本作已有技能皆可施放，专为测试而设。",
+      "bio": "兰陵王，北齐宗室。貌柔而勇，每战戴面具陷阵，邙山大捷，士卒歌《兰陵王入阵曲》。",
       "skills": [
-        "jn001",
-        "jn002",
-        "jn003",
-        "jn004",
         "jn005",
         "jn006",
         "jn007",
-        "jn008",
-        "jn009",
-        "jn010",
-        "jn011",
-        "jn012",
-        "jn013",
-        "jn014",
-        "jn015",
-        "jn016",
-        "jn017",
-        "jn018",
-        "jn019",
-        "jn020",
-        "jn021",
-        "jn022",
-        "jn023",
         "jn024",
-        "jn025",
-        "jn026",
-        "jn027",
-        "jn028",
-        "jn029",
-        "jn030",
-        "jn031",
-        "jn032",
-        "jn033",
-        "jn034",
-        "jn035",
-        "jn036",
-        "jn037",
-        "jn038",
-        "jn039",
-        "jn040",
-        "jn041",
-        "jn042",
-        "jn043",
-        "jn044",
-        "jn045",
-        "jn046",
-        "jn047",
-        "jn048",
         "jn049",
-        "jn050",
-        "jn051",
-        "jn052",
-        "jn053",
-        "jn054",
-        "jn055",
-        "jn056",
-        "jn057",
-        "jn058",
-        "jn059",
-        "jn060"
+        "jn053"
       ],
       "bag": [
         {
@@ -2532,33 +2476,30 @@
     },
     {
       "id": "wj007",
-      "key": "huatuo",
-      "name": "华佗",
+      "key": "liubei",
+      "name": "刘备",
       "faction": "shu",
-      "cls": "healer",
-      "lv": 40,
+      "cls": "heavyinf",
+      "lv": 20,
       "leader": false,
-      "x": 5,
-      "y": 10,
+      "x": 7,
+      "y": 1,
       "stat": {
-        "wu": 6,
-        "zhi": 19,
-        "ti": 13,
-        "min": 14,
+        "wu": 14,
+        "zhi": 16,
+        "ti": 14,
+        "min": 13,
         "xing": 16,
-        "le": 17
+        "le": 19
       },
-      "bio": "沛国谯人，神医。麻沸散、五禽戏传于世，刮骨疗毒不改色。医者之刃为飞刃，取斜角隔空二格。",
+      "bio": "字玄德，中山靖王之后。织席贩履起家，以仁德收人心，三顾茅庐而得卧龙，终成三分之业。",
       "skills": [
-        "jn040",
-        "jn041",
-        "jn042",
-        "jn043",
-        "jn047",
-        "jn048",
+        "jn005",
+        "jn006",
+        "jn007",
+        "jn024",
         "jn049",
-        "jn053",
-        "jn056"
+        "jn053"
       ],
       "bag": [
         {
@@ -2581,33 +2522,27 @@
     },
     {
       "id": "wj008",
-      "key": "xushu",
-      "name": "徐庶",
+      "key": "guoziyi",
+      "name": "郭子仪",
       "faction": "shu",
-      "cls": "scholar",
-      "lv": 40,
+      "cls": "chariot",
+      "lv": 20,
       "leader": false,
-      "x": 4,
-      "y": 10,
+      "x": 8,
+      "y": 1,
       "stat": {
-        "wu": 9,
-        "zhi": 18,
-        "ti": 12,
+        "wu": 18,
+        "zhi": 19,
+        "ti": 17,
         "min": 13,
-        "xing": 15,
-        "le": 16
+        "xing": 17,
+        "le": 20
       },
-      "bio": "颍川人，字元直。走马荐诸葛，一身才学尽付他人。雅客无刃，擅长鼓舞、助威、定心一类强军之术。",
+      "bio": "唐朝名将。安史之乱中收复两京，单骑退回纥，功盖天下而主不疑，位极人臣而众不嫉。",
       "skills": [
-        "jn050",
-        "jn051",
-        "jn052",
-        "jn054",
-        "jn055",
-        "jn057",
-        "jn058",
-        "jn059",
-        "jn060",
+        "jn007",
+        "jn005",
+        "jn024",
         "jn049",
         "jn053",
         "jn040"
@@ -2633,34 +2568,30 @@
     },
     {
       "id": "wj009",
-      "key": "yuji",
-      "name": "于吉",
+      "key": "changyuchun",
+      "name": "常遇春",
       "faction": "shu",
-      "cls": "taoist",
-      "lv": 40,
+      "cls": "chariot",
+      "lv": 20,
       "leader": false,
-      "x": 6,
-      "y": 10,
+      "x": 9,
+      "y": 1,
       "stat": {
-        "wu": 7,
-        "zhi": 20,
-        "ti": 11,
-        "min": 14,
-        "xing": 17,
+        "wu": 22,
+        "zhi": 10,
+        "ti": 18,
+        "min": 16,
+        "xing": 13,
         "le": 15
       },
-      "bio": "琅琊人，方外道士。符水治病，祈雨祷晴，江东士民奉若神明。震雷一系幻术唯道士可用。",
+      "bio": "明初猛将，号「常十万」。自言能将十万众横行天下，每战身先士卒，未尝败北。",
       "skills": [
-        "jn020",
-        "jn021",
-        "jn022",
-        "jn023",
-        "jn013",
-        "jn014",
-        "jn015",
-        "jn040",
+        "jn007",
+        "jn005",
+        "jn024",
         "jn049",
-        "jn048"
+        "jn053",
+        "jn040"
       ],
       "bag": [
         {
@@ -2683,139 +2614,1995 @@
     },
     {
       "id": "wj010",
-      "key": "caocao",
-      "name": "曹操",
-      "faction": "wei",
-      "cls": "heavycav",
-      "lv": 40,
-      "leader": true,
-      "x": 13,
-      "y": 3,
+      "key": "wangjian",
+      "name": "王翦",
+      "faction": "shu",
+      "cls": "chariot",
+      "lv": 20,
+      "leader": false,
+      "x": 10,
+      "y": 1,
       "stat": {
-        "wu": 16,
+        "wu": 19,
         "zhi": 20,
-        "ti": 14,
-        "min": 13,
+        "ti": 16,
+        "min": 12,
         "xing": 16,
         "le": 17
       },
-      "bio": "沛国谯人，挟天子以令诸侯。兵法、诗文、权谋皆精，麾下猛将如云，号为「治世之能臣，乱世之奸雄」。",
+      "bio": "秦国名将。灭赵破燕，六十万大军平楚，善持重待机，功成而不居，得以善终。",
       "skills": [
-        "jn018",
-        "jn040",
+        "jn007",
+        "jn005",
+        "jn024",
         "jn049",
         "jn053",
-        "jn024",
-        "jn056"
+        "jn040"
       ],
-      "bag": []
+      "bag": [
+        {
+          "itemId": "dj001",
+          "count": 2
+        },
+        {
+          "itemId": "dj002",
+          "count": 1
+        },
+        {
+          "itemId": "dj003",
+          "count": 3
+        },
+        {
+          "itemId": "dj004",
+          "count": 2
+        }
+      ]
     },
     {
       "id": "wj011",
-      "key": "xiahoudun",
-      "name": "夏侯惇",
-      "faction": "wei",
+      "key": "lijing",
+      "name": "李靖",
+      "faction": "shu",
       "cls": "chariot",
-      "lv": 40,
+      "lv": 20,
       "leader": false,
-      "x": 13,
-      "y": 7,
+      "x": 11,
+      "y": 1,
       "stat": {
         "wu": 18,
-        "zhi": 10,
-        "ti": 16,
-        "min": 13,
-        "xing": 11,
-        "le": 15
+        "zhi": 22,
+        "ti": 15,
+        "min": 14,
+        "xing": 17,
+        "le": 18
       },
-      "bio": "曹操族弟，独目将军。拔矢啖睛，勇烈过人，常为大军先锋，所过之处敌军辟易。",
+      "bio": "唐初兵家，封卫国公。夜袭阴山破突厥，著《李卫公问对》，后世尊为「兵神」。",
       "skills": [
-        "jn040",
+        "jn007",
+        "jn005",
+        "jn024",
         "jn049",
         "jn053",
-        "jn024"
+        "jn040"
       ],
-      "bag": []
+      "bag": [
+        {
+          "itemId": "dj001",
+          "count": 2
+        },
+        {
+          "itemId": "dj002",
+          "count": 1
+        },
+        {
+          "itemId": "dj003",
+          "count": 3
+        },
+        {
+          "itemId": "dj004",
+          "count": 2
+        }
+      ]
     },
     {
       "id": "wj012",
-      "key": "zhangliao",
-      "name": "张辽",
-      "faction": "wei",
-      "cls": "horsebow",
-      "lv": 40,
+      "key": "baiqi",
+      "name": "白起",
+      "faction": "shu",
+      "cls": "heavycav",
+      "lv": 20,
       "leader": false,
-      "x": 14,
-      "y": 9,
+      "x": 12,
+      "y": 1,
       "stat": {
-        "wu": 19,
-        "zhi": 15,
-        "ti": 15,
-        "min": 16,
-        "xing": 13,
-        "le": 15
+        "wu": 24,
+        "zhi": 17,
+        "ti": 19,
+        "min": 12,
+        "xing": 12,
+        "le": 13
       },
-      "bio": "雁门马邑人，原属吕布。逍遥津八百破十万，江东小儿闻其名不敢夜啼。",
+      "bio": "秦国武安君。伊阙、长平连破强敌，攻城七十余座，平生未尝一败，人称「杀神」。",
       "skills": [
-        "jn010",
-        "jn040",
+        "jn018",
+        "jn017",
+        "jn024",
         "jn049",
-        "jn053"
+        "jn053",
+        "jn040"
       ],
-      "bag": []
+      "bag": [
+        {
+          "itemId": "dj001",
+          "count": 2
+        },
+        {
+          "itemId": "dj002",
+          "count": 1
+        },
+        {
+          "itemId": "dj003",
+          "count": 3
+        },
+        {
+          "itemId": "dj004",
+          "count": 2
+        }
+      ]
     },
     {
       "id": "wj013",
-      "key": "xuchu",
-      "name": "许褚",
-      "faction": "wei",
-      "cls": "heavyinf",
-      "lv": 40,
+      "key": "xiangyu",
+      "name": "项羽",
+      "faction": "shu",
+      "cls": "heavycav",
+      "lv": 20,
       "leader": false,
-      "x": 12,
-      "y": 8,
+      "x": 1,
+      "y": 3,
       "stat": {
-        "wu": 22,
-        "zhi": 6,
-        "ti": 18,
-        "min": 11,
-        "xing": 9,
+        "wu": 25,
+        "zhi": 10,
+        "ti": 20,
+        "min": 18,
+        "xing": 11,
         "le": 12
       },
-      "bio": "谯国谯人，号「虎痴」。力能拽牛尾倒行百步，宿卫中军，寸步不离曹操左右。",
+      "bio": "西楚霸王。力能扛鼎，巨鹿破釜沉舟，彭城三万破五十六万；垓山四面楚歌，自刎乌江。",
       "skills": [
-        "jn007",
+        "jn018",
+        "jn017",
+        "jn024",
         "jn049",
-        "jn053"
+        "jn053",
+        "jn040"
       ],
-      "bag": []
+      "bag": [
+        {
+          "itemId": "dj001",
+          "count": 2
+        },
+        {
+          "itemId": "dj002",
+          "count": 1
+        },
+        {
+          "itemId": "dj003",
+          "count": 3
+        },
+        {
+          "itemId": "dj004",
+          "count": 2
+        }
+      ]
     },
     {
       "id": "wj014",
-      "key": "yujin",
-      "name": "于禁",
-      "faction": "wei",
-      "cls": "crossbow",
-      "lv": 40,
+      "key": "hanxin",
+      "name": "韩信",
+      "faction": "shu",
+      "cls": "heavycav",
+      "lv": 20,
       "leader": false,
-      "x": 12,
-      "y": 6,
+      "x": 2,
+      "y": 3,
       "stat": {
-        "wu": 14,
+        "wu": 18,
+        "zhi": 22,
+        "ti": 15,
+        "min": 16,
+        "xing": 13,
+        "le": 14
+      },
+      "bio": "淮阴人，兵仙。背水一战、十面埋伏，助汉高祖定天下；功高震主，终死于长乐宫钟室。",
+      "skills": [
+        "jn018",
+        "jn017",
+        "jn024",
+        "jn049",
+        "jn053",
+        "jn040"
+      ],
+      "bag": [
+        {
+          "itemId": "dj001",
+          "count": 2
+        },
+        {
+          "itemId": "dj002",
+          "count": 1
+        },
+        {
+          "itemId": "dj003",
+          "count": 3
+        },
+        {
+          "itemId": "dj004",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "wj015",
+      "key": "guanyu",
+      "name": "关羽",
+      "faction": "shu",
+      "cls": "heavycav",
+      "lv": 20,
+      "leader": false,
+      "x": 3,
+      "y": 3,
+      "stat": {
+        "wu": 23,
         "zhi": 14,
-        "ti": 14,
-        "min": 12,
-        "xing": 10,
+        "ti": 18,
+        "min": 14,
+        "xing": 12,
+        "le": 16
+      },
+      "bio": "字云长，美髯公。青龙偃月刀在手，万军之中取上将首级；重然诺，傲上而不忍下，后世尊为武圣。",
+      "skills": [
+        "jn018",
+        "jn017",
+        "jn024",
+        "jn049",
+        "jn053",
+        "jn040"
+      ],
+      "bag": [
+        {
+          "itemId": "dj001",
+          "count": 2
+        },
+        {
+          "itemId": "dj002",
+          "count": 1
+        },
+        {
+          "itemId": "dj003",
+          "count": 3
+        },
+        {
+          "itemId": "dj004",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "wj016",
+      "key": "yuwenyong",
+      "name": "宇文邕",
+      "faction": "shu",
+      "cls": "heavycav",
+      "lv": 20,
+      "leader": false,
+      "x": 4,
+      "y": 3,
+      "stat": {
+        "wu": 16,
+        "zhi": 19,
+        "ti": 15,
+        "min": 14,
+        "xing": 14,
+        "le": 17
+      },
+      "bio": "北周武帝。诛权臣，灭北齐，统一北方；勤政节俭，正欲混一寰宇而英年早逝。",
+      "skills": [
+        "jn018",
+        "jn017",
+        "jn024",
+        "jn049",
+        "jn053",
+        "jn040"
+      ],
+      "bag": [
+        {
+          "itemId": "dj001",
+          "count": 2
+        },
+        {
+          "itemId": "dj002",
+          "count": 1
+        },
+        {
+          "itemId": "dj003",
+          "count": 3
+        },
+        {
+          "itemId": "dj004",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "wj017",
+      "key": "yuanchonghuan",
+      "name": "袁崇焕",
+      "faction": "shu",
+      "cls": "heavycav",
+      "lv": 20,
+      "leader": false,
+      "x": 5,
+      "y": 3,
+      "stat": {
+        "wu": 17,
+        "zhi": 18,
+        "ti": 15,
+        "min": 13,
+        "xing": 8,
         "le": 11
       },
-      "bio": "泰山钜平人，治军严整，五子良将之一。最善持重坚守，营垒森然不可犯。",
+      "bio": "明末蓟辽督师。宁远城头红衣大炮重创后金，辽东数年赖以支撑；己巳之变后蒙冤下狱。",
+      "skills": [
+        "jn018",
+        "jn017",
+        "jn024",
+        "jn049",
+        "jn053",
+        "jn040"
+      ],
+      "bag": [
+        {
+          "itemId": "dj001",
+          "count": 2
+        },
+        {
+          "itemId": "dj002",
+          "count": 1
+        },
+        {
+          "itemId": "dj003",
+          "count": 3
+        },
+        {
+          "itemId": "dj004",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "wj018",
+      "key": "maowenlong",
+      "name": "毛文龙",
+      "faction": "shu",
+      "cls": "heavycav",
+      "lv": 20,
+      "leader": false,
+      "x": 6,
+      "y": 3,
+      "stat": {
+        "wu": 16,
+        "zhi": 12,
+        "ti": 14,
+        "min": 15,
+        "xing": 9,
+        "le": 12
+      },
+      "bio": "明末东江镇总兵。孤悬皮岛，招抚流亡，屡扰后金后方，牵制其西进之力。",
+      "skills": [
+        "jn018",
+        "jn017",
+        "jn024",
+        "jn049",
+        "jn053",
+        "jn040"
+      ],
+      "bag": [
+        {
+          "itemId": "dj001",
+          "count": 2
+        },
+        {
+          "itemId": "dj002",
+          "count": 1
+        },
+        {
+          "itemId": "dj003",
+          "count": 3
+        },
+        {
+          "itemId": "dj004",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "wj019",
+      "key": "huoqubing",
+      "name": "霍去病",
+      "faction": "shu",
+      "cls": "heavycav",
+      "lv": 20,
+      "leader": false,
+      "x": 7,
+      "y": 3,
+      "stat": {
+        "wu": 22,
+        "zhi": 15,
+        "ti": 18,
+        "min": 20,
+        "xing": 17,
+        "le": 18
+      },
+      "bio": "冠军侯。十七岁率八百骑深入大漠，六击匈奴，封狼居胥，饮马瀚海；二十四岁而卒。",
+      "skills": [
+        "jn018",
+        "jn017",
+        "jn024",
+        "jn049",
+        "jn053",
+        "jn040"
+      ],
+      "bag": [
+        {
+          "itemId": "dj001",
+          "count": 2
+        },
+        {
+          "itemId": "dj002",
+          "count": 1
+        },
+        {
+          "itemId": "dj003",
+          "count": 3
+        },
+        {
+          "itemId": "dj004",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "wj020",
+      "key": "lvbu",
+      "name": "吕布",
+      "faction": "shu",
+      "cls": "heavycav",
+      "lv": 20,
+      "leader": false,
+      "x": 8,
+      "y": 3,
+      "stat": {
+        "wu": 25,
+        "zhi": 6,
+        "ti": 19,
+        "min": 19,
+        "xing": 8,
+        "le": 10
+      },
+      "bio": "字奉先，人中吕布，马中赤兔。辕门射戟，勇冠当世；反复无常，终困于下邳白门楼。",
+      "skills": [
+        "jn018",
+        "jn017",
+        "jn024",
+        "jn049",
+        "jn053",
+        "jn040"
+      ],
+      "bag": [
+        {
+          "itemId": "dj001",
+          "count": 2
+        },
+        {
+          "itemId": "dj002",
+          "count": 1
+        },
+        {
+          "itemId": "dj003",
+          "count": 3
+        },
+        {
+          "itemId": "dj004",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "wj021",
+      "key": "yueyi",
+      "name": "乐毅",
+      "faction": "shu",
+      "cls": "heavycav",
+      "lv": 20,
+      "leader": false,
+      "x": 9,
+      "y": 3,
+      "stat": {
+        "wu": 16,
+        "zhi": 21,
+        "ti": 14,
+        "min": 13,
+        "xing": 15,
+        "le": 16
+      },
+      "bio": "燕国上将军。合五国之兵伐齐，连下七十余城；遭猜忌奔赵，作《报燕惠王书》。",
+      "skills": [
+        "jn018",
+        "jn017",
+        "jn024",
+        "jn049",
+        "jn053",
+        "jn040"
+      ],
+      "bag": [
+        {
+          "itemId": "dj001",
+          "count": 2
+        },
+        {
+          "itemId": "dj002",
+          "count": 1
+        },
+        {
+          "itemId": "dj003",
+          "count": 3
+        },
+        {
+          "itemId": "dj004",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "wj022",
+      "key": "mengtian",
+      "name": "蒙恬",
+      "faction": "shu",
+      "cls": "horsebow",
+      "lv": 20,
+      "leader": false,
+      "x": 10,
+      "y": 3,
+      "stat": {
+        "wu": 19,
+        "zhi": 17,
+        "ti": 17,
+        "min": 14,
+        "xing": 14,
+        "le": 16
+      },
+      "bio": "秦将。北逐匈奴七百余里，收河南地，筑长城，威震朔漠；后为二世所迫，吞药自尽。",
       "skills": [
         "jn010",
-        "jn040",
+        "jn017",
+        "jn024",
         "jn049",
         "jn053"
       ],
-      "bag": []
+      "bag": [
+        {
+          "itemId": "dj001",
+          "count": 2
+        },
+        {
+          "itemId": "dj002",
+          "count": 1
+        },
+        {
+          "itemId": "dj003",
+          "count": 3
+        },
+        {
+          "itemId": "dj004",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "wj023",
+      "key": "gaoxianzhi",
+      "name": "高仙芝",
+      "faction": "shu",
+      "cls": "horsebow",
+      "lv": 20,
+      "leader": false,
+      "x": 11,
+      "y": 3,
+      "stat": {
+        "wu": 18,
+        "zhi": 17,
+        "ti": 15,
+        "min": 15,
+        "xing": 10,
+        "le": 12
+      },
+      "bio": "唐安西节度使。越葱岭远征小勃律，威震西域；怛罗斯一败，终因谗言被斩。",
+      "skills": [
+        "jn010",
+        "jn017",
+        "jn024",
+        "jn049",
+        "jn053"
+      ],
+      "bag": [
+        {
+          "itemId": "dj001",
+          "count": 2
+        },
+        {
+          "itemId": "dj002",
+          "count": 1
+        },
+        {
+          "itemId": "dj003",
+          "count": 3
+        },
+        {
+          "itemId": "dj004",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "wj024",
+      "key": "yuefei",
+      "name": "岳飞",
+      "faction": "shu",
+      "cls": "horsebow",
+      "lv": 20,
+      "leader": false,
+      "x": 12,
+      "y": 3,
+      "stat": {
+        "wu": 22,
+        "zhi": 18,
+        "ti": 18,
+        "min": 15,
+        "xing": 12,
+        "le": 15
+      },
+      "bio": "字鹏举，精忠报国。岳家军冻死不拆屋，饿死不掳掠；郾城大捷，直捣黄龙之志未酬。",
+      "skills": [
+        "jn010",
+        "jn017",
+        "jn024",
+        "jn049",
+        "jn053"
+      ],
+      "bag": [
+        {
+          "itemId": "dj001",
+          "count": 2
+        },
+        {
+          "itemId": "dj002",
+          "count": 1
+        },
+        {
+          "itemId": "dj003",
+          "count": 3
+        },
+        {
+          "itemId": "dj004",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "wj025",
+      "key": "liji",
+      "name": "李勣",
+      "faction": "shu",
+      "cls": "horsebow",
+      "lv": 20,
+      "leader": false,
+      "x": 1,
+      "y": 5,
+      "stat": {
+        "wu": 18,
+        "zhi": 20,
+        "ti": 16,
+        "min": 13,
+        "xing": 15,
+        "le": 17
+      },
+      "bio": "本名徐世勣，唐初名将。破东突厥、灭高句丽，出将入相，历事三朝，深得驭下之道。",
+      "skills": [
+        "jn010",
+        "jn017",
+        "jn024",
+        "jn049",
+        "jn053"
+      ],
+      "bag": [
+        {
+          "itemId": "dj001",
+          "count": 2
+        },
+        {
+          "itemId": "dj002",
+          "count": 1
+        },
+        {
+          "itemId": "dj003",
+          "count": 3
+        },
+        {
+          "itemId": "dj004",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "wj026",
+      "key": "kuaitong",
+      "name": "蒯通",
+      "faction": "shu",
+      "cls": "crossbow",
+      "lv": 20,
+      "leader": false,
+      "x": 2,
+      "y": 5,
+      "stat": {
+        "wu": 8,
+        "zhi": 20,
+        "ti": 10,
+        "min": 12,
+        "xing": 14,
+        "le": 15
+      },
+      "bio": "齐地辩士。说韩信据齐自立，三分天下；韩信不听，佯狂为巫以避祸。",
+      "skills": [
+        "jn010",
+        "jn011",
+        "jn024",
+        "jn049",
+        "jn053"
+      ],
+      "bag": [
+        {
+          "itemId": "dj001",
+          "count": 2
+        },
+        {
+          "itemId": "dj002",
+          "count": 1
+        },
+        {
+          "itemId": "dj003",
+          "count": 3
+        },
+        {
+          "itemId": "dj004",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "wj027",
+      "key": "chairong",
+      "name": "柴荣",
+      "faction": "shu",
+      "cls": "crossbow",
+      "lv": 20,
+      "leader": false,
+      "x": 3,
+      "y": 5,
+      "stat": {
+        "wu": 17,
+        "zhi": 18,
+        "ti": 16,
+        "min": 14,
+        "xing": 13,
+        "le": 17
+      },
+      "bio": "后周世宗。整军练卒，南征北战，有混一天下之志；惜天不假年，功业未竟。",
+      "skills": [
+        "jn010",
+        "jn011",
+        "jn024",
+        "jn049",
+        "jn053"
+      ],
+      "bag": [
+        {
+          "itemId": "dj001",
+          "count": 2
+        },
+        {
+          "itemId": "dj002",
+          "count": 1
+        },
+        {
+          "itemId": "dj003",
+          "count": 3
+        },
+        {
+          "itemId": "dj004",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "wj028",
+      "key": "yangyouji",
+      "name": "养由基",
+      "faction": "shu",
+      "cls": "crossbow",
+      "lv": 20,
+      "leader": false,
+      "x": 4,
+      "y": 5,
+      "stat": {
+        "wu": 16,
+        "zhi": 9,
+        "ti": 13,
+        "min": 20,
+        "xing": 15,
+        "le": 14
+      },
+      "bio": "春秋楚人，神射手。百步穿杨，力贯七札；鄢陵之战一箭定局，号称「养一箭」。",
+      "skills": [
+        "jn010",
+        "jn011",
+        "jn024",
+        "jn049",
+        "jn053"
+      ],
+      "bag": [
+        {
+          "itemId": "dj001",
+          "count": 2
+        },
+        {
+          "itemId": "dj002",
+          "count": 1
+        },
+        {
+          "itemId": "dj003",
+          "count": 3
+        },
+        {
+          "itemId": "dj004",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "wj029",
+      "key": "xuetong",
+      "name": "薛彤",
+      "faction": "shu",
+      "cls": "gunner",
+      "lv": 20,
+      "leader": false,
+      "x": 5,
+      "y": 5,
+      "stat": {
+        "wu": 15,
+        "zhi": 12,
+        "ti": 13,
+        "min": 14,
+        "xing": 11,
+        "le": 13
+      },
+      "bio": "南朝宋骁将。随军攻战，善用砲石器械，攻城摧垒，为军中先登之士。",
+      "skills": [
+        "jn010",
+        "jn011",
+        "jn024",
+        "jn049",
+        "jn053",
+        "jn040"
+      ],
+      "bag": [
+        {
+          "itemId": "dj001",
+          "count": 2
+        },
+        {
+          "itemId": "dj002",
+          "count": 1
+        },
+        {
+          "itemId": "dj003",
+          "count": 3
+        },
+        {
+          "itemId": "dj004",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "wj030",
+      "key": "sunwu",
+      "name": "孙武",
+      "faction": "shu",
+      "cls": "gunner",
+      "lv": 20,
+      "leader": false,
+      "x": 6,
+      "y": 5,
+      "stat": {
+        "wu": 12,
+        "zhi": 24,
+        "ti": 12,
+        "min": 13,
+        "xing": 18,
+        "le": 20
+      },
+      "bio": "齐人，兵圣。以《孙子兵法》十三篇见吴王，西破强楚，北威齐晋；其书为历代兵家之祖。",
+      "skills": [
+        "jn010",
+        "jn011",
+        "jn024",
+        "jn049",
+        "jn053",
+        "jn040"
+      ],
+      "bag": [
+        {
+          "itemId": "dj001",
+          "count": 2
+        },
+        {
+          "itemId": "dj002",
+          "count": 1
+        },
+        {
+          "itemId": "dj003",
+          "count": 3
+        },
+        {
+          "itemId": "dj004",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "wj031",
+      "key": "luoshixin",
+      "name": "罗士信",
+      "faction": "shu",
+      "cls": "outrider",
+      "lv": 20,
+      "leader": false,
+      "x": 7,
+      "y": 5,
+      "stat": {
+        "wu": 21,
+        "zhi": 8,
+        "ti": 17,
+        "min": 16,
+        "xing": 12,
+        "le": 14
+      },
+      "bio": "隋唐猛将。年十四即上阵，勇冠三军，每战先登；后守洺水，城陷不屈而死。",
+      "skills": [
+        "jn005",
+        "jn006",
+        "jn025",
+        "jn024",
+        "jn049",
+        "jn053"
+      ],
+      "bag": [
+        {
+          "itemId": "dj001",
+          "count": 2
+        },
+        {
+          "itemId": "dj002",
+          "count": 1
+        },
+        {
+          "itemId": "dj003",
+          "count": 3
+        },
+        {
+          "itemId": "dj004",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "wj032",
+      "key": "gaojinzhi",
+      "name": "高进之",
+      "faction": "shu",
+      "cls": "outrider",
+      "lv": 20,
+      "leader": false,
+      "x": 8,
+      "y": 5,
+      "stat": {
+        "wu": 15,
+        "zhi": 12,
+        "ti": 13,
+        "min": 18,
+        "xing": 12,
+        "le": 13
+      },
+      "bio": "北朝骁将。轻骑侦伺，来去如风，屡入敌境探虚实，军中号为先驱耳目。",
+      "skills": [
+        "jn005",
+        "jn006",
+        "jn025",
+        "jn024",
+        "jn049",
+        "jn053"
+      ],
+      "bag": [
+        {
+          "itemId": "dj001",
+          "count": 2
+        },
+        {
+          "itemId": "dj002",
+          "count": 1
+        },
+        {
+          "itemId": "dj003",
+          "count": 3
+        },
+        {
+          "itemId": "dj004",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "wj033",
+      "key": "zhangfei",
+      "name": "张飞",
+      "faction": "shu",
+      "cls": "beast",
+      "lv": 20,
+      "leader": false,
+      "x": 9,
+      "y": 5,
+      "stat": {
+        "wu": 22,
+        "zhi": 9,
+        "ti": 18,
+        "min": 13,
+        "xing": 10,
+        "le": 14
+      },
+      "bio": "字翼德，涿郡屠户出身。长坂桥头横矛一喝，曹军无人敢近；性烈如火，终为部下所害。",
+      "skills": [
+        "jn025",
+        "jn026",
+        "jn027",
+        "jn024",
+        "jn049",
+        "jn053"
+      ],
+      "bag": [
+        {
+          "itemId": "dj001",
+          "count": 2
+        },
+        {
+          "itemId": "dj002",
+          "count": 1
+        },
+        {
+          "itemId": "dj003",
+          "count": 3
+        },
+        {
+          "itemId": "dj004",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "wj034",
+      "key": "jiangziya",
+      "name": "姜子牙",
+      "faction": "shu",
+      "cls": "beast",
+      "lv": 20,
+      "leader": false,
+      "x": 10,
+      "y": 5,
+      "stat": {
+        "wu": 10,
+        "zhi": 23,
+        "ti": 12,
+        "min": 12,
+        "xing": 20,
+        "le": 21
+      },
+      "bio": "姜尚，渭水垂钓遇文王。辅周灭商，封于齐；传说能驱百兽、役鬼神，为兵家与谋略之祖。",
+      "skills": [
+        "jn025",
+        "jn026",
+        "jn027",
+        "jn024",
+        "jn049",
+        "jn053"
+      ],
+      "bag": [
+        {
+          "itemId": "dj001",
+          "count": 2
+        },
+        {
+          "itemId": "dj002",
+          "count": 1
+        },
+        {
+          "itemId": "dj003",
+          "count": 3
+        },
+        {
+          "itemId": "dj004",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "wj035",
+      "key": "diaochan",
+      "name": "貂蝉",
+      "faction": "shu",
+      "cls": "spy",
+      "lv": 20,
+      "leader": false,
+      "x": 11,
+      "y": 5,
+      "stat": {
+        "wu": 6,
+        "zhi": 17,
+        "ti": 9,
+        "min": 16,
+        "xing": 15,
+        "le": 14
+      },
+      "bio": "王允府中歌姬。受连环之计，周旋于董卓、吕布之间，终使父子相疑，董卓伏诛。",
+      "skills": [
+        "jn025",
+        "jn026",
+        "jn027",
+        "jn036",
+        "jn037",
+        "jn049",
+        "jn053"
+      ],
+      "bag": [
+        {
+          "itemId": "dj001",
+          "count": 2
+        },
+        {
+          "itemId": "dj002",
+          "count": 1
+        },
+        {
+          "itemId": "dj003",
+          "count": 3
+        },
+        {
+          "itemId": "dj004",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "wj036",
+      "key": "sengrenguangxin",
+      "name": "僧人光信",
+      "faction": "shu",
+      "cls": "spy",
+      "lv": 20,
+      "leader": false,
+      "x": 12,
+      "y": 5,
+      "stat": {
+        "wu": 12,
+        "zhi": 16,
+        "ti": 12,
+        "min": 13,
+        "xing": 12,
+        "le": 13
+      },
+      "bio": "乱世游僧。遍历诸国，交游市井，耳目遍于四方；袈裟之下，别有一番筹算。",
+      "skills": [
+        "jn025",
+        "jn026",
+        "jn027",
+        "jn036",
+        "jn037",
+        "jn049",
+        "jn053"
+      ],
+      "bag": [
+        {
+          "itemId": "dj001",
+          "count": 2
+        },
+        {
+          "itemId": "dj002",
+          "count": 1
+        },
+        {
+          "itemId": "dj003",
+          "count": 3
+        },
+        {
+          "itemId": "dj004",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "wj037",
+      "key": "simashao",
+      "name": "司马绍",
+      "faction": "shu",
+      "cls": "spy",
+      "lv": 20,
+      "leader": false,
+      "x": 1,
+      "y": 7,
+      "stat": {
+        "wu": 14,
+        "zhi": 18,
+        "ti": 13,
+        "min": 15,
+        "xing": 13,
+        "le": 15
+      },
+      "bio": "东晋明帝。性聪慧，善骑射；曾微服潜入王敦营中探其虚实，从容而返。",
+      "skills": [
+        "jn025",
+        "jn026",
+        "jn027",
+        "jn036",
+        "jn037",
+        "jn049",
+        "jn053"
+      ],
+      "bag": [
+        {
+          "itemId": "dj001",
+          "count": 2
+        },
+        {
+          "itemId": "dj002",
+          "count": 1
+        },
+        {
+          "itemId": "dj003",
+          "count": 3
+        },
+        {
+          "itemId": "dj004",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "wj038",
+      "key": "tiansima",
+      "name": "田司马",
+      "faction": "shu",
+      "cls": "advisor",
+      "lv": 20,
+      "leader": false,
+      "x": 2,
+      "y": 7,
+      "stat": {
+        "wu": 8,
+        "zhi": 19,
+        "ti": 9,
+        "min": 11,
+        "xing": 12,
+        "le": 14
+      },
+      "bio": "齐国田氏旁支，掌司马之职。善权谋，通军政，常为田氏画策于帷帐之中。",
+      "skills": [
+        "jn013",
+        "jn014",
+        "jn015",
+        "jn045",
+        "jn036",
+        "jn049",
+        "jn053"
+      ],
+      "bag": [
+        {
+          "itemId": "dj001",
+          "count": 2
+        },
+        {
+          "itemId": "dj002",
+          "count": 1
+        },
+        {
+          "itemId": "dj003",
+          "count": 3
+        },
+        {
+          "itemId": "dj004",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "wj039",
+      "key": "jiayi",
+      "name": "贾谊",
+      "faction": "shu",
+      "cls": "advisor",
+      "lv": 20,
+      "leader": false,
+      "x": 3,
+      "y": 7,
+      "stat": {
+        "wu": 6,
+        "zhi": 22,
+        "ti": 8,
+        "min": 11,
+        "xing": 12,
+        "le": 13
+      },
+      "bio": "洛阳才子。二十余岁召为博士，上《治安策》，痛哭流涕言天下事；梁王坠马，郁郁而终。",
+      "skills": [
+        "jn013",
+        "jn014",
+        "jn015",
+        "jn045",
+        "jn036",
+        "jn049",
+        "jn053"
+      ],
+      "bag": [
+        {
+          "itemId": "dj001",
+          "count": 2
+        },
+        {
+          "itemId": "dj002",
+          "count": 1
+        },
+        {
+          "itemId": "dj003",
+          "count": 3
+        },
+        {
+          "itemId": "dj004",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "wj040",
+      "key": "pangtong",
+      "name": "庞统",
+      "faction": "shu",
+      "cls": "advisor",
+      "lv": 20,
+      "leader": false,
+      "x": 4,
+      "y": 7,
+      "stat": {
+        "wu": 8,
+        "zhi": 22,
+        "ti": 10,
+        "min": 12,
+        "xing": 11,
+        "le": 14
+      },
+      "bio": "字士元，凤雏。与卧龙齐名，献上中下三策助刘备取益州；落凤坡中流矢而亡。",
+      "skills": [
+        "jn013",
+        "jn014",
+        "jn015",
+        "jn045",
+        "jn036",
+        "jn049",
+        "jn053"
+      ],
+      "bag": [
+        {
+          "itemId": "dj001",
+          "count": 2
+        },
+        {
+          "itemId": "dj002",
+          "count": 1
+        },
+        {
+          "itemId": "dj003",
+          "count": 3
+        },
+        {
+          "itemId": "dj004",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "wj041",
+      "key": "wangyangming",
+      "name": "王阳明",
+      "faction": "shu",
+      "cls": "advisor",
+      "lv": 20,
+      "leader": false,
+      "x": 5,
+      "y": 7,
+      "stat": {
+        "wu": 12,
+        "zhi": 23,
+        "ti": 12,
+        "min": 13,
+        "xing": 16,
+        "le": 20
+      },
+      "bio": "余姚人，心学宗师。龙场悟道，知行合一；平宁王之乱，用兵如神，文武兼备。",
+      "skills": [
+        "jn013",
+        "jn014",
+        "jn015",
+        "jn045",
+        "jn036",
+        "jn049",
+        "jn053"
+      ],
+      "bag": [
+        {
+          "itemId": "dj001",
+          "count": 2
+        },
+        {
+          "itemId": "dj002",
+          "count": 1
+        },
+        {
+          "itemId": "dj003",
+          "count": 3
+        },
+        {
+          "itemId": "dj004",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "wj042",
+      "key": "wuqi",
+      "name": "吴起",
+      "faction": "shu",
+      "cls": "advisor",
+      "lv": 20,
+      "leader": false,
+      "x": 6,
+      "y": 7,
+      "stat": {
+        "wu": 20,
+        "zhi": 21,
+        "ti": 17,
+        "min": 13,
+        "xing": 10,
+        "le": 14
+      },
+      "bio": "战国兵家。仕鲁、魏、楚，与士卒同甘苦，创魏武卒；著《吴子》，与孙武并称孙吴。",
+      "skills": [
+        "jn013",
+        "jn014",
+        "jn015",
+        "jn045",
+        "jn036",
+        "jn049",
+        "jn053"
+      ],
+      "bag": [
+        {
+          "itemId": "dj001",
+          "count": 2
+        },
+        {
+          "itemId": "dj002",
+          "count": 1
+        },
+        {
+          "itemId": "dj003",
+          "count": 3
+        },
+        {
+          "itemId": "dj004",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "wj043",
+      "key": "zhouyu",
+      "name": "周瑜",
+      "faction": "shu",
+      "cls": "advisor",
+      "lv": 20,
+      "leader": false,
+      "x": 7,
+      "y": 7,
+      "stat": {
+        "wu": 18,
+        "zhi": 21,
+        "ti": 15,
+        "min": 15,
+        "xing": 14,
+        "le": 16
+      },
+      "bio": "字公瑾，江东美周郎。赤壁一把火，破曹操八十万大军；雅量高致，精音律，曲有误周郎顾。",
+      "skills": [
+        "jn013",
+        "jn014",
+        "jn015",
+        "jn045",
+        "jn036",
+        "jn049",
+        "jn053"
+      ],
+      "bag": [
+        {
+          "itemId": "dj001",
+          "count": 2
+        },
+        {
+          "itemId": "dj002",
+          "count": 1
+        },
+        {
+          "itemId": "dj003",
+          "count": 3
+        },
+        {
+          "itemId": "dj004",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "wj044",
+      "key": "zhangliang",
+      "name": "张良",
+      "faction": "shu",
+      "cls": "advisor",
+      "lv": 20,
+      "leader": false,
+      "x": 8,
+      "y": 7,
+      "stat": {
+        "wu": 7,
+        "zhi": 24,
+        "ti": 9,
+        "min": 12,
+        "xing": 18,
+        "le": 19
+      },
+      "bio": "字子房，汉初三杰。博浪沙刺秦，圯上受书；运筹帷幄之中，决胜千里之外。",
+      "skills": [
+        "jn013",
+        "jn014",
+        "jn015",
+        "jn045",
+        "jn036",
+        "jn049",
+        "jn053"
+      ],
+      "bag": [
+        {
+          "itemId": "dj001",
+          "count": 2
+        },
+        {
+          "itemId": "dj002",
+          "count": 1
+        },
+        {
+          "itemId": "dj003",
+          "count": 3
+        },
+        {
+          "itemId": "dj004",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "wj045",
+      "key": "zhugeliang",
+      "name": "诸葛亮",
+      "faction": "shu",
+      "cls": "advisor",
+      "lv": 20,
+      "leader": false,
+      "x": 9,
+      "y": 7,
+      "stat": {
+        "wu": 8,
+        "zhi": 25,
+        "ti": 12,
+        "min": 14,
+        "xing": 19,
+        "le": 21
+      },
+      "bio": "字孔明，卧龙。躬耕南阳而知天下，隆中对定三分；鞠躬尽瘁，死而后已。",
+      "skills": [
+        "jn013",
+        "jn014",
+        "jn015",
+        "jn045",
+        "jn036",
+        "jn049",
+        "jn053"
+      ],
+      "bag": [
+        {
+          "itemId": "dj001",
+          "count": 2
+        },
+        {
+          "itemId": "dj002",
+          "count": 1
+        },
+        {
+          "itemId": "dj003",
+          "count": 3
+        },
+        {
+          "itemId": "dj004",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "wj046",
+      "key": "bianque",
+      "name": "扁鹊",
+      "faction": "shu",
+      "cls": "healer",
+      "lv": 20,
+      "leader": false,
+      "x": 10,
+      "y": 7,
+      "stat": {
+        "wu": 5,
+        "zhi": 20,
+        "ti": 9,
+        "min": 12,
+        "xing": 15,
+        "le": 16
+      },
+      "bio": "战国名医。望闻问切四诊之法传于世，虢太子尸厥得救，齐桓侯讳疾忌医而亡。",
+      "skills": [
+        "jn040",
+        "jn041",
+        "jn042",
+        "jn047",
+        "jn048",
+        "jn049",
+        "jn053"
+      ],
+      "bag": [
+        {
+          "itemId": "dj001",
+          "count": 2
+        },
+        {
+          "itemId": "dj002",
+          "count": 1
+        },
+        {
+          "itemId": "dj003",
+          "count": 3
+        },
+        {
+          "itemId": "dj004",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "wj047",
+      "key": "huatuo",
+      "name": "华佗",
+      "faction": "shu",
+      "cls": "healer",
+      "lv": 20,
+      "leader": false,
+      "x": 11,
+      "y": 7,
+      "stat": {
+        "wu": 6,
+        "zhi": 19,
+        "ti": 13,
+        "min": 14,
+        "xing": 16,
+        "le": 17
+      },
+      "bio": "沛国谯人，神医。麻沸散、五禽戏传于世，刮骨疗毒不改色；后为曹操所杀。",
+      "skills": [
+        "jn040",
+        "jn041",
+        "jn042",
+        "jn047",
+        "jn048",
+        "jn049",
+        "jn053"
+      ],
+      "bag": [
+        {
+          "itemId": "dj001",
+          "count": 2
+        },
+        {
+          "itemId": "dj002",
+          "count": 1
+        },
+        {
+          "itemId": "dj003",
+          "count": 3
+        },
+        {
+          "itemId": "dj004",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "wj048",
+      "key": "sunsimiao",
+      "name": "孙思邈",
+      "faction": "shu",
+      "cls": "healer",
+      "lv": 20,
+      "leader": false,
+      "x": 12,
+      "y": 7,
+      "stat": {
+        "wu": 5,
+        "zhi": 21,
+        "ti": 10,
+        "min": 11,
+        "xing": 17,
+        "le": 19
+      },
+      "bio": "唐代药王。著《千金方》，倡「大医精诚」；寿逾百岁，民间奉为药王菩萨。",
+      "skills": [
+        "jn040",
+        "jn041",
+        "jn042",
+        "jn047",
+        "jn048",
+        "jn049",
+        "jn053"
+      ],
+      "bag": [
+        {
+          "itemId": "dj001",
+          "count": 2
+        },
+        {
+          "itemId": "dj002",
+          "count": 1
+        },
+        {
+          "itemId": "dj003",
+          "count": 3
+        },
+        {
+          "itemId": "dj004",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "wj049",
+      "key": "lishizhen",
+      "name": "李时珍",
+      "faction": "shu",
+      "cls": "healer",
+      "lv": 20,
+      "leader": false,
+      "x": 1,
+      "y": 9,
+      "stat": {
+        "wu": 5,
+        "zhi": 20,
+        "ti": 11,
+        "min": 12,
+        "xing": 16,
+        "le": 18
+      },
+      "bio": "蕲州人。历二十七年，三易其稿，成《本草纲目》一百九十余万字，为药物学之集大成。",
+      "skills": [
+        "jn040",
+        "jn041",
+        "jn042",
+        "jn047",
+        "jn048",
+        "jn049",
+        "jn053"
+      ],
+      "bag": [
+        {
+          "itemId": "dj001",
+          "count": 2
+        },
+        {
+          "itemId": "dj002",
+          "count": 1
+        },
+        {
+          "itemId": "dj003",
+          "count": 3
+        },
+        {
+          "itemId": "dj004",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "wj050",
+      "key": "yuji",
+      "name": "虞姬",
+      "faction": "shu",
+      "cls": "scholar",
+      "lv": 20,
+      "leader": false,
+      "x": 2,
+      "y": 9,
+      "stat": {
+        "wu": 7,
+        "zhi": 15,
+        "ti": 10,
+        "min": 18,
+        "xing": 10,
+        "le": 11
+      },
+      "bio": "西楚霸王之姬。常随军帐中，剑舞和歌；垓下围急，歌「汉兵已略地」，与项羽诀别。",
+      "skills": [
+        "jn050",
+        "jn051",
+        "jn054",
+        "jn055",
+        "jn057",
+        "jn058",
+        "jn049",
+        "jn053"
+      ],
+      "bag": [
+        {
+          "itemId": "dj001",
+          "count": 2
+        },
+        {
+          "itemId": "dj002",
+          "count": 1
+        },
+        {
+          "itemId": "dj003",
+          "count": 3
+        },
+        {
+          "itemId": "dj004",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "wj051",
+      "key": "wangbo",
+      "name": "王勃",
+      "faction": "shu",
+      "cls": "scholar",
+      "lv": 20,
+      "leader": false,
+      "x": 3,
+      "y": 9,
+      "stat": {
+        "wu": 5,
+        "zhi": 19,
+        "ti": 10,
+        "min": 12,
+        "xing": 10,
+        "le": 14
+      },
+      "bio": "初唐四杰之首。六岁能文，作《滕王阁序》一挥而就；渡海溺水，惊悸而卒，年仅二十七。",
+      "skills": [
+        "jn050",
+        "jn051",
+        "jn054",
+        "jn055",
+        "jn057",
+        "jn058",
+        "jn049",
+        "jn053"
+      ],
+      "bag": [
+        {
+          "itemId": "dj001",
+          "count": 2
+        },
+        {
+          "itemId": "dj002",
+          "count": 1
+        },
+        {
+          "itemId": "dj003",
+          "count": 3
+        },
+        {
+          "itemId": "dj004",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "wj052",
+      "key": "yichuangongzhu",
+      "name": "义川公主",
+      "faction": "shu",
+      "cls": "scholar",
+      "lv": 20,
+      "leader": false,
+      "x": 4,
+      "y": 9,
+      "stat": {
+        "wu": 8,
+        "zhi": 16,
+        "ti": 11,
+        "min": 13,
+        "xing": 14,
+        "le": 16
+      },
+      "bio": "唐室公主。通音律，善骑射，常以雅乐慰军；史载其性聪敏，有丈夫之风。",
+      "skills": [
+        "jn050",
+        "jn051",
+        "jn054",
+        "jn055",
+        "jn057",
+        "jn058",
+        "jn049",
+        "jn053"
+      ],
+      "bag": [
+        {
+          "itemId": "dj001",
+          "count": 2
+        },
+        {
+          "itemId": "dj002",
+          "count": 1
+        },
+        {
+          "itemId": "dj003",
+          "count": 3
+        },
+        {
+          "itemId": "dj004",
+          "count": 2
+        }
+      ]
     }
   ],
   "maps": [

@@ -1,9 +1,9 @@
 // 调试台：直接编辑 data/db.json
 // ID 规则：bz 兵种 / jn 技能 / zb 装备 / dj 道具 / wj 武将 / zj 战局，三位数
-import { TERRAIN } from '../config.js?v=18';
-import { WEAPONS, PATTERNS } from '../data/classes.js?v=18';
-import { ELEMENTS, TIER_NAME } from '../data/skills.js?v=18';
-import { STATUS } from '../engine/status.js?v=18';
+import { TERRAIN } from '../config.js?v=35';
+import { WEAPONS, PATTERNS } from '../data/classes.js?v=35';
+import { ELEMENTS, TIER_NAME } from '../data/skills.js?v=35';
+import { STATUS } from '../engine/status.js?v=35';
 
 const $ = (id) => document.getElementById(id);
 const pad = (n) => String(n).padStart(3, '0');
@@ -800,3 +800,9 @@ window.addEventListener('keydown', (e) => {
     save();
   }
 });
+
+
+
+
+
+

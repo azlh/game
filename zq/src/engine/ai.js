@@ -1,6 +1,6 @@
-import { moveRange, pathTo, key, unkey, dist, tileCanHit } from './grid.js?v=18';
-import { forecast } from './combat.js?v=18';
-import { terrainRule } from './terrain.js?v=18';
+import { moveRange, pathTo, key, unkey, dist, tileCanHit } from './grid.js?v=35';
+import { forecast } from './combat.js?v=35';
+import { terrainRule } from './terrain.js?v=35';
 
 /**
  * 敌方 AI：为单个单位生成行动计划
@@ -61,3 +61,9 @@ export function computePlan(game, unit) {
     path: pick ? pathTo(from, key(pick.tile.x, pick.tile.y)) : [],
   };
 }
+
+
+
+
+
+

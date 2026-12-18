@@ -2,13 +2,15 @@
 // 流程：取名 → 是/是我吧 → 问吧/你是谁啊 → 10 题 → 评语 → 是我/不是我
 //       → 不是我 → 算了（回评语）/ 好（再来 10 题）
 //       → 两轮凑成「尽责+宜人」= 医者、「神经质+外倾」= 雅客，否则以第二轮为准
-//       → 画面变白
-import { PLAYER } from '../config.js?v=18';
-import { CLASSES } from '../data/classes.js?v=18';
-import { recalc } from '../engine/unit.js?v=18';
-import { drawTest, scoreTest, resultOf, mergeRounds, commentText } from '../data/personality.js?v=18';
-import { PORTRAITS, avatarSrc, readAvatar, writeAvatar } from '../data/portraits.js?v=18';
-import { play } from '../engine/audio.js?v=18';
+//       → 进入白屏剧情
+import { PLAYER } from '../config.js?v=35';
+import { CLASSES } from '../data/classes.js?v=35';
+import { recalc } from '../engine/unit.js?v=35';
+import { drawTest, scoreTest, resultOf, mergeRounds, commentText } from '../data/personality.js?v=35';
+import { readAvatar, writeAvatar } from '../data/portraits.js?v=35';
+import { FACE_SHAPES, HAIRS, EYES, BROWS, ACCS, SKIN_PAL, HAIR_PAL, BROW_PAL, ACC_PAL, loadCfg, saveCfg, avatarDataUrl, paintPreview } from '../data/avatarGen.js?v=35';
+import { keymap } from './keymap.js?v=35';
+import { play } from '../engine/audio.js?v=35';
 
 const SCALE = [
   { v: 1, emoji: '😡', label: '绝非' },
@@ -20,21 +22,34 @@ const SCALE = [
 
 const NAME_KEY = 'nz_player_name';
 
+const AV_GROUPS = [
+  { name: '脸型', list: FACE_SHAPES, key: 'face', hue: 'hSkin', hueName: '肤色', pal: SKIN_PAL },
+  { name: '发型', list: HAIRS, key: 'hair', hue: 'hHair', hueName: '发色', pal: HAIR_PAL },
+  { name: '眼型', list: EYES, key: 'eye', hue: 'hEye', hueName: '瞳色', pal: HAIR_PAL },
+  { name: '眉毛', list: BROWS, key: 'brow', hue: 'hBrow', hueName: '眉色', pal: BROW_PAL },
+  { name: '配饰', list: ACCS, key: 'acc', hue: 'hAcc', hueName: '饰品色', pal: ACC_PAL },
+];
+
 export class Intro {
   constructor(game, opts = {}) {
     this.game = game;
     this.onDone = opts.onDone;
+    this.onMenu = opts.onMenu;
+    this.onBack = opts.onBack;
     this.root = document.getElementById('intro');
     this.usedTexts = [];   // 第二轮尽量避开第一轮做过的题
     this.round = 0;
     this.typing = null;
+    this.stage = 'name';
+    this.focusIdx = 0;
     this.build();
+    this.offKey = keymap.use((a) => this.onAction(a));
   }
 
   build() {
     this.root.innerHTML =
       '<div class="intro-stage">' +
-      '  <div class="intro-hint" id="introHint"><span>在 <b>___</b> 上填入你的名字</span></div>' +
+      '  <div class="intro-hint" id="introHint"><span>一个模糊的声音叫出了你的名字（在 <b>___</b> 上填入你的名字）</span></div>' +
       '  <div class="intro-box" id="introBox">' +
       '    <div class="intro-text" id="introText"></div>' +
       '    <div class="intro-choices" id="introChoices"></div>' +
@@ -49,16 +64,92 @@ export class Intro {
       choices: this.root.querySelector('#introChoices'),
       progress: this.root.querySelector('#introProgress'),
     };
-    // 点对话框可以跳过打字
+    // 点对话框可以跳过打字；点空白处等同确认
     this.el.box.addEventListener('click', (e) => {
       if (e.target.closest('input, button')) return;
-      this.skipTyping();
+      if (this.typing) {
+        this.skipTyping();
+        return;
+      }
+      if (this.stage === 'name') return;
+      const btn = this.el.choices.querySelector('button');
+      if (btn) btn.click();
     });
   }
 
   start() {
     this.root.classList.remove('hidden', 'white', 'fading');
     this.run().catch((e) => console.error('[intro]', e));
+  }
+
+  // ---------- 键盘 / 手柄 ----------
+  focusables() {
+    return [...this.el.choices.querySelectorAll('button:not([disabled])')];
+  }
+
+  markFocus() {
+    const list = this.focusables();
+    list.forEach((b, i) => b.classList.toggle('kb-on', i === this.focusIdx));
+    const cur = list[this.focusIdx];
+    if (cur) cur.scrollIntoView({ block: 'nearest' });
+  }
+
+  moveFocus(d) {
+    const n = this.focusables().length;
+    if (!n) return;
+    this.focusIdx = (this.focusIdx + d + n) % n;
+    this.markFocus();
+  }
+
+  onAction(a) {
+    if (this.dead || this.root.classList.contains('hidden')) return false;
+    // 系统窗口/十字窗开着时，按键交给它们
+    if (document.querySelector('.mw:not(.hidden), .cross:not(.hidden)')) return false;
+    if (a === 'menu') {
+      this.onMenu?.();
+      return true;
+    }
+    if (this.stage === 'avatar') return this.avatarKey(a);
+    if (this.stage === 'name') return this.nameKey(a);
+    if (a === 'up' || a === 'left') { this.moveFocus(-1); return true; }
+    if (a === 'down' || a === 'right') { this.moveFocus(1); return true; }
+    if (a === 'confirm') {
+      const list = this.focusables();
+      const b = list[this.focusIdx] || list[0];
+      if (b) { b.click(); return true; }
+      if (this.typing) { this.skipTyping(); return true; }
+      return true;
+    }
+    if (a === 'cancel') {
+      if (this.typing) { this.skipTyping(); return true; }
+      return true;
+    }
+    return false;
+  }
+
+  avatarKey(a) {
+    const av = this.av;
+    if (!av) return false;
+    if (a === 'up' || a === 'down') {
+      av.row = (av.row + (a === 'down' ? 1 : -1) + AV_GROUPS.length) % AV_GROUPS.length;
+      this.paintAvFocus();
+      return true;
+    }
+    if (a === 'left' || a === 'right') {
+      const g = AV_GROUPS[av.row];
+      av.step(g.key, a === 'right' ? 1 : -1);
+      return true;
+    }
+    if (a === 'confirm') {
+      av.ok.click();
+      return true;
+    }
+    return true;
+  }
+
+  paintAvFocus() {
+    if (!this.av) return;
+    this.av.rows.forEach((row, i) => row.classList.toggle('kb-on', i === this.av.row));
   }
 
   // ---------- 基础动作 ----------
@@ -91,6 +182,7 @@ export class Intro {
   /** 显示若干选项，返回被点的 value */
   choose(options) {
     this.el.choices.innerHTML = '';
+    this.focusIdx = 0;
     return new Promise((resolve) => {
       for (const opt of options) {
         const b = document.createElement('button');
@@ -103,6 +195,7 @@ export class Intro {
         });
         this.el.choices.appendChild(b);
       }
+      this.markFocus();
     });
   }
 
@@ -170,44 +263,102 @@ export class Intro {
     this.dead = true;
     clearInterval(this.typing?.timer);
     this.typing = null;
+    this.offKey?.();
   }
 
   async stepName() {
+    this.stage = 'name';
+    this.nameTyping = false;
+    this.nameFocus = 0;
     this.el.hint.classList.remove('hidden');
+    this.el.hint.innerHTML = '<span>一个模糊的声音叫出了你的名字（在 <b>___</b> 上填入你的名字）</span>';
     this.el.text.innerHTML =
-      '<input id="introName" class="intro-name" maxlength="8" placeholder="____" autocomplete="off" />，你就是天选之人吗？';
+      '<input id="introName" class="intro-name intro-blank" maxlength="8" placeholder="____" autocomplete="off" />，你就是天选之人吗？';
     const input = this.el.text.querySelector('#introName');
+    const blank = input;
     input.value = this.playerName || '';
-    input.focus();
 
-    // 确认按钮固定放好，不再依赖失焦，避免「点选项又被弹回取名」
+    const btnYes = document.createElement('button');
+    btnYes.className = 'intro-btn primary';
+    btnYes.textContent = '是';
+    const btnNo = document.createElement('button');
+    btnNo.className = 'intro-btn';
+    btnNo.textContent = '不是';
     this.el.choices.innerHTML = '';
-    const ok = document.createElement('button');
-    ok.className = 'intro-btn primary';
-    ok.id = 'introNameOk';
-    ok.textContent = '就是此人';
-    this.el.choices.appendChild(ok);
+    this.el.choices.appendChild(btnYes);
+    this.el.choices.appendChild(btnNo);
 
+    const mark = () => {
+      blank.classList.toggle('kb-on', this.nameFocus === 0 && !this.nameTyping);
+      [btnYes, btnNo].forEach((b, i) =>
+        b.classList.toggle('kb-on', this.nameFocus === i + 1 && !this.nameTyping)
+      );
+    };
+    const startTyping = () => {
+      this.nameTyping = true;
+      this.nameFocus = 0;
+      input.focus();
+      const n = input.value.length;
+      input.setSelectionRange(n, n);
+      mark();
+    };
+    const stopTyping = () => {
+      this.nameTyping = false;
+      input.blur();
+      mark();
+    };
+    this.nameApi = { input, blank, mark, startTyping, stopTyping, btnYes, btnNo };
+
+    blank.addEventListener('click', startTyping);
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        e.stopPropagation();
+        stopTyping();
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        e.stopPropagation();
+        stopTyping();
+      }
+    });
+
+    mark();
+
+    // 只有「是」且名字非空才继续；「不是」回首页
     const name = await new Promise((resolve) => {
-      let settled = false;
+      let done = false;
       const commit = () => {
-        if (settled) return;
+        if (done) return;
         const v = input.value.trim();
         if (!v) {
-          input.focus();
+          // 没填名字：无效，退回可选名字的状态
+          this.el.box.classList.add('shake');
+          setTimeout(() => this.el.box.classList.remove('shake'), 420);
+          this.nameFocus = 0;
+          startTyping();
           return;
         }
-        settled = true;
+        done = true;
         resolve(v);
       };
-      input.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') {
-          e.preventDefault();
-          commit();
-        }
+      btnYes.addEventListener('click', commit);
+      btnNo.addEventListener('click', () => {
+        if (done) return;
+        done = true;
+        resolve(null);
       });
-      ok.addEventListener('click', commit);
     });
+
+    this.nameApi = null;
+    this.el.choices.innerHTML = '';
+    this.el.hint.classList.add('hidden');
+
+    if (!name) {
+      // 不是天选之人：回首页
+      this.kill();
+      this.onBack?.();
+      return;
+    }
 
     this.playerName = name;
     try {
@@ -215,58 +366,131 @@ export class Intro {
     } catch {
       /* 忽略 */
     }
-    this.el.hint.classList.add('hidden');
-    this.el.choices.innerHTML = '';
-
-    await this.say(name + '，你就是天选之人吗？', [
-      { label: '是我', value: 'yes', primary: true },
-      { label: '是我吧？', value: 'maybe' },
-    ]);
+    this.focusIdx = 0;
+    this.stage = 'talk';
   }
 
-  // 选头像：十张预设像素人像
+  /** 取名阶段的键控：上/左、下/右在「名字 → 是 → 不是」间移动 */
+  nameKey(a) {
+    const api = this.nameApi;
+    if (!api) return false;
+    if (this.nameTyping) {
+      if (a === 'cancel') { api.stopTyping(); return true; }
+      return false; // 输入中把按键留给输入框
+    }
+    if (a === 'up' || a === 'left') {
+      this.nameFocus = (this.nameFocus + 2) % 3;
+      api.mark();
+      return true;
+    }
+    if (a === 'down' || a === 'right') {
+      this.nameFocus = (this.nameFocus + 1) % 3;
+      api.mark();
+      return true;
+    }
+    if (a === 'confirm') {
+      if (this.nameFocus === 0) api.startTyping();
+      else if (this.nameFocus === 1) api.btnYes.click();
+      else api.btnNo.click();
+      return true;
+    }
+    return false;
+  }
+  // 选头像：脸型 / 发型 / 眼型 / 眉毛 / 配饰，各自一个色相滑块
   async stepAvatar() {
+    this.stage = 'avatar';
     this.el.hint.classList.remove('hidden');
-    this.el.hint.innerHTML = '<span>挑一副你要带进那个世界的模样</span>';
-    await this.type('这副皮囊，往后要陪你走很远。挑一张吧。');
+    this.el.hint.innerHTML = '<span>捏一张你要带进那个世界的脸</span>';
+    await this.type('这副皮囊，往后要陪你走很远。慢慢捏。');
     this.el.choices.innerHTML = '';
-    this.el.choices.classList.add('avatar-pick');
+    this.el.choices.classList.add('avatar-build');
 
-    let picked = readAvatar();
-    const grid = document.createElement('div');
-    grid.className = 'avatar-grid';
-    const btns = PORTRAITS.map((p) => {
-      const b = document.createElement('button');
-      b.className = 'avatar-cell' + (p.id === picked ? ' on' : '');
-      b.type = 'button';
-      b.innerHTML = `<img src="${avatarSrc(p.id)}" alt="${p.label}" /><span>${p.label}</span>`;
+    const cfg = loadCfg();
+    const wrap = document.createElement('div');
+    wrap.className = 'av-build';
+    wrap.innerHTML =
+      '<div class="av-left">' +
+      '  <canvas id="avPreview" class="av-preview" width="192" height="192"></canvas>' +
+      '  <div class="av-tools">' +
+      '    <button class="intro-btn" id="avRandom" type="button">随机</button>' +
+      '    <button class="intro-btn primary" id="avOk" type="button">就这张</button>' +
+      '  </div>' +
+      '</div>' +
+      '<div class="av-right" id="avRows"></div>';
+    this.el.choices.appendChild(wrap);
+
+    const rowsEl = wrap.querySelector('#avRows');
+    rowsEl.innerHTML = AV_GROUPS.map(
+      (g) =>
+        `<div class="av-row" data-key="${g.key}">` +
+        `<span class="av-name">${g.name}</span>` +
+        `<button class="av-arrow" type="button" data-d="-1">‹</button>` +
+        `<span class="av-val">${g.list[cfg[g.key]]}</span>` +
+        `<button class="av-arrow" type="button" data-d="1">›</button>` +
+        `<label class="av-color"><span>${g.hueName}</span>` +
+        `<input type="range" min="0" max="${g.pal.length - 1}" step="1" value="${cfg[g.hue]}" data-hue="${g.hue}" ` +
+        `style="background:linear-gradient(90deg,${g.pal.join(',')})" /></label>` +
+        `</div>`
+    ).join('');
+
+    const preview = wrap.querySelector('#avPreview');
+    const paint = () => paintPreview(preview, cfg);
+    paint();
+
+    const step = (key, d) => {
+      const g = AV_GROUPS.find((x) => x.key === key);
+      cfg[key] = (cfg[key] + d + g.list.length) % g.list.length;
+      rowsEl.querySelector(`.av-row[data-key="${key}"] .av-val`).textContent = g.list[cfg[key]];
+      paint();
+    };
+
+    const rows = [...rowsEl.querySelectorAll('.av-row')];
+    rowsEl.querySelectorAll('.av-arrow').forEach((b) => {
       b.addEventListener('click', () => {
-        picked = p.id;
+        step(b.closest('.av-row').dataset.key, Number(b.dataset.d));
         play('click');
-        btns.forEach((x) => x.classList.toggle('on', x === b));
       });
-      grid.appendChild(b);
-      return b;
     });
-    this.el.choices.appendChild(grid);
+    rowsEl.querySelectorAll('input[data-hue]').forEach((inp) => {
+      inp.addEventListener('input', () => {
+        cfg[inp.dataset.hue] = Number(inp.value);
+        paint();
+      });
+    });
+    wrap.querySelector('#avRandom').addEventListener('click', () => {
+      AV_GROUPS.forEach((g) => {
+        cfg[g.key] = Math.floor(Math.random() * g.list.length);
+        cfg[g.hue] = Math.floor(Math.random() * g.pal.length);
+      });
+      rows.forEach((row) => {
+        const g = AV_GROUPS.find((x) => x.key === row.dataset.key);
+        row.querySelector('.av-val').textContent = g.list[cfg[g.key]];
+        row.querySelector('input[data-hue]').value = cfg[g.hue];
+      });
+      paint();
+      play('click');
+    });
+
+    const ok = wrap.querySelector('#avOk');
+    this.av = { cfg, step, rows, row: 0, ok, paint };
+    this.paintAvFocus();
 
     await new Promise((resolve) => {
-      const ok = document.createElement('button');
-      ok.className = 'intro-btn primary avatar-ok';
-      ok.textContent = '就这张';
       ok.addEventListener('click', () => {
         play('click');
         resolve();
       });
-      this.el.choices.appendChild(ok);
     });
 
-    this.playerAvatar = picked;
-    writeAvatar(picked);
-    this.el.choices.classList.remove('avatar-pick');
+    this.playerAvatar = avatarDataUrl(cfg);
+    writeAvatar(this.playerAvatar);
+    saveCfg(cfg);
+    this.av = null;
+    this.stage = 'talk';
+    this.el.choices.classList.remove('avatar-build');
     this.el.choices.innerHTML = '';
     this.el.hint.classList.add('hidden');
-    this.el.hint.innerHTML = '<span>在 <b>___</b> 上填入你的名字</span>';
+    this.el.hint.innerHTML = '<span>一个模糊的声音叫出了你的名字（在 <b>___</b> 上填入你的名字）</span>';
   }
 
   async stepAskPerson() {
@@ -285,7 +509,7 @@ export class Intro {
       { label: '开始', value: 'go', primary: true },
     ]);
     this.el.hint.classList.add('hidden');
-    this.el.hint.innerHTML = '<span>在 <b>___</b> 上填入你的名字</span>';
+    this.el.hint.innerHTML = '<span>一个模糊的声音叫出了你的名字（在 <b>___</b> 上填入你的名字）</span>';
   }
 
   /** 跑一轮 10 题，返回最高的维度 key */
@@ -300,6 +524,7 @@ export class Intro {
       await this.type(qs[i].text);
       this.el.choices.innerHTML = '';
       this.el.choices.classList.add('scale');
+      this.focusIdx = 0;
       const v = await new Promise((resolve) => {
         SCALE.forEach((s) => {
           const b = document.createElement('button');
@@ -320,6 +545,7 @@ export class Intro {
           });
           this.el.choices.appendChild(b);
         });
+        this.markFocus();
       });
       answers.push(v);
     }
@@ -339,17 +565,12 @@ export class Intro {
     return this.choose(options);
   }
 
-  // ---------- 收尾：白屏一闪，直接进入剧情 ----------
+  // ---------- 收尾：直接进入剧情（不闪白、不露战场） ----------
   async finish(result) {
     this.pendingResult = result;
     this.applyToGame(result);
-    this.root.classList.add('white');
-    this.root.innerHTML = '<div class="intro-white"></div>';
-    play('save');
-    await new Promise((r) => setTimeout(r, 420));
-    this.root.classList.add('fading');
-    await new Promise((r) => setTimeout(r, 420));
     this.root.classList.add('hidden');
+    this.offKey?.();
     this.onDone?.(result);
   }
 
@@ -362,14 +583,24 @@ export class Intro {
     const cls = CLASSES[result.cls];
     if (!cls) return;
     hero.cls = result.cls;
-    if (this.playerAvatar) hero.avatar = avatarSrc(this.playerAvatar);
+    if (this.playerAvatar) hero.avatar = this.playerAvatar;
     recalc(hero, true);
     hero.status = {};
     g.pushLog(
       (this.playerName || '你') + '的初始兵种：' + cls.name + (result.kind === 'hidden' ? '（隐藏）' : '') +
-        '，已授于主将 ' + hero.name,
+        '，此后以此身份行走。',
       'info'
     );
     g.changed();
   }
 }
+
+
+
+
+
+
+
+
+
+

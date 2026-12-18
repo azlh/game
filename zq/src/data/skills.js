@@ -4,8 +4,8 @@
 //   target: enemy 敌人 | ally 友军 | self 自己
 //   range: 伤害技按 tier 走八卦范围；辅助技按 reach（曼哈顿半径）
 //   status: 附加状态 id（见 engine/status.js），chance 触发率
-import { STATUS } from '../engine/status.js?v=18';
-import { TERRAIN, WEATHERS } from '../config.js?v=18';
+import { STATUS } from '../engine/status.js?v=35';
+import { TERRAIN, WEATHERS } from '../config.js?v=35';
 
 // 地形 / 天气 key → 中文名（技能说明里用）
 const TOKEN_NAME = {};
@@ -279,3 +279,9 @@ export function describe(skill) {
   if (skill.note) parts.push(skill.note);
   return `${el ? el.name + '·' + el.cat : ''}${parts.length ? '：' + parts.join('，') : ''}`;
 }
+
+
+
+
+
+

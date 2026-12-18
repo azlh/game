@@ -1,7 +1,8 @@
 // 首页：背景插画 + 四个入口（继续游戏 / 开始新轮 / 收藏成就 / 关于游戏）
-import { openSlots } from './slotPicker.js?v=18';
-import { list as achievementList, count as achievementCount } from '../data/achievements.js?v=18';
-import { play } from '../engine/audio.js?v=18';
+import { openSlots } from './slotPicker.js?v=35';
+import { list as achievementList, count as achievementCount } from '../data/achievements.js?v=35';
+import { play } from '../engine/audio.js?v=35';
+import { keymap } from './keymap.js?v=35';
 
 export class Home {
   constructor(opts = {}) {
@@ -10,7 +11,9 @@ export class Home {
     this.onLoaded = opts.onLoaded;
     this.root = document.getElementById('home');
     this.resumeCb = null;
+    this.focusIdx = 0;
     this.build();
+    this.offKey = keymap.use((a) => this.onAction(a));
   }
 
   build() {
@@ -70,6 +73,45 @@ export class Home {
     resumeBtn.classList.toggle('hidden', !this.resumeCb);
     this.refreshCount();
     this.el.tip.textContent = '';
+    this.focusIdx = 0;
+    this.mark();
+  }
+
+  // ---------- 键盘 / 手柄 ----------
+  buttons() {
+    return [...this.el.menu.querySelectorAll('button[data-act]')].filter((b) => !b.classList.contains('hidden'));
+  }
+
+  mark() {
+    this.buttons().forEach((b, i) => b.classList.toggle('kb-on', i === this.focusIdx));
+  }
+
+  onAction(a) {
+    if (this.root.classList.contains('hidden')) return false;
+    if (!this.el.panel.classList.contains('hidden')) {
+      if (a === 'cancel' || a === 'confirm' || a === 'menu') {
+        this.closePanel();
+        this.mark();
+        return true;
+      }
+      return true;
+    }
+    const list = this.buttons();
+    if (a === 'up' || a === 'down') {
+      if (!list.length) return true;
+      const d = a === 'down' ? 1 : -1;
+      this.focusIdx = (this.focusIdx + d + list.length) % list.length;
+      this.mark();
+      play('click');
+      return true;
+    }
+    if (a === 'confirm') {
+      const b = list[this.focusIdx] || list[0];
+      if (b) b.click();
+      return true;
+    }
+    if (a === 'cancel' || a === 'menu') return true;
+    return false;
   }
 
   hide() {
@@ -152,3 +194,10 @@ export class Home {
     );
   }
 }
+
+
+
+
+
+
+

@@ -1,10 +1,10 @@
 // 运行时数据库：启动时从 /api/db 读 data/db.json，写进现有的数据注册表
 // 使用「就地修改」而不是重新导入，这样 engine 里已经拿到的 CLASSES / SKILLS 引用都会同步更新
 // 读不到（file:// 打开、node 自测）就沿用 src/data 里的默认数据
-import { CLASSES } from './classes.js?v=18';
-import { SKILLS } from './skills.js?v=18';
-import { SHU_UNITS, WEI_UNITS } from './roster.js?v=18';
-import { MAPS } from './maps.js?v=18';
+import { CLASSES } from './classes.js?v=35';
+import { SKILLS } from './skills.js?v=35';
+import { SHU_UNITS, WEI_UNITS } from './roster.js?v=35';
+import { MAPS } from './maps.js?v=35';
 
 export let DB = null;
 
@@ -138,3 +138,9 @@ export async function loadDb() {
     return null;
   }
 }
+
+
+
+
+
+

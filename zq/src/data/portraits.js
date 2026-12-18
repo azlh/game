@@ -1,4 +1,4 @@
-// 主角预设像素头像（10 张，现代男高中生，肤色发型各不相同）
+// 主角头像：新形象由 avatarGen 生成 dataURL 存下来；旧的 p01..p10 预设仍然兼容
 export const PORTRAITS = [
   { id: 'p01', label: '短发 · 偏白' },
   { id: 'p02', label: '寸头 · 深肤' },
@@ -14,12 +14,18 @@ export const PORTRAITS = [
 
 export const AVATAR_KEY = 'nz_avatar';
 
-export const avatarSrc = (id) => `assets/portraits/${id}.png`;
+/** id 可以是预设编号、dataURL，或已经是 assets/ 路径 */
+export const avatarSrc = (id) => {
+  if (!id) return 'assets/portraits/p01.png';
+  if (id.startsWith('data:') || id.startsWith('assets/')) return id;
+  if (PORTRAITS.some((p) => p.id === id)) return `assets/portraits/${id}.png`;
+  return 'assets/portraits/p01.png';
+};
 
 export function readAvatar() {
   try {
     const v = localStorage.getItem(AVATAR_KEY);
-    return v && PORTRAITS.some((p) => p.id === v) ? v : 'p01';
+    return v || 'p01';
   } catch {
     return 'p01';
   }

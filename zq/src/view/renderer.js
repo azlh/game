@@ -1,7 +1,7 @@
-import { TILE, FACTIONS, PLAYER } from '../config.js?v=18';
-import { pathTo, key } from '../engine/grid.js?v=18';
-import { statusList } from '../engine/status.js?v=18';
-import { NIGHT_VISION } from '../engine/terrain.js?v=18';
+import { TILE, FACTIONS, PLAYER } from '../config.js?v=35';
+import { pathTo, key } from '../engine/grid.js?v=35';
+import { statusList } from '../engine/status.js?v=35';
+import { NIGHT_VISION } from '../engine/terrain.js?v=35';
 
 const CN_FONT = '"Noto Serif SC", "Songti SC", "SimSun", serif';
 
@@ -25,28 +25,65 @@ export class Renderer {
     this.floaters = [];
     this.time = 0;
     this.dpr = Math.min(window.devicePixelRatio || 1, 2);
+    this.cam = { x: 0, y: 0 };
     this.resize();
     window.addEventListener('resize', () => this.resize());
   }
 
   resize() {
-    const w = this.game.map.cols * TILE;
-    const h = this.game.map.rows * TILE;
-    this.w = w;
-    this.h = h;
-    this.canvas.width = Math.round(w * this.dpr);
-    this.canvas.height = Math.round(h * this.dpr);
-    this.canvas.style.width = w + 'px';
-    this.canvas.style.height = h + 'px';
+    const mapW = this.game.map.cols * TILE;
+    const mapH = this.game.map.rows * TILE;
+    this.mapW = mapW;
+    this.mapH = mapH;
+    // 视口：地图比屏幕大时只画一块，靠镜头滚动
+    this.vw = Math.min(mapW, 1008);
+    this.vh = Math.min(mapH, 648);
+    this.w = this.vw;
+    this.h = this.vh;
+    this.canvas.width = Math.round(this.vw * this.dpr);
+    this.canvas.height = Math.round(this.vh * this.dpr);
+    this.canvas.style.width = this.vw + 'px';
+    this.canvas.style.height = this.vh + 'px';
     this.ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    this.clampCam();
   }
 
-  /** 屏幕坐标 → 格子坐标（考虑 CSS 缩放） */
+  clampCam() {
+    this.cam.x = Math.max(0, Math.min(this.mapW - this.vw, this.cam.x));
+    this.cam.y = Math.max(0, Math.min(this.mapH - this.vh, this.cam.y));
+  }
+
+  centerOn(x, y) {
+    this.cam.x = x * TILE + TILE / 2 - this.vw / 2;
+    this.cam.y = y * TILE + TILE / 2 - this.vh / 2;
+    this.clampCam();
+  }
+
+  /** 让某格保持在视口内（离边缘 2 格就滚） */
+  focusTile(x, y, pad = 2) {
+    const left = this.cam.x / TILE;
+    const top = this.cam.y / TILE;
+    const right = left + this.vw / TILE;
+    const bottom = top + this.vh / TILE;
+    let dx = 0;
+    let dy = 0;
+    if (x < left + pad) dx = x - (left + pad);
+    if (x > right - pad) dx = x - (right - pad);
+    if (y < top + pad) dy = y - (top + pad);
+    if (y > bottom - pad) dy = y - (bottom - pad);
+    if (dx || dy) {
+      this.cam.x += dx * TILE;
+      this.cam.y += dy * TILE;
+      this.clampCam();
+    }
+  }
+
+  /** 屏幕坐标 → 格子坐标（考虑缩放与镜头） */
   toTile(clientX, clientY) {
     const r = this.canvas.getBoundingClientRect();
     if (!r.width || !r.height) return null;
-    const x = Math.floor(((clientX - r.left) * (this.w / r.width)) / TILE);
-    const y = Math.floor(((clientY - r.top) * (this.h / r.height)) / TILE);
+    const x = Math.floor((((clientX - r.left) * (this.vw / r.width)) + this.cam.x) / TILE);
+    const y = Math.floor((((clientY - r.top) * (this.vh / r.height)) + this.cam.y) / TILE);
     if (x < 0 || y < 0 || x >= this.game.map.cols || y >= this.game.map.rows) return null;
     return { x, y };
   }
@@ -58,7 +95,9 @@ export class Renderer {
   draw(now) {
     this.time = now;
     const ctx = this.ctx;
-    ctx.clearRect(0, 0, this.w, this.h);
+    ctx.clearRect(0, 0, this.vw, this.vh);
+    ctx.save();
+    ctx.translate(-this.cam.x, -this.cam.y);
     this.drawTerrain();
 
     const c = this.ctrl;
@@ -97,6 +136,8 @@ export class Renderer {
         ctx.strokeRect(h.x * TILE + 1, h.y * TILE + 1, TILE - 2, TILE - 2);
       }
     }
+    ctx.restore();
+    this.drawMinimapHud();
   }
 
   /** 夜幕 + 视野蒙版 */
@@ -106,14 +147,14 @@ export class Renderer {
     const map = g.map;
     this.nightCanvas ||= document.createElement('canvas');
     const nc = this.nightCanvas;
-    if (nc.width !== this.w || nc.height !== this.h) {
-      nc.width = this.w;
-      nc.height = this.h;
+    if (nc.width !== this.mapW || nc.height !== this.mapH) {
+      nc.width = this.mapW;
+      nc.height = this.mapH;
     }
     const nctx = nc.getContext('2d');
-    nctx.clearRect(0, 0, this.w, this.h);
+    nctx.clearRect(0, 0, this.mapW, this.mapH);
     nctx.fillStyle = 'rgba(6,10,22,0.78)';
-    nctx.fillRect(0, 0, this.w, this.h);
+    nctx.fillRect(0, 0, this.mapW, this.mapH);
 
     // 己方单位周围挖出视野
     nctx.globalCompositeOperation = 'destination-out';
@@ -421,7 +462,62 @@ export class Renderer {
       ctx.strokeText(f.text, px, py);
       ctx.fillStyle = f.color;
       ctx.fillText(f.text, px, py);
-      ctx.globalAlpha = 1;
     }
   }
+
+  // ---------- 小地图 ----------
+  /** 把全局地图缩成一张小图；兵是闪烁点，红=我军 蓝=敌军 */
+  drawMini(ctx, w, h, opts = {}) {
+    const g = this.game;
+    const map = g.map;
+    const cw = w / map.cols;
+    const ch = h / map.rows;
+    ctx.clearRect(0, 0, w, h);
+    for (let y = 0; y < map.rows; y++) {
+      for (let x = 0; x < map.cols; x++) {
+        ctx.fillStyle = map.terrainAt(x, y).color;
+        ctx.fillRect(Math.floor(x * cw), Math.floor(y * ch), Math.ceil(cw), Math.ceil(ch));
+      }
+    }
+    const blink = 0.55 + 0.45 * Math.sin(performance.now() / 260);
+    for (const u of g.aliveUnits()) {
+      if (u.faction !== PLAYER && !g.isVisible(u.x, u.y, PLAYER)) continue;
+      ctx.globalAlpha = blink;
+      ctx.fillStyle = u.faction === PLAYER ? '#ff5b46' : '#4b8fff';
+      const px = u.x * cw + cw / 2;
+      const py = u.y * ch + ch / 2;
+      const r = Math.max(1.6, Math.min(cw, ch) * 0.34);
+      ctx.beginPath();
+      ctx.arc(px, py, r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.globalAlpha = 1;
+    }
+    if (opts.camera) {
+      ctx.strokeStyle = 'rgba(246,232,190,.9)';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(
+        (this.cam.x / TILE) * cw,
+        (this.cam.y / TILE) * ch,
+        (this.vw / TILE) * cw,
+        (this.vh / TILE) * ch
+      );
+    }
+  }
+
+  drawMinimapHud() {
+    const cv = document.getElementById('minimap');
+    if (!cv || cv.offsetParent === null) return;
+    const w = cv.width;
+    const h = cv.height;
+    if (cv.dataset.map !== `${this.game.mapDef.id}:${this.game.map.cols}x${this.game.map.rows}`) {
+      cv.dataset.map = `${this.game.mapDef.id}:${this.game.map.cols}x${this.game.map.rows}`;
+    }
+    this.drawMini(cv.getContext('2d'), w, h, { camera: true });
+  }
 }
+
+
+
+
+
+

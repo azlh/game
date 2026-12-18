@@ -1,7 +1,8 @@
 // 开场剧情：河图洛书（白屏之后 → 进战局之前）
 // 步骤：{ bg, who, text, choices? }  who: me / friend / lib / longma / null(旁白)
-import { avatarSrc } from '../data/portraits.js?v=18';
-import { play } from '../engine/audio.js?v=18';
+import { avatarSrc } from '../data/portraits.js?v=35';
+import { keymap } from './keymap.js?v=35';
+import { play } from '../engine/audio.js?v=35';
 
 const BG = {
   black: '',
@@ -115,12 +116,14 @@ export class Story {
     this.playerName = opts.playerName || '';
     this.avatar = opts.avatar || 'p01';
     this.onDone = opts.onDone;
+    this.onMenu = opts.onMenu;
     this.root = document.getElementById('story');
     this.steps = script(this.playerName);
     this.i = -1;
     this.typing = null;
     this.choices = null;
     this.build();
+    this.offKey = keymap.use((a) => this.onAction(a));
   }
 
   build() {
@@ -136,14 +139,7 @@ export class Story {
       '  </div>' +
       '</div>' +
       '<div class="st-skip">' +
-      '  <button id="stLog">对话记录</button>' +
-      '  <button id="stSkip">跳过剧情 ›</button>' +
-      '</div>' +
-      '<div class="st-log hidden" id="stLogPanel">' +
-      '  <div class="st-log-box">' +
-      '    <div class="st-log-head"><span>本章对话记录</span><button class="st-log-close" aria-label="关闭">×</button></div>' +
-      '    <div class="st-log-body" id="stLogBody"></div>' +
-      '  </div>' +
+      '  <button id="stMenu">菜单 ☰</button>' +
       '</div>';
 
     this.el = {
@@ -162,45 +158,78 @@ export class Story {
       }
       if (!this.choices) this.next();
     });
-    this.root.querySelector('#stSkip').addEventListener('click', () => this.finish());
-    this.logEl = this.root.querySelector('#stLogPanel');
-    this.logBody = this.root.querySelector('#stLogBody');
-    this.root.querySelector('#stLog').addEventListener('click', () => this.toggleLog(true));
-    this.root.querySelector('.st-log-close').addEventListener('click', () => this.toggleLog(false));
-    this.logEl.addEventListener('click', (e) => {
-      if (e.target === this.logEl) this.toggleLog(false);
+    // 右上角只留一个菜单键：跳过 / 快进 / 对话记录都在菜单的「对话」页里
+    this.root.querySelector('#stMenu').addEventListener('click', () => {
+      play('click');
+      this.onMenu?.(this);
     });
   }
 
-  toggleLog(open) {
-    this.logEl.classList.toggle('hidden', !open);
-    if (open) {
-      this.renderLog();
-      this.logBody.scrollTop = this.logBody.scrollHeight;
-    } else {
-      play('click');
+  // ---------- 键盘 / 手柄 ----------
+  onAction(a) {
+    if (this.root.classList.contains('hidden')) return false;
+    if (document.querySelector('.mw:not(.hidden), .cross:not(.hidden)')) return false;
+    if (a === 'menu') {
+      this.onMenu?.(this);
+      return true;
     }
+    if (a === 'up' || a === 'left') { this.moveChoice(-1); return true; }
+    if (a === 'down' || a === 'right') { this.moveChoice(1); return true; }
+    if (a === 'confirm') {
+      if (this.typing) { this.typing.skip(); return true; }
+      const b = this.el.choices.querySelector('.kb-on') || this.el.choices.querySelector('button');
+      if (b) b.click();
+      return true;
+    }
+    if (a === 'cancel') {
+      if (this.typing) this.typing.skip();
+      return true;
+    }
+    return false;
   }
 
+  marks() {
+    return [...this.el.choices.querySelectorAll('button')];
+  }
+
+  focusIdxReset() {
+    this.focusIdx = 0;
+    this.marks().forEach((b, i) => b.classList.toggle('kb-on', i === 0));
+  }
+
+  moveChoice(d) {
+    const list = this.marks();
+    if (!list.length) return;
+    this.focusIdx = ((this.focusIdx ?? 0) + d + list.length) % list.length;
+    list.forEach((b, i) => b.classList.toggle('kb-on', i === this.focusIdx));
+  }
+
+  /** 快进：自动跳过打字并按第一个选项走 */
+  fastForward() {
+    this.stopAuto();
+    this.auto = true;
+    const tick = () => {
+      if (!this.auto || this.root.classList.contains('hidden')) return this.stopAuto();
+      if (this.typing) {
+        this.typing.skip();
+      } else if (this.choices) {
+        const b = this.el.choices.querySelector('button');
+        if (b) b.click();
+      } else {
+        this.next();
+      }
+      this.autoTimer = setTimeout(tick, 90);
+    };
+    this.autoTimer = setTimeout(tick, 60);
+  }
+
+  stopAuto() {
+    this.auto = false;
+    clearTimeout(this.autoTimer);
+  }
   pushLog(who, text) {
     this.log = this.log || [];
     this.log.push({ who, text });
-    if (this.logBody && !this.logEl.classList.contains('hidden')) {
-      this.renderLog();
-      this.logBody.scrollTop = this.logBody.scrollHeight;
-    }
-  }
-
-  renderLog() {
-    const rows = (this.log || [])
-      .map(
-        (l) =>
-          '<div class="st-log-row' + (l.who ? '' : ' plain') + '">' +
-          (l.who ? '<b>' + l.who + '</b>' : '') +
-          '<span>' + l.text + '</span></div>'
-      )
-      .join('');
-    this.logBody.innerHTML = rows || '<div class="st-log-empty">还没有对话。</div>';
   }
 
   start() {
@@ -301,6 +330,7 @@ export class Story {
         });
         this.el.choices.appendChild(b);
       });
+      this.focusIdxReset();
       return;
     }
 
@@ -313,11 +343,30 @@ export class Story {
       this.next();
     });
     this.el.choices.appendChild(more);
+    this.focusIdxReset();
+  }
+
+  skip() {
+    this.finish();
   }
 
   finish() {
+    this.stopAuto();
+    this.choices = null;
+    this.offKey?.();
     this.root.classList.add('hidden');
     this.root.classList.remove('story-on');
     this.onDone?.();
   }
 }
+
+
+
+
+
+
+
+
+
+
+

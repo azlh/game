@@ -1,8 +1,9 @@
 // 存档：4 个槽位，优先存到玩家本机 AppData\Roaming\NiZhuanYingJieZhuan\saves\slotN.json
 // （由 tools/serve.py 的 /api/save 接口写入）；接口不可用时退回 localStorage，保证还能玩
-import { WEATHERS } from '../config.js?v=18';
-import { recalc } from './unit.js?v=18';
-import { CLASSES } from '../data/classes.js?v=18';
+import { WEATHERS } from '../config.js?v=35';
+import { recalc } from './unit.js?v=35';
+import { CLASSES } from '../data/classes.js?v=35';
+import { loadParty } from '../data/party.js?v=35';
 
 export const SLOTS = 4;
 const LS_PREFIX = 'nz_slot_';
@@ -11,21 +12,31 @@ export const hasApi = () => typeof fetch === 'function' && String(location.proto
 
 // ---------- 存档内容 ----------
 export function buildSaveData(game, opts = {}) {
-  const leader = game.units.find((u) => u.faction === 'shu' && u.leader);
+  const mapDef = opts.mapDef || game.mapDef;
+  const units = opts.units || game.units;
+  const leader = units.find((u) => u.faction === 'shu' && u.leader);
   return {
     v: 2,
     at: Date.now(),
-    mapId: game.mapDef.id,
-    mapName: game.mapDef.name,
-    turn: game.turn,
-    phase: game.phase,
-    over: game.over,
-    weather: game.weather?.key || 'clear',
+    mapId: mapDef.id,
+    mapDef: JSON.parse(JSON.stringify({ id: mapDef.id, name: mapDef.name, rows: mapDef.rows, sides: mapDef.sides || [] })),
+    mapName: opts.mapName || mapDef.name,
+    turn: opts.turn ?? game.turn,
+    phase: opts.phase || game.phase,
+    over: opts.over !== undefined ? opts.over : game.over,
+    weather: opts.weather || game.weather?.key || 'clear',
     player: opts.player || readPlayerName(),
     clsName: leader ? CLASSES[leader.cls]?.name || leader.cls : '',
-    logs: game.logs.slice(-40),
-    units: game.units.map((u) => ({
+    hero: leader ? leader.name : '',
+    // 存档所在场景：battle = 战局；estate = 灵山四合院（读档后回到小世界）
+    scene: opts.scene || 'battle',
+    estate: opts.estate ? { cx: opts.estate.cx, cy: opts.estate.cy, cleared: !!opts.estate.cleared } : null,
+    party: loadParty(),
+    logs: (Array.isArray(opts.logs) ? opts.logs : game.logs).slice(-40),
+    units: units.map((u) => ({
       id: u.id,
+      name: u.name,
+      leader: !!u.leader,
       faction: u.faction,
       cls: u.cls,
       avatar: u.avatar || null,
@@ -34,6 +45,8 @@ export function buildSaveData(game, opts = {}) {
       weapon: u.weapon,
       stat: { ...u.stat },
       skills: u.skills.slice(),
+      items: (u.items || []).map((x) => ({ ...x })),
+      bio: u.bio || '',
       x: u.x,
       y: u.y,
       hp: u.hp,
@@ -47,7 +60,8 @@ export function buildSaveData(game, opts = {}) {
 
 export function applySaveData(game, data) {
   if (!data || !Array.isArray(data.units)) return false;
-  game.reset();
+  if (data.mapDef && Array.isArray(data.mapDef.rows)) game.loadMap(data.mapDef);
+  else game.reset();
   game.turn = data.turn || 1;
   game.phase = data.phase || 'shu';
   game.over = data.over || null;
@@ -57,7 +71,11 @@ export function applySaveData(game, data) {
     const u = game.units.find((x) => x.id === s.id);
     if (!u) continue;
     if (s.cls) u.cls = s.cls;
+    if (s.name) u.name = s.name;
+    if (s.leader !== undefined) u.leader = !!s.leader;
     if (s.avatar) u.avatar = s.avatar;
+    if (Array.isArray(s.items)) u.items = s.items.map((x) => ({ ...x }));
+    if (s.bio) u.bio = s.bio;
     u.lv = s.lv ?? u.lv;
     if (s.stat) u.stat = { ...s.stat };
     if (s.weapon) u.weapon = s.weapon;
@@ -74,6 +92,7 @@ export function applySaveData(game, data) {
   }
 
   if (Array.isArray(data.logs) && data.logs.length) game.logs = data.logs.slice();
+  // 队伍不再从旧档恢复：旧档里可能还留着已删除的调试武将，整队统一以当前名录为准
   game.syncCtx();
   game.emit('reset');
   game.changed();
@@ -137,7 +156,7 @@ export async function listSlots() {
     }
   }
   const slots = [];
-  for (let i = 1; i <= SLOTS; i++) slots.push(lsMeta(i));
+  for (let i = 0; i <= SLOTS; i++) slots.push(lsMeta(i));
   return { dir: '浏览器 localStorage（未启用本地存档目录）', where: 'local', slots };
 }
 
@@ -167,8 +186,12 @@ export async function writeSlot(slot, data) {
         body: JSON.stringify({ data }),
       });
       return { ok: true, where: 'appdata', dir: json.dir, meta: json.meta };
-    } catch {
-      /* 本地兜底 */
+    } catch (e) {
+      // 服务器明确报错（4xx/5xx）时不要偷偷写 localStorage，否则界面显示成功、存档目录却是空的
+      if (/^\d{3}$/.test(String(e?.message || ''))) {
+        return { ok: false, error: `存档接口返回 ${e.message}` };
+      }
+      /* 网络不通才本地兜底 */
     }
   }
   try {
@@ -206,3 +229,10 @@ export const fmtTime = (ts) => {
   const p = (n) => String(n).padStart(2, '0');
   return `${d.getFullYear()}/${p(d.getMonth() + 1)}/${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
 };
+
+
+
+
+
+
+

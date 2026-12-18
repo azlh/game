@@ -1,4 +1,4 @@
-import { TERRAIN } from '../config.js?v=18';
+import { TERRAIN } from '../config.js?v=35';
 
 // 把字符地图解析成引擎用的地图对象
 export function parseMap(def) {
@@ -34,3 +34,9 @@ export function parseMap(def) {
     },
   };
 }
+
+
+
+
+
+

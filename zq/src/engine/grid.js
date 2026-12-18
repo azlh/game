@@ -1,6 +1,6 @@
 // 网格工具：坐标、邻接、移动范围（Dijkstra）、攻击范围、路径回溯
-import { effMov } from './status.js?v=18';
-import { canEnterTerrain, enterCost } from './terrain.js?v=18';
+import { effMov } from './status.js?v=35';
+import { canEnterTerrain, enterCost } from './terrain.js?v=35';
 
 export const key = (x, y) => `${x},${y}`;
 export const unkey = (k) => k.split(',').map(Number);
@@ -155,3 +155,9 @@ export function attackTilesFor(map, unit, x, y) {
   }
   return out;
 }
+
+
+
+
+
+

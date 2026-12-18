@@ -17,7 +17,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DB = os.path.join(ROOT, "data", "db.json")
 DB_ORIG = os.path.join(ROOT, "data", "db.orig.json")
 PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8000
-SLOTS = 4
+SLOTS = 4  # 手动存档槽 1..4；槽 0 是自动存档
 
 
 def save_dir():
@@ -47,8 +47,9 @@ def read_meta(slot):
             "turn": data.get("turn"),
             "mapName": data.get("mapName"),
             "player": data.get("player"),
-            "hero": leader.get("name") if leader else "",
+            "hero": (leader.get("name") if leader else "") or data.get("hero") or "",
             "clsName": data.get("clsName") or (leader.get("cls") if leader else ""),
+            "scene": data.get("scene") or "battle",
             "size": os.path.getsize(p),
         }
     except Exception as e:
@@ -99,7 +100,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 self._json(db)
             return
         if path == "/api/saves":
-            self._json({"dir": save_dir(), "slots": [read_meta(i + 1) for i in range(SLOTS)]})
+            self._json({"dir": save_dir(), "slots": [read_meta(i) for i in range(0, SLOTS + 1)]})
             return
         if path == "/api/save":
             try:
@@ -166,7 +167,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             except ValueError:
                 self._json({"error": "bad slot"}, 400)
                 return
-            if slot < 1 or slot > SLOTS:
+            if slot < 0 or slot > SLOTS:
                 self._json({"error": "slot out of range"}, 400)
                 return
 

@@ -1,23 +1,23 @@
-import { parseMap } from './map.js?v=18';
-import { createUnit, recalc } from './unit.js?v=18';
+import { parseMap } from './map.js?v=35';
+import { createUnit, recalc } from './unit.js?v=35';
 import {
   calcDamage, stratDamage, effectiveness, hitChance, critChance,
   riposteChance, comboChance, stratChance,
-} from './combat.js?v=18';
-import { tileCanHit } from './grid.js?v=18';
-import { SKILLS, inRangeOf } from '../data/skills.js?v=18';
-import { CLASSES } from '../data/classes.js?v=18';
+} from './combat.js?v=35';
+import { tileCanHit } from './grid.js?v=35';
+import { SKILLS, inRangeOf } from '../data/skills.js?v=35';
+import { CLASSES } from '../data/classes.js?v=35';
 import {
   addStatus, removeStatus, clearAllStatus, hasStatus, tickStatuses, turnBlocked, statusList, STATUS,
-} from './status.js?v=18';
+} from './status.js?v=35';
 import {
   FACTIONS, MUL, COMBAT, PLAYER, ENEMY, MAX_TURNS, LEADER_DEFEAT_ENDS,
   WEATHERS, WEATHER_CHANGE, EXP, PROMOTE_LV,
-} from '../config.js?v=18';
+} from '../config.js?v=35';
 import {
   envMod, WEATHER_HAZARD, nearMountain, isNightTurn, dayInCycle,
   NIGHT_VISION, DAY_TURNS, NIGHT_TURNS, terrainRule,
-} from './terrain.js?v=18';
+} from './terrain.js?v=35';
 
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 /** 升到下一级所需经验 */
@@ -32,6 +32,12 @@ export class Game {
     this.mapDef = mapDef;
     this.rng = opts.rng || Math.random;   // 可注入固定随机数，方便自测
     this.listeners = { log: [], change: [], combat: [], phase: [], over: [], reset: [] };
+    this.reset();
+  }
+
+  /** 切战场：换地图定义后重建（保留事件监听） */
+  loadMap(mapDef) {
+    this.mapDef = mapDef;
     this.reset();
   }
 
@@ -610,3 +616,9 @@ export class Game {
     return { count: alive.length, total, hp, maxHp, ratio: hp / maxHp };
   }
 }
+
+
+
+
+
+

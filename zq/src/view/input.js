@@ -1,9 +1,14 @@
-import { moveRange, attackTilesFor, key } from '../engine/grid.js?v=18';
+import { moveRange, attackTilesFor, key } from '../engine/grid.js?v=35';
 import {
   skillByKey, skillsOf, canCast, canCastAny, inRangeOf, describe,
-} from '../data/skills.js?v=18';
-import { playCombatEvents } from './floaters.js?v=18';
-import { PLAYER } from '../config.js?v=18';
+} from '../data/skills.js?v=35';
+import { playCombatEvents } from './floaters.js?v=35';
+import { keymap } from './keymap.js?v=35';
+import { Cross, MenuWindow, Modal, toast } from './ui.js?v=35';
+import { settings } from './settings.js?v=35';
+import { terrainRule } from '../engine/terrain.js?v=35';
+import { PLAYER } from '../config.js?v=35';
+import { loadBag, KINDS } from '../data/bag.js?v=35';
 
 /**
  * 输入控制器：把鼠标/键盘意图翻译成引擎动作
@@ -51,7 +56,8 @@ export class Controller {
       e.preventDefault();
       this.cancel();
     });
-    window.addEventListener('keydown', (e) => this.onKey(e));
+    keymap.use((a) => this.onAction(a));
+    this.cursor = { x: 3, y: 4 };
   }
 
   // ---------- 工具 ----------
@@ -61,6 +67,7 @@ export class Controller {
 
   select(unit) {
     this.selected = unit;
+    this.setCursor(unit.x, unit.y);
     this.origin = { x: unit.x, y: unit.y };
     this.mode = 'move';
     this.moveInfo = moveRange(this.game.map, unit, this.game.units);
@@ -131,6 +138,10 @@ export class Controller {
     this.skillArea = [];
     this.hover = null;
     this.hoverUnit = null;
+    this.cursor = null;
+    const lead = this.game.units.find((u) => u.leader) || this.game.units[0];
+    this.renderer.centerOn(lead ? lead.x : this.game.map.cols / 2, lead ? lead.y : this.game.map.rows / 2);
+    if (lead) this.cursor = { x: lead.x, y: lead.y };
     this.hud.refresh();
   }
 
@@ -184,10 +195,17 @@ export class Controller {
       if (this.mode === 'move' || this.mode === 'target' || this.mode === 'skill') this.cancel();
       return;
     }
+    this.setCursor(t.x, t.y);
+    this.confirmTile(t);
+  }
+
+  /** 把确认（鼠标左键 / 手柄 A / 回车）落在一个格子上 */
+  confirmTile(t) {
     const unit = this.game.unitAt(t.x, t.y);
 
     if (this.mode === 'idle') {
       if (unit && unit.faction === PLAYER && !unit.done) this.select(unit);
+      else this.openFieldMenu();
       return;
     }
 
@@ -285,6 +303,9 @@ export class Controller {
       case 'wait':
         if (this.selected) this.selected.done = true;
         this.clearSelection();
+        break;
+      case 'item':
+        this.openBattleBag();
         break;
       case 'undo':
         if (this.hasMoved()) this.undoMove();
@@ -404,61 +425,239 @@ export class Controller {
     if (this.game.over) this.hud.showOver(this.game.over);
   }
 
-  // ---------- 键盘 ----------
-  onKey(e) {
-    // 开局剧情（黑屏测试）期间不响应棋盘快捷键
-    if (document.body.classList.contains('intro-on')) return;
-    if (document.getElementById('story')?.classList.contains('story-on')) return;
-    // 武将详情窗开着时，Esc / 回车关窗，其余按键不穿透到棋盘
+  // ---------- 统一动作（键盘 / 手柄 / 滚轮 / 触屏） ----------
+  onAction(a) {
+    if (document.body.classList.contains('estate-on')) return false;
+    if (document.body.classList.contains('intro-on')) return false;
+    if (document.getElementById('story')?.classList.contains('story-on')) return false;
+    if (document.getElementById('prep') && !document.getElementById('prep').classList.contains('hidden')) return false;
+
     if (this.hud.modalOpen) {
-      if (e.key === 'Escape' || e.key === 'Enter') {
-        e.preventDefault();
+      if (a === 'cancel' || a === 'confirm') {
         this.hud.closeModal();
+        return true;
       }
-      return;
+      return false;
     }
 
-    // 十字菜单打开时，方向键选指令、回车确认、空格不结束回合
+    if (a === 'view') { this.openWorldMap(); return true; }
+    if (a === 'info') { this.inspectCursor(); return true; }
+
+    if (a === 'prevTab' || a === 'nextTab') {
+      this.cycleUnits(a === 'nextTab' ? 1 : -1);
+      return true;
+    }
+
     if (this.mode === 'menu' && !this.busy && !this.game.over) {
-      const dirs = { ArrowUp: 'up', ArrowRight: 'right', ArrowDown: 'down', ArrowLeft: 'left' };
-      if (dirs[e.key]) {
-        e.preventDefault();
-        this.hud.menuFocus(dirs[e.key]);
-        return;
+      if (a === 'up' || a === 'down' || a === 'left' || a === 'right') {
+        this.hud.menuPick(a);
+        return true;
       }
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        this.hud.menuActivate();
-        return;
-      }
-      if (e.key === 'Escape') {
-        e.preventDefault();
-        this.cancel();
-        return;
-      }
-      if (e.code === 'Space') {
-        e.preventDefault();
-        return;
-      }
+      if (a === 'confirm') { this.hud.menuActivate(); return true; }
+      if (a === 'cancel') { this.cancel(); return true; }
+      return true;
     }
 
-    if (e.key === 'Escape') {
-      this.cancel();
-      return;
+    if (a === 'endTurn') { this.command('end'); return true; }
+    if (a === 'menu') { this.openFieldMenu(); return true; }
+    if (a === 'cancel') { this.cancel(); return true; }
+
+    if (a === 'up' || a === 'down' || a === 'left' || a === 'right') {
+      this.moveCursor(a);
+      return true;
     }
-    if (e.code === 'Space') {
-      e.preventDefault();
-      this.command('end');
-      return;
+    if (a === 'confirm') {
+      if (!this.canPlay()) return true;
+      const t = this.cursor || this.hover;
+      if (t) this.confirmTile({ x: t.x, y: t.y });
+      return true;
     }
-    if (e.key === 'r' || e.key === 'R') {
-      this.hooks.onRestart?.();
-    }
+    return false;
   }
 
+  // ---------- 光标 ----------
+  setCursor(x, y) {
+    this.cursor = { x, y };
+    this.hover = { x, y };
+    this.hoverUnit = this.game.unitAt(x, y);
+    if (this.mode === 'skill') this.updateSkillArea();
+    this.renderer.focusTile(x, y);
+    this.hud.refresh();
+  }
+
+  moveCursor(dir) {
+    const d = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[dir];
+    const base = this.cursor || this.hover || { x: 0, y: 0 };
+    const nx = Math.max(0, Math.min(this.game.map.cols - 1, base.x + d[0]));
+    const ny = Math.max(0, Math.min(this.game.map.rows - 1, base.y + d[1]));
+    this.setCursor(nx, ny);
+  }
+
+  /** Q/E、手柄 L/R、滚轮：在我方未待机武将之间切换 */
+  cycleUnits(dir) {
+    if (this.busy || this.game.over || this.game.phase !== PLAYER) return;
+    const list = this.game.aliveUnits(PLAYER).filter((u) => !u.done);
+    if (!list.length) { toast('没有可行动的武将了'); return; }
+    const cur = this.selected || list.find((u) => this.cursor && u.x === this.cursor.x && u.y === this.cursor.y);
+    let idx = list.indexOf(cur);
+    idx = idx < 0 ? 0 : (idx + dir + list.length) % list.length;
+    const u = list[idx];
+    if (this.mode !== 'idle') this.clearSelection();
+    this.setCursor(u.x, u.y);
+    this.select(u);
+    toast(`${u.name} · ${u.clsName}`, 700);
+  }
+
+  /** X：武将看详情，空地看地形 */
+  inspectCursor() {
+    const u = this.hoverUnit;
+    if (u) {
+      this.hud.openUnitModal(u);
+      return;
+    }
+    const t = this.hover ? this.game.map.terrainAt(this.hover.x, this.hover.y) : null;
+    if (!t) return;
+    const rule = terrainRule(t.key);
+    const lines = [`${t.name}（${t.key}）`];
+    if (t.def) lines.push(`守备加成 ${t.def}%`);
+    if (rule.hurt) lines.push(rule.hurt);
+    if (rule.healHp) lines.push(`每回合回复活力 ${rule.healHp}%`);
+    if (rule.mov) lines.push(`通行消耗 ${rule.mov}`);
+    toast(lines.join(' · '), 2200);
+  }
+
+  // ---------- 空地十字菜单 ----------
+  openFieldMenu() {
+    this.fieldCross ||= new Cross();
+    this.fieldCross.show({ nav: true,
+      title: this.hoverUnit ? this.hoverUnit.name : '此处',
+      items: {
+        up: { label: '战役任务', onPick: () => this.openCampaign() },
+        down: { label: '系统', onPick: () => this.hooks.onSystem?.() },
+        left: { label: '全局地图', onPick: () => this.openWorldMap() },
+        right: { label: '兵将信息', onPick: () => this.showForces() },
+      },
+    });
+  }
+
+  /** 战场「道具」：直接看角色背包 */
+  openBattleBag() {
+    this.bagModal ||= new Modal({ className: 'bag-modal' });
+    const items = loadBag();
+    const order = ['dao', 'wu', 'fang', 'bao', 'li', 'cai'];
+    const body = order.map((k) => {
+      const list = items.filter((i) => i.kind === k);
+      if (!list.length) return '';
+      return `<div class="nz-sec">${KINDS[k] || k}</div><ul class="nz-goals">` +
+        list.map((i) => `<li>${i.name} <b>×${i.count}</b>${i.note ? ` <span class="muted">${i.note}</span>` : ''}</li>`).join('') +
+        '</ul>';
+    }).join('');
+    this.bagModal.show({ nav: true,
+      title: '道具 · 背包',
+      body: body || '<p class="nz-text">背包是空的。</p>',
+      foot: '<button class="nz-btn ghost" data-act="close">返回</button>',
+    });
+    this.bagModal.el.querySelector('[data-act="close"]')?.addEventListener('click', () => this.bagModal.close());
+    this.mode = 'idle';
+    this.hud.refresh();
+  }
+
+  /** 战役任务：获胜目标 / 撤退 / 战报 */
+  openCampaign() {
+    const g = this.game;
+    const def = g.mapDef || {};
+    const goal = (def.goals && def.goals[0]) || this.hooks.objective?.() || def.intro || '击破敌军主将。';
+    const extra = (def.goals ? def.goals.slice(1) : []).filter((t) => t && t !== goal);
+    this.campaign ||= new Modal({ className: 'campaign-modal' });
+    const foot = '<button class="nz-btn" data-act="log">战报</button>' +
+      '<button class="nz-btn ghost" data-act="retreat">撤退</button>' +
+      '<button class="nz-btn ghost" data-act="close">继续作战</button>';
+    this.campaign.show({ nav: true,
+      title: `战役任务 · ${def.name || '战局'}`,
+      body:
+        '<div class="nz-sec">获胜目标</div><ul class="nz-goals">' +
+        `<li>${goal}</li>${extra.map((t) => `<li>${t}</li>`).join('')}` +
+        '</ul>' +
+        '<div class="nz-sec">撤 退</div><p class="nz-text">离开战场，退回灵山四合院。本战役的进度不会保留。</p>' +
+        '<div class="nz-sec">战 报</div><p class="nz-text">查看本场战役的完整战报。</p>',
+      foot,
+    });
+    this.campaign.el.querySelectorAll('[data-act]').forEach((b) => {
+      b.addEventListener('click', () => {
+        const act = b.dataset.act;
+        this.campaign.close();
+        if (act === 'log') this.openBattleLog();
+        if (act === 'retreat') this.hooks.onRetreat?.();
+      });
+    });
+  }
+
+  /** 战报窗 */
+  openBattleLog() {
+    const logs = (this.game.logs || []).slice().reverse();
+    this.logModal ||= new Modal({ className: 'log-modal' });
+    this.logModal.show({ nav: true,
+      title: '战 报',
+      body: `<ol class="nz-loglist">${
+        logs.map((e) => `<li class="lg-${e.kind || 'info'}">${e.text}</li>`).join('') ||
+        '<li class="nz-empty">还没有战报。</li>'
+      }</ol>`,
+    });
+  }
+
+  /** 当前战役的兵将信息，QE 切换敌我 */
+  showForces() {
+    const win = new MenuWindow({
+      title: '兵将信息',
+      tabs: [{ id: 'shu', label: '我军' }, { id: 'wei', label: '敌军' }],
+      rows: (tab) => this.game.units
+        .filter((u) => (tab === 'shu' ? u.faction === PLAYER : u.faction !== PLAYER))
+        .map((u) => ({
+          label: `${u.name} · ${u.clsName}`,
+          value: `Lv.${u.lv} 活力 ${u.hp}/${u.maxHp}`,
+          unit: u,
+        })),
+      onConfirm: (tab, row) => row?.unit && this.hud.openUnitModal(row.unit),
+    });
+    win.show();
+  }
+
+  /** 全局像素地图（大图） */
+  openWorldMap() {
+    const modal = document.createElement('div');
+    modal.className = 'map-modal';
+    const w = 660;
+    const h = Math.round((660 / this.game.map.cols) * this.game.map.rows);
+    modal.innerHTML = `<div class="map-panel"><canvas width="${w}" height="${h}"></canvas>` +
+      '<div class="map-cap">红点我军 · 蓝点敌军 · 方框为当前视野（Esc 关闭）</div></div>';
+    document.body.appendChild(modal);
+    const cv = modal.querySelector('canvas');
+    this.renderer.drawMini(cv.getContext('2d'), w, h, { camera: true });
+    const off = keymap.use((a) => {
+      if (a === 'cancel' || a === 'confirm' || a === 'view') {
+        modal.remove();
+        off();
+        return true;
+      }
+      return false;
+    });
+    modal.addEventListener('click', () => {
+      modal.remove();
+      off();
+    });
+  }
   /** 敌军阶段锁输入 */
   setBusy(v) {
     this.busy = v;
     this.hud.refresh();
   }
 }
+
+
+
+
+
+
+
+
+

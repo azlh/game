@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>逆转英杰传</title>
   <link rel="icon" href="assets/icon.png" />
-  <link rel="stylesheet" href="style.css?v=18" />
+  <link rel="stylesheet" href="style.css?v=35" />
 </head>
 <body>
   <div id="home" class="home hidden"></div>
@@ -16,38 +16,30 @@
       <a class="brand" href="#" title="逆转英杰传">
         <img class="logo" src="assets/icon.png" alt="逆转英杰传" />
         <span class="title">逆转英杰传</span>
-        <span class="ver" id="verTag" title="顶栏版本号：看不到 v18 说明浏览器吃的是旧缓存，按 Ctrl+F5 硬刷新">v18</span>
+        <span class="ver" id="verTag" title="顶栏版本号：看不到 v35 说明浏览器吃的是旧缓存，按 Ctrl+F5 硬刷新">v35</span>
       </a>
       <div class="spacer"></div>
       <div class="menu-wrap">
         <button id="btnMenu" class="btn menu-btn" aria-haspopup="true" aria-expanded="false">菜单 ☰</button>
-        <div id="menuPop" class="menu-pop hidden">
-          <button data-menu="save">存档</button>
-          <button data-menu="load">读档</button>
-          <button data-menu="volume">音量<span id="volVal" class="vol-val">40%</span></button>
-          <div id="volRow" class="vol-row hidden">
-            <input id="volRange" type="range" min="0" max="100" step="5" value="40" />
-          </div>
-          <button data-menu="end">结束回合</button>
-          <button data-menu="restart">重新开始</button>
-          <hr />
-          <button data-menu="home">返回首页</button>
-          <a href="debug.html" target="_blank">调试台 ↗</a>
-        </div>
       </div>
     </header>
 
     <main>
       <div id="stage">
-        <div id="boardBar" class="board-bar">
-          <span id="mapName" class="map-name">新野前哨</span>
-          <span class="bar-div"></span>
-          <span id="turnTag" class="tag">第 1 回合</span>
-          <span id="phaseTag" class="tag good">我军行动</span>
-          <span id="weatherTag" class="tag">晴 · 日</span>
+        <canvas id="board"></canvas>
+
+        <div id="battleHud" class="battle-hud">
+          <div class="bh-top">
+            <span id="mapName" class="map-name">灵山</span>
+            <span class="bh-row"><span id="turnTag" class="tag">第 1 回合</span></span>
+            <span class="bh-row"><span id="phaseTag" class="tag good">我方行动</span></span>
+            <span class="bh-row"><span id="weatherTag" class="tag">晴 · 日</span></span>
+          </div>
+          <canvas id="minimap" width="176" height="128" class="minimap"></canvas>
+          <div id="terrainHint" class="terrain-hint">平地</div>
+          <div id="unitPeek" class="unit-peek hidden"></div>
         </div>
 
-        <canvas id="board"></canvas>
         <div id="banner" class="banner hidden"></div>
         <div id="overlay" class="overlay hidden">
           <div class="overlay-inner">
@@ -56,33 +48,7 @@
             <button id="btnAgain" class="btn primary">再来一局</button>
           </div>
         </div>
-
-        <div id="infoBar" class="info-bar">
-          <div id="barUnit" class="bar-unit"></div>
-          <div class="bar-sep"></div>
-          <div id="tileInfo" class="tile-info"></div>
-          <div id="hint" class="hint"></div>
-        </div>
       </div>
-
-      <aside id="panel">
-        <section class="card">
-          <h2>武将</h2>
-          <div id="unitCard"></div>
-        </section>
-        <section class="card">
-          <h2>指令</h2>
-          <div id="commands" class="commands"></div>
-        </section>
-        <section class="card">
-          <h2>战况</h2>
-          <div id="forceList"></div>
-        </section>
-        <section class="card log-card">
-          <h2>战报</h2>
-          <ul id="log"></ul>
-        </section>
-      </aside>
     </main>
   </div>
 
@@ -112,6 +78,18 @@
     })();
   </script>
 
-  <script type="module" src="src/main.js?v=18"></script>
+  <script type="module" src="src/main.js?v=35"></script>
 </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
+

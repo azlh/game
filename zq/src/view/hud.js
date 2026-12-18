@@ -1,15 +1,16 @@
-import { FACTIONS, PLAYER, ENEMY } from '../config.js?v=18';
-import { CLASSES, rangeLabel, weaponsOf } from '../data/classes.js?v=18';
-import { forecast, stratChance } from '../engine/combat.js?v=18';
-import { tileCanHit } from '../engine/grid.js?v=18';
-import { skillOf, skillsOf, canCast, canCastAny, ELEMENTS, TIER_NAME, describe } from '../data/skills.js?v=18';
-import { statusList } from '../engine/status.js?v=18';
-import { terrainRule, enterCost } from '../engine/terrain.js?v=18';
-import { ActionMenu } from './actionMenu.js?v=18';
-import { SkillMenu } from './skillMenu.js?v=18';
-import { UnitModal } from './unitModal.js?v=18';
-import { openSlots } from './slotPicker.js?v=18';
-import { play, unlock as unlockAudio, getVolume, setVolume } from '../engine/audio.js?v=18';
+import { FACTIONS, PLAYER, ENEMY, TILE } from '../config.js?v=35';
+import { CLASSES, rangeLabel, weaponsOf } from '../data/classes.js?v=35';
+import { forecast, stratChance } from '../engine/combat.js?v=35';
+import { tileCanHit } from '../engine/grid.js?v=35';
+import { skillOf, skillsOf, canCast, canCastAny, ELEMENTS, TIER_NAME, describe } from '../data/skills.js?v=35';
+import { statusList } from '../engine/status.js?v=35';
+import { terrainRule, enterCost } from '../engine/terrain.js?v=35';
+import { ActionMenu } from './actionMenu.js?v=35';
+import { SkillMenu } from './skillMenu.js?v=35';
+import { UnitModal } from './unitModal.js?v=35';
+import { Cross } from './ui.js?v=35';
+import { openSlots } from './slotPicker.js?v=35';
+import { play, unlock as unlockAudio, getVolume, setVolume } from '../engine/audio.js?v=35';
 
 const kindClass = {
   attack: 'log-attack',
@@ -82,7 +83,7 @@ export class Hud {
     );
     this.modal = new UnitModal(this.el.stage);
 
-    this.el.commands.addEventListener('click', (e) => {
+    this.el.commands?.addEventListener('click', (e) => {
       const btn = e.target.closest('button[data-cmd]');
       if (!btn || btn.disabled) return;
       this.hooks.onCommand?.(btn.dataset.cmd);
@@ -104,88 +105,15 @@ export class Hud {
     this.ctrl = ctrl;
   }
 
-  // ---------- 顶栏菜单：存档 / 读档 / 音量 / 结束回合 / 重新开始 ----------
+  // ---------- 顶栏菜单：直接唤出系统窗口（存档 / 操作 / 设置 / 返回首页） ----------
   setupMenu() {
-    const { btnMenu, menuPop, volRange, volVal, volRow } = this.el;
-    if (!btnMenu || !menuPop) return;
-
-    const closeMenu = () => {
-      menuPop.classList.add('hidden');
-      btnMenu.setAttribute('aria-expanded', 'false');
-    };
-    const openMenu = () => {
-      menuPop.classList.remove('hidden');
-      btnMenu.setAttribute('aria-expanded', 'true');
-    };
-
+    const { btnMenu } = this.el;
+    if (!btnMenu) return;
     btnMenu.addEventListener('click', (e) => {
       e.stopPropagation();
       unlockAudio();
       play('click');
-      if (menuPop.classList.contains('hidden')) openMenu();
-      else closeMenu();
-    });
-    document.addEventListener('click', (e) => {
-      if (!menuPop.classList.contains('hidden') && !e.target.closest('.menu-wrap')) closeMenu();
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeMenu();
-    });
-
-    // 音量要先同步界面
-    if (volRange) {
-      const v = getVolume();
-      volRange.value = String(v);
-      if (volVal) volVal.textContent = `${v}%`;
-      volRange.addEventListener('input', () => {
-        setVolume(Number(volRange.value));
-        if (volVal) volVal.textContent = `${volRange.value}%`;
-      });
-      volRange.addEventListener('change', () => play('click'));
-    }
-
-    menuPop.addEventListener('click', (e) => {
-      const item = e.target.closest('[data-menu]');
-      if (!item) return;
-      const act = item.dataset.menu;
-      unlockAudio();
-      play('click');
-
-      if (act === 'save') {
-        closeMenu();
-        openSlots({
-          mode: 'save',
-          game: this.game,
-          onSaved: (slot, res) => {
-            this.banner(
-              res?.where === 'appdata' ? `已保存到存档 ${slot}` : `已保存到存档 ${slot}（浏览器本地）`,
-              1300
-            );
-            play('save');
-          },
-        });
-      } else if (act === 'load') {
-        closeMenu();
-        openSlots({
-          mode: 'load',
-          game: this.game,
-          onLoaded: () => {
-            this.ctrl?.reset?.();
-            this.banner('读档完成', 1100);
-          },
-        });
-      } else if (act === 'volume') {
-        volRow?.classList.toggle('hidden');
-      } else if (act === 'end') {
-        closeMenu();
-        this.hooks.onCommand?.('end');
-      } else if (act === 'restart') {
-        closeMenu();
-        this.hooks.onRestart?.();
-      } else if (act === 'home') {
-        closeMenu();
-        this.hooks.onHome?.();
-      }
+      this.hooks.onSystem?.();
     });
   }
 
@@ -196,8 +124,8 @@ export class Hud {
 
     this.el.turnTag.textContent = `第 ${g.turn} 回合`;
     if (this.el.mapName) this.el.mapName.textContent = g.mapDef?.name || '战局';
-    this.el.phaseTag.textContent = g.phase === PLAYER ? `${FACTIONS[PLAYER].name}军行动` : `${FACTIONS[ENEMY].name}军行动`;
-    this.el.phaseTag.className = 'tag ' + (g.phase === PLAYER ? 'good' : 'bad');
+    this.el.phaseTag.textContent = g.phase === PLAYER ? '我方行动' : '敌方行动';
+    this.el.phaseTag.className = 'tag ' + (g.phase === PLAYER ? 'own' : 'foe');
     if (this.el.weatherTag && g.weather) {
       this.el.weatherTag.textContent = `${g.weather.name} · ${g.isNight ? '夜' : '日'}`;
       this.el.weatherTag.title = `${g.weather.desc}${g.isNight ? '｜夜间：仅己方周围 3 格可见，行军 +1 消耗（间谍除外）' : '｜白天：视野开阔'}`;
@@ -233,9 +161,108 @@ export class Hud {
 
     const canEnd = g.phase === PLAYER && !g.over && !(c && c.busy);
     if (this.el.btnEndTurn) this.el.btnEndTurn.disabled = !canEnd;
-    const menuEnd = this.el.menuPop?.querySelector('[data-menu="end"]');
-    if (menuEnd) menuEnd.disabled = !canEnd;
-    this.el.hint.textContent = this.hintText();
+    if (this.el.hint) this.el.hint.textContent = this.hintText();
+    this.renderOverlays();
+    this.checkAllDone();
+  }
+
+  /** 我方全员待机：问一句要不要结束本轮 */
+  checkAllDone() {
+    const g = this.game;
+    const c = this.ctrl;
+    if (this.lastTurn !== g.turn) {
+      this.lastTurn = g.turn;
+      this.endAsked = false;
+    }
+    const mine = g.aliveUnits(PLAYER);
+    const left = mine.filter((u) => !u.done);
+    if (!c || g.over || g.phase !== PLAYER || !mine.length) {
+      this.endAsked = false;
+      return;
+    }
+    if (left.length) return;
+    if (this.endAsked || c.busy || c.mode !== 'idle' || this.modeBlocking()) return;
+    this.endAsked = true;
+    clearTimeout(this.endTimer);
+    this.endTimer = setTimeout(() => {
+      if (this.game.over || this.game.phase !== PLAYER) return;
+      if (this.game.aliveUnits(PLAYER).some((u) => !u.done)) return;
+      if (this.modeBlocking()) return;
+      this.endCross ||= new Cross();
+      this.endCross.show({ nav: true,
+        title: '全员待机，结束本轮？',
+        focus: 'down',
+        items: {
+          up: { label: '结束回合', onPick: () => this.hooks.onCommand?.('end') },
+          down: { label: '再看看', onPick: () => {} },
+        },
+      });
+    }, 360);
+  }
+
+  /** 有别的窗口开着时先不弹 */
+  modeBlocking() {
+    return !!(this.modal.visible || this.menu.cross.open || !this.skillMenu.el.classList.contains('hidden') || this.endCross?.open);
+  }
+
+  /** 左下地形说明 + 光标处武将简表 + 右下小地图 */
+  renderOverlays() {
+    const c = this.ctrl;
+    const g = this.game;
+    const hintEl = document.getElementById('terrainHint');
+    if (hintEl) {
+      const spot = c?.hover || c?.cursor || c?.selected;
+      const t = spot ? g.map.terrainAt(spot.x, spot.y) : g.map.terrainAt(0, 0);
+      if (t) {
+        const rule = terrainRule(t.key);
+        const bits = [t.name];
+        if (t.def) bits.push(`守 ${t.def}%`);
+        if (rule.hurt) bits.push(rule.hurt);
+        if (rule.healHp) bits.push(`回血 ${rule.healHp}%`);
+        hintEl.textContent = bits.join(' · ');
+      }
+    }
+    const peek = document.getElementById('unitPeek');
+    const u = c?.hoverUnit || (c?.cursor ? g.unitAt(c.cursor.x, c.cursor.y) : null);
+    if (peek) {
+      if (u && g.isVisible(u.x, u.y, PLAYER) && c?.mode !== 'menu') {
+        const terr = g.map.terrainAt(u.x, u.y);
+        peek.innerHTML =
+          `<b>${u.name}</b> · ${u.clsName}${u.faction === PLAYER ? '' : '（敌）'}<br>` +
+          `Lv.${u.lv} · 活力 <span class="pk-hp">${u.hp}/${u.maxHp}</span> · 精力 ${u.mp}/${u.maxMp}<br>` +
+          `${terr ? terr.name : ''}${u.done ? ' · 已行动' : ''}`;
+        peek.classList.remove('hidden');
+      } else {
+        peek.classList.add('hidden');
+      }
+    }
+    // 光标走到小地图底下时，小地图与左侧地块说明换位（不做半透明）
+    const hudEl = document.getElementById('battleHud');
+    const mini = document.getElementById('minimap');
+    const board = document.getElementById('board');
+    const renderer = c?.renderer;
+    if (hudEl && mini && board && renderer) {
+      const spot = c.cursor || c.hover || c.selected;
+      const br = board.getBoundingClientRect();
+      const stage = document.getElementById('stage') || board.parentElement;
+      const sr = stage.getBoundingClientRect();
+      let under = false;
+      if (spot && br.width && br.height && renderer.vw && renderer.vh) {
+        // 小地图「默认」位置：stage 右下角内缩 12px（位置不受 swap 影响，避免换位后互相追赶）
+        const mw = mini.offsetWidth || 160;
+        const mh = mini.offsetHeight || 116;
+        const pad = 12;
+        const ml = sr.right - pad - mw;
+        const mt = sr.bottom - pad - mh;
+        const cs = br.width / (renderer.vw / TILE);
+        const csy = br.height / (renderer.vh / TILE);
+        const cx = br.left + ((spot.x * TILE - renderer.cam.x) / renderer.vw) * br.width;
+        const cy = br.top + ((spot.y * TILE - renderer.cam.y) / renderer.vh) * br.height;
+        // 光标格与小地图矩形有交叠就算遮挡；完全移出后才复位
+        under = cx < ml + mw && cx + cs > ml && cy < mt + mh && cy + csy > mt;
+      }
+      hudEl.classList.toggle('swap', under);
+    }
   }
 
   hintText() {
@@ -248,7 +275,7 @@ export class Hud {
       case 'move':
         return '点击蓝色格子移动，点击其他我方武将可切换选择，右键取消';
       case 'menu':
-        return '十字菜单：↑攻击 · ↓休息 · →技能 · ←道具 · 中间撤销（方向键选择，回车确认）';
+        return '十字指令：↑攻击 · ↓待命 · →技能 · ←道具（方向键选，确认键执行；同方向连按两次也直接执行）';
       case 'target': {
         const hasEnemy = c.attackSet
           ? this.game.aliveUnits().some(
@@ -270,6 +297,7 @@ export class Hud {
 
   // ---------- 武将卡 ----------
   renderUnitCard(u) {
+    if (!this.el.unitCard) return;
     if (!u) {
       this.el.unitCard.innerHTML = '<p class="muted">点击场上的武将查看详情。</p>';
       return;
@@ -370,6 +398,7 @@ export class Hud {
   renderInfoBar(focus) {
     const c = this.ctrl;
     const hover = c && c.hover;
+    if (!this.el.barUnit || !this.el.tileInfo) return;
 
     if (focus) {
       const f = FACTIONS[focus.faction];
@@ -411,6 +440,11 @@ export class Hud {
   menuFocus(dir) {
     this.menu.focusDir(dir);
   }
+  /** 方向键：移高亮；同一方向快按两次 = 直接执行（↑↑攻击 ↓↓待命 →→技能 ←←道具） */
+  menuPick(dir) {
+    this.menu.navigate(dir);
+  }
+
   menuActivate() {
     this.menu.activate();
   }
@@ -420,6 +454,7 @@ export class Hud {
     const c = this.ctrl;
     const g = this.game;
     const box = this.el.commands;
+    if (!box) return;
     if (!c || g.over) {
       box.innerHTML = '<p class="muted">—</p>';
       return;
@@ -429,7 +464,7 @@ export class Hud {
     if (c.mode === 'menu' && u) {
       const promote = this.game.canPromote(u);
       box.innerHTML =
-        '<p class="muted small">在棋盘上的十字菜单选择指令：<br>↑攻击 · ↓休息 · →技能 · ←道具 · 中间撤销</p>' +
+        '<p class="muted small">十字指令：<br>↑攻击 · ↓待命 · →技能 · ←道具<br>确认键执行，返回键撤销</p>' +
         (promote.length
           ? `<p class="muted small">转职（等级已够，转完属性立刻重算）：</p>` +
             promote
@@ -470,7 +505,8 @@ export class Hud {
       box.innerHTML = `<button class="btn ghost" data-cmd="cancel">取消</button>`;
       return;
     }
-    box.innerHTML = '<p class="muted">选择武将后显示可用指令。</p>';
+    box.innerHTML = '<p class="muted">选择武将后显示可用指令。</p>' +
+      (g.phase === PLAYER ? '<button class="btn primary" data-cmd="end">结束回合（X）</button>' : '');
   }
 
   hasTarget(u) {
@@ -502,6 +538,7 @@ export class Hud {
 
   // ---------- 战况 ----------
   renderForces() {
+    if (!this.el.forceList) return;
     const g = this.game;
     const row = (faction) => {
       const s = g.forceSummary(faction);
@@ -520,13 +557,13 @@ export class Hud {
 
   // ---------- 战报 ----------
   renderLog() {
+    if (!this.el.log) return;
     this.el.log.innerHTML = '';
     this.logCount = 0;
     for (const e of this.game.logs) this.appendLog(e, false);
   }
 
   appendLog(entry, scroll = true) {
-    if (!this.el.log) return;
     // 音效：只给关键事件出声，避免刷屏
     if (scroll) {
       if (entry.kind === 'attack') play('attack');
@@ -534,6 +571,7 @@ export class Hud {
       else if (entry.kind === 'heal') play('heal');
       else if (entry.kind === 'turn') play('turn');
     }
+    if (!this.el.log) return;
     const li = document.createElement('li');
     li.className = kindClass[entry.kind] || '';
     li.textContent = entry.text;
@@ -571,3 +609,12 @@ export class Hud {
     this.el.overlay.classList.add('hidden');
   }
 }
+
+
+
+
+
+
+
+
+

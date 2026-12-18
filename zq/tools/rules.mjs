@@ -88,10 +88,9 @@ const game = new Game(MAPS[0], { rng: () => 0.5 });
 const liubei = game.units.find((u) => u.id === 'liubei');
 const guanyu = game.units.find((u) => u.id === 'guanyu');
 const zhangfei = game.units.find((u) => u.id === 'zhangfei');
-const huangzhong = game.units.find((u) => u.id === 'huangzhong');
-const caocao = game.units.find((u) => u.id === 'caocao');
-const yujin = game.units.find((u) => u.id === 'yujin');
-const xuchu = game.units.find((u) => u.id === 'xuchu');
+const baiqi = game.units.find((u) => u.id === 'baiqi');
+const huoqubing = game.units.find((u) => u.id === 'huoqubing');
+const zhugeliang = game.units.find((u) => u.id === 'zhugeliang');
 
 // 属性派生：体质 → 活力，智力 → 精力，乐观 → 信心上限
 // 先用 L1 校验公式，再还原等级
@@ -100,47 +99,46 @@ liubei.lv = 1; guanyu.lv = 1;
 recalc(liubei, true); recalc(guanyu, true);
 assert.equal(liubei.maxHp, Math.round(14 + 14 * 1.4));
 assert.equal(liubei.maxMp, Math.round(6 + 16 * 1.6));
-assert.equal(liubei.maxMorale, Math.round(40 + 18 * 3));
+assert.equal(liubei.maxMorale, Math.round(40 + 19 * 3));
 assert.ok(guanyu.atkP > liubei.atkP, '关羽物攻应高于刘备');
 liubei.lv = lvBackup.liubei; guanyu.lv = lvBackup.guanyu;
 recalc(liubei, true); recalc(guanyu, true);
-assert.ok(xuchu.maxHp > huangzhong.maxHp, '许褚（体质高、等级高）血量应更高');
+assert.ok(baiqi.maxHp > huoqubing.maxHp, '白起（体质高）血量更高');
 
 // 概率类：敏捷 → 闪避/回击/连击，幸运 → 暴击/策防，相克按武器
-const zhaoyun = game.units.find((u) => u.id === 'zhaoyun');
-assert.ok(hitChance(liubei, zhaoyun) < hitChance(liubei, xuchu), '敏捷高的目标更难被打中');
+assert.ok(hitChance(liubei, huoqubing) < hitChance(liubei, baiqi), '敏捷高的目标更难被打中');
 assert.ok(critChance(liubei) > critChance(zhangfei), '幸运高的人暴击率更高');
-assert.ok(comboChance(zhaoyun, xuchu) > 0, '敏捷差够大才有连击');
+assert.ok(comboChance(huoqubing, baiqi) > 0, '敏捷差够大才有连击');
 assert.equal(comboChance(liubei, guanyu), 0, '敏捷差不够就没有连击');
-assert.ok(stratChance(liubei, caocao, 0) > stratChance(liubei, caocao, WEATHERS[2].strat), '酷热天策略更难中');
-// 长刃（曹操重骑）克短刃（刘备步兵）
-assert.equal(effectiveness(caocao, liubei), 1.5);
-assert.equal(effectiveness(liubei, caocao), 0.72);
+assert.ok(stratChance(liubei, zhugeliang, 0) > stratChance(liubei, zhugeliang, WEATHERS[2].strat), '酷热天策略更难中');
+// 长刃（关羽重骑）克短刃（刘备重步）
+assert.equal(effectiveness(guanyu, liubei), 1.5);
+assert.equal(effectiveness(liubei, guanyu), 0.72);
 
-// 兵种图案落到单位上：张飞（哨兵 X）、黄忠（弓兵 ⁛）
-assert.equal(zhangfei.pattern, 'xcross');
-assert.equal(huangzhong.pattern, 'line2');
-const zfTiles = attackTilesFor(game.map, zhangfei, 4, 8);
-const hzTiles = attackTilesFor(game.map, huangzhong, 2, 6);
-assert.equal(zfTiles.length, 4, '张飞的四个斜角都在图内');
-assert.equal(hzTiles.length, 4, '黄忠的十字第 2 格都在图内');
+// 兵种图案落到单位上：刘备（重步 米）、张飞（兽使）
+assert.equal(liubei.pattern, 'ring1');
+assert.equal(zhangfei.pattern, patternOf('beast'));
 
 // ---- 落石（艮土·初级）：只打一格 + 按表扣精力 ----
 liubei.x = 5; liubei.y = 5;
-caocao.x = 6; caocao.y = 5;
-yujin.x = 7; yujin.y = 5;
-xuchu.x = 8; xuchu.y = 5;
+baiqi.x = 6; baiqi.y = 5;
+guanyu.x = 7; guanyu.y = 5;
+zhangfei.x = 8; zhangfei.y = 5;
+// 新名单全员同阵营，测伤害技能时临时把白起标成敌方
+const bqFaction = baiqi.faction;
+baiqi.faction = 'wei';
 
 const mpBefore = liubei.mp;
-const before = { cc: caocao.hp, yj: yujin.hp, xc: xuchu.hp };
+const before = { bq: baiqi.hp, gy: guanyu.hp, zf: zhangfei.hp };
 const res = game.useSkill(liubei, 'rockfall', { x: 6, y: 5 });
 assert.ok(res, '落石应能施放');
 assert.equal(res.hits.length, 1, '技能只打目标那一格');
-assert.ok(caocao.hp < before.cc, '曹操应受伤');
-assert.equal(yujin.hp, before.yj, '相邻格的于禁不应受伤');
-assert.equal(xuchu.hp, before.xc, '更远的许褚不应受伤');
+assert.ok(baiqi.hp < before.bq, '白起应受伤');
+assert.equal(guanyu.hp, before.gy, '相邻格的关羽不应受伤');
+assert.equal(zhangfei.hp, before.zf, '更远的张飞不应受伤');
 assert.equal(liubei.done, true, '施放技能后本回合行动结束');
 assert.equal(liubei.mp, mpBefore - SKILLS.rockfall.mp, '落石按表扣精力');
+baiqi.faction = bqFaction;
 
 // ---- 技能射程随等级（米 / 米+⁛ / 囗+米） ----
 assert.ok(inRangeOf(SKILLS.rockfall, 1, 0), '初级：周围一格可打');
@@ -175,10 +173,8 @@ liubei.lv = 1;
 recalc(liubei, true);
 assert.deepEqual(game.canPromote(liubei), [], 'L1 不能转职');
 liubei.lv = 20;
-assert.ok(game.canPromote(liubei).includes('sailor'), 'L20 步兵可转水手');
-assert.equal(game.promote(liubei, 'sailor'), true);
-assert.equal(liubei.cls, 'sailor');
-assert.equal(game.promote(liubei, 'hussar'), false, '不能跳级转不相关的兵种');
+assert.deepEqual(game.canPromote(liubei), [], '重步已是中级兵种，不再转职');
+assert.equal(game.promote(liubei, 'sailor'), false, '不能跳到不相关的兵种');
 
 // ---- 鼓舞（乾金·强军）：给自己加攻 5 回合 ----
 const game2 = newGame();
@@ -213,20 +209,19 @@ addStatus(hua, 'confuse', 2);
 game2.useSkill(hua, 'qingxing', { x: hua.x, y: hua.y });
 assert.ok(!hasStatus(hua, 'confuse'), '清醒能解混乱');
 
-// ---- 测试场景：全员 Lv40 + 诸葛亮全技能 + 转职道具 ----
-assert.equal(SHU_UNITS.length, 9, '我方应有 9 名武将');
-assert.ok(SHU_UNITS.every((r) => r.lv === 40), '我方全员 Lv40');
-assert.ok(WEI_UNITS.every((r) => r.lv === 40), '敌方全员 Lv40');
+// ---- 测试场景：全员 Lv20 ----
+assert.equal(SHU_UNITS.length, 52, '我方应有 52 名武将');
+assert.ok(SHU_UNITS.every((r) => r.lv === 20), '全员 Lv20');
+assert.equal(WEI_UNITS.length, 0, '调试敌将已清空（敌人改由灵山四兽承担）');
 assert.ok(
   SHU_UNITS.every((r) => r.items.some((i) => i.key === 'zhuanzhi') && r.items.some((i) => i.key === 'jingtong')),
-  '我方每人都有专职要义 + 精通总纲'
+  '每人都有专职要义 + 精通总纲'
 );
 const zgl = game2.units.find((u) => u.id === 'zhugeliang');
-assert.equal(zgl.cls, 'retainer', '诸葛亮是门客');
-assert.equal(skillsOf(zgl).length, Object.keys(SKILLS).length, '诸葛亮会全部技能');
-for (const id of ['huatuo', 'xushu', 'yuji']) {
-  assert.ok(game2.units.some((u) => u.id === id), `测试武将 ${id} 在场`);
-}
+assert.equal(zgl.cls, 'advisor', '诸葛亮是谋士');
+assert.ok(skillsOf(zgl).length >= 5, '诸葛亮会谋士一系技能');
+assert.ok(game2.units.some((u) => u.id === 'huatuo'), '医者华佗在场');
+assert.ok(!game2.units.some((u) => u.id === 'caocao'), '旧调试敌将曹操已移除');
 
 
 // ---- 地形：通行限制 / 移动消耗 / 八卦相性 ----
@@ -328,7 +323,15 @@ nGame.turn = 6;
 nGame.weather = nGame.weather || { key: 'rain' };
 const farEnemy = nGame.units.find((u) => u.faction === 'wei');
 assert.equal(nGame.isNight, true, '第 6 回合是夜');
-assert.equal(nGame.isVisible(farEnemy.x, farEnemy.y, 'shu'), false, '远处敌人夜里看不见');
+// 找一张离所有我方单位最远的图内格：夜里必然不可见
+const shuUnits = nGame.units.filter((u) => u.faction === 'shu');
+let far = { x: 0, y: 0, d: -1 };
+for (let y = 0; y < nGame.map.rows; y++) for (let x = 0; x < nGame.map.cols; x++) {
+  const d = Math.min(...shuUnits.map((u) => Math.max(Math.abs(u.x - x), Math.abs(u.y - y))));
+  if (d > far.d) far = { x, y, d };
+}
+assert.ok(far.d > NIGHT_VISION, '存在视野外的格子');
+assert.equal(nGame.isVisible(far.x, far.y, 'shu'), false, '夜里远处格子看不见');
 const near = nGame.units.find((u) => u.faction === 'shu');
 assert.equal(nGame.isVisible(near.x, near.y, 'shu'), true, '自己的格永远可见');
 console.log('rules ok');
