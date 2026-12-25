@@ -1,0 +1,372 @@
+[
+  {
+    "id": "Q01",
+    "name": "锐爪",
+    "type": "乾",
+    "category": "物理",
+    "power": 40,
+    "acc": 100,
+    "pp": 35,
+    "effect": "无"
+  },
+  {
+    "id": "Q02",
+    "name": "钢鳞冲",
+    "type": "乾",
+    "category": "物理",
+    "power": 65,
+    "acc": 95,
+    "pp": 20,
+    "effect": "10% 使目标防御下降"
+  },
+  {
+    "id": "Q03",
+    "name": "万刃归宗",
+    "type": "乾",
+    "category": "术法",
+    "power": 90,
+    "acc": 85,
+    "pp": 8,
+    "effect": "命中后自身防御下降一级"
+  },
+  {
+    "id": "Q04",
+    "name": "铁壁",
+    "type": "乾",
+    "category": "变化",
+    "power": 0,
+    "acc": 100,
+    "pp": 20,
+    "effect": "自身防御 +2"
+  },
+  {
+    "id": "D01",
+    "name": "藤鞭",
+    "type": "兑",
+    "category": "物理",
+    "power": 40,
+    "acc": 100,
+    "pp": 35,
+    "effect": "无"
+  },
+  {
+    "id": "D02",
+    "name": "吸汁",
+    "type": "兑",
+    "category": "术法",
+    "power": 50,
+    "acc": 100,
+    "pp": 20,
+    "effect": "回复造成伤害的 50%"
+  },
+  {
+    "id": "D03",
+    "name": "根缚",
+    "type": "兑",
+    "category": "变化",
+    "power": 0,
+    "acc": 95,
+    "pp": 20,
+    "effect": "目标速度 -2，三回合无法替换"
+  },
+  {
+    "id": "D04",
+    "name": "万木回春",
+    "type": "兑",
+    "category": "变化",
+    "power": 0,
+    "acc": 100,
+    "pp": 8,
+    "effect": "回复自身最大体力 50%"
+  },
+  {
+    "id": "K01",
+    "name": "水箭",
+    "type": "坎",
+    "category": "术法",
+    "power": 40,
+    "acc": 100,
+    "pp": 35,
+    "effect": "无"
+  },
+  {
+    "id": "K02",
+    "name": "漩涡",
+    "type": "坎",
+    "category": "术法",
+    "power": 65,
+    "acc": 90,
+    "pp": 20,
+    "effect": "20% 使目标命中下降"
+  },
+  {
+    "id": "K03",
+    "name": "浊流奔涌",
+    "type": "坎",
+    "category": "术法",
+    "power": 90,
+    "acc": 85,
+    "pp": 8,
+    "effect": "无"
+  },
+  {
+    "id": "K04",
+    "name": "渊渟",
+    "type": "坎",
+    "category": "变化",
+    "power": 0,
+    "acc": 100,
+    "pp": 15,
+    "effect": "回复 30% 体力并清除自身异常"
+  },
+  {
+    "id": "L01",
+    "name": "火星",
+    "type": "离",
+    "category": "术法",
+    "power": 40,
+    "acc": 100,
+    "pp": 35,
+    "effect": "10% 灼伤"
+  },
+  {
+    "id": "L02",
+    "name": "烈焰冲",
+    "type": "离",
+    "category": "物理",
+    "power": 65,
+    "acc": 95,
+    "pp": 20,
+    "effect": "20% 灼伤"
+  },
+  {
+    "id": "L03",
+    "name": "火环",
+    "type": "离",
+    "category": "术法",
+    "power": 70,
+    "acc": 95,
+    "pp": 15,
+    "effect": "30% 灼伤"
+  },
+  {
+    "id": "L04",
+    "name": "焚天",
+    "type": "离",
+    "category": "术法",
+    "power": 95,
+    "acc": 80,
+    "pp": 5,
+    "effect": "命中后自身受到反噬伤害"
+  },
+  {
+    "id": "S01",
+    "name": "沙尘",
+    "type": "坤",
+    "category": "术法",
+    "power": 40,
+    "acc": 95,
+    "pp": 35,
+    "effect": "30% 使目标命中下降"
+  },
+  {
+    "id": "S02",
+    "name": "掷石",
+    "type": "坤",
+    "category": "物理",
+    "power": 65,
+    "acc": 95,
+    "pp": 20,
+    "effect": "无"
+  },
+  {
+    "id": "S03",
+    "name": "流沙陷",
+    "type": "坤",
+    "category": "变化",
+    "power": 0,
+    "acc": 90,
+    "pp": 20,
+    "effect": "目标速度 -2，无法逃走"
+  },
+  {
+    "id": "S04",
+    "name": "黄泉覆",
+    "type": "坤",
+    "category": "物理",
+    "power": 90,
+    "acc": 85,
+    "pp": 8,
+    "effect": "20% 使目标畏缩"
+  },
+  {
+    "id": "Z01",
+    "name": "电击",
+    "type": "震",
+    "category": "术法",
+    "power": 40,
+    "acc": 100,
+    "pp": 35,
+    "effect": "10% 麻痹"
+  },
+  {
+    "id": "Z02",
+    "name": "惊雷",
+    "type": "震",
+    "category": "术法",
+    "power": 65,
+    "acc": 95,
+    "pp": 20,
+    "effect": "20% 麻痹"
+  },
+  {
+    "id": "Z03",
+    "name": "雷网",
+    "type": "震",
+    "category": "变化",
+    "power": 0,
+    "acc": 90,
+    "pp": 15,
+    "effect": "目标麻痹且速度 -1"
+  },
+  {
+    "id": "Z04",
+    "name": "九霄落雷",
+    "type": "震",
+    "category": "术法",
+    "power": 95,
+    "acc": 80,
+    "pp": 5,
+    "effect": "30% 麻痹"
+  },
+  {
+    "id": "X01",
+    "name": "风刃",
+    "type": "巽",
+    "category": "术法",
+    "power": 40,
+    "acc": 100,
+    "pp": 35,
+    "effect": "先制 +1"
+  },
+  {
+    "id": "X02",
+    "name": "疾风步",
+    "type": "巽",
+    "category": "变化",
+    "power": 0,
+    "acc": 100,
+    "pp": 20,
+    "effect": "自身速度 +2"
+  },
+  {
+    "id": "X03",
+    "name": "旋风",
+    "type": "巽",
+    "category": "术法",
+    "power": 65,
+    "acc": 95,
+    "pp": 20,
+    "effect": "20% 使目标畏缩"
+  },
+  {
+    "id": "X04",
+    "name": "天风卷",
+    "type": "巽",
+    "category": "术法",
+    "power": 90,
+    "acc": 85,
+    "pp": 8,
+    "effect": "无"
+  },
+  {
+    "id": "G01",
+    "name": "碎岩击",
+    "type": "艮",
+    "category": "物理",
+    "power": 40,
+    "acc": 100,
+    "pp": 35,
+    "effect": "无"
+  },
+  {
+    "id": "G02",
+    "name": "岩壁",
+    "type": "艮",
+    "category": "变化",
+    "power": 0,
+    "acc": 100,
+    "pp": 20,
+    "effect": "自身防御 +2"
+  },
+  {
+    "id": "G03",
+    "name": "滚石",
+    "type": "艮",
+    "category": "物理",
+    "power": 65,
+    "acc": 90,
+    "pp": 20,
+    "effect": "无"
+  },
+  {
+    "id": "G04",
+    "name": "万仞山",
+    "type": "艮",
+    "category": "物理",
+    "power": 95,
+    "acc": 80,
+    "pp": 5,
+    "effect": "命中后自身速度 -1"
+  },
+  {
+    "id": "N01",
+    "name": "舍身撞",
+    "type": "无",
+    "category": "物理",
+    "power": 60,
+    "acc": 100,
+    "pp": 20,
+    "effect": "自身受到 1/4 反伤"
+  },
+  {
+    "id": "N02",
+    "name": "灵爆",
+    "type": "无",
+    "category": "术法",
+    "power": 50,
+    "acc": 100,
+    "pp": 25,
+    "effect": "无"
+  },
+  {
+    "id": "N03",
+    "name": "缚",
+    "type": "无",
+    "category": "变化",
+    "power": 0,
+    "acc": 85,
+    "pp": 15,
+    "effect": "目标两回合无法行动"
+  },
+  {
+    "id": "N04",
+    "name": "镇",
+    "type": "无",
+    "category": "变化",
+    "power": 0,
+    "acc": 100,
+    "pp": 10,
+    "effect": "清除目标全部增益"
+  },
+  {
+    "id": "N05",
+    "name": "同心",
+    "type": "无",
+    "category": "变化",
+    "power": 0,
+    "acc": 100,
+    "pp": 10,
+    "effect": "回复 25% 体力，驯服度 +5"
+  }
+]

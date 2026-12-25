@@ -1,0 +1,546 @@
+{
+ "version": "v0.6",
+ "input": {
+  "actions": [
+   "up",
+   "down",
+   "left",
+   "right",
+   "a",
+   "b",
+   "menu",
+   "view",
+   "prev",
+   "next",
+   "run",
+   "mute"
+  ],
+  "keyboard": {
+   "up": [
+    "ArrowUp",
+    "w",
+    "W"
+   ],
+   "down": [
+    "ArrowDown",
+    "s",
+    "S"
+   ],
+   "left": [
+    "ArrowLeft",
+    "a",
+    "A"
+   ],
+   "right": [
+    "ArrowRight",
+    "d",
+    "D"
+   ],
+   "a": [
+    "z",
+    "Z",
+    "Enter",
+    " "
+   ],
+   "b": [
+    "x",
+    "X",
+    "Escape",
+    "Backspace"
+   ],
+   "menu": [
+    "r",
+    "R",
+    "Home"
+   ],
+   "view": [
+    "Tab",
+    "Delete"
+   ],
+   "prev": [
+    "q",
+    "Q",
+    "PageUp"
+   ],
+   "next": [
+    "e",
+    "E",
+    "PageDown"
+   ],
+   "run": [
+    "Shift"
+   ],
+   "mute": [
+    "m",
+    "M"
+   ]
+  },
+  "gamepad": {
+   "dpad": {
+    "12": "up",
+    "13": "down",
+    "14": "left",
+    "15": "right"
+   },
+   "leftStick": "axes[0..1] 阈值 0.55",
+   "buttons": {
+    "0": "a",
+    "1": "b",
+    "2": "b",
+    "3": "view",
+    "8": "view",
+    "9": "menu",
+    "5": "prev",
+    "7": "prev",
+    "4": "next",
+    "6": "next"
+   }
+  },
+  "mouse": {
+   "click": "a",
+   "clickBlank": "b",
+   "clickMap": "自动寻路到该格",
+   "clickObject": "走到最近可站格并自动确认",
+   "wheelUp": "prev",
+   "wheelDown": "next",
+   "hover": "选中",
+   "hudButton": "menu"
+  },
+  "touch": {
+   "tap": "a",
+   "tapBlank": "b",
+   "dpad": "左下虚拟方向盘",
+   "ab": "右下 A/B",
+   "hudButton": "menu"
+  }
+ },
+ "menu": {
+  "style": "fullWindow",
+  "levels": [
+   "page"
+  ],
+  "tabs": [
+   "符箓组",
+   "妖兽录",
+   "背包",
+   "学生卡",
+   "存档设置"
+  ],
+  "slotCount": 6,
+  "bagCats": [
+   "丹药",
+   "符箓",
+   "心法",
+   "法宝"
+  ],
+  "open": "菜单键唤出即进入上次的页面；Q/E 换页；方向键只动光标；背包页 Q/E 换分类",
+  "close": "X / Esc / Backspace 直接关窗",
+  "grid": {
+   "slots": [
+    3,
+    2
+   ],
+   "note": "符箓组 3 列 2 行，←→ 也走光标"
+  }
+ },
+ "itemCat": {
+  "灵砂": "丹药",
+  "灵膏": "丹药",
+  "醒神香": "丹药",
+  "解麻针": "丹药",
+  "火浣布": "丹药",
+  "归元丹": "丹药",
+  "素符": "符箓",
+  "赤符": "符箓",
+  "玄符": "符箓",
+  "天篆符": "符箓",
+  "残符": "符箓",
+  "鉴定手册": "心法",
+  "碎符残页": "心法",
+  "八象歌": "心法",
+  "青穗印": "法宝",
+  "炉心印": "法宝",
+  "界桩令": "法宝",
+  "符匣扩容件": "法宝",
+  "护腕·青穗": "法宝"
+ },
+ "settings": {
+  "textSpeed": [
+   "慢",
+   "普通",
+   "快"
+  ],
+  "anim": true,
+  "sfx": true,
+  "bgm": true
+ },
+ "saveKeys": {
+  "save": "iauu_save_v3",
+  "settings": "iauu_set_v1"
+ },
+ "map": {
+  "bagUnlock": "home2 床边书包",
+  "bagUnlockFlag": "hasBag",
+  "bagGate": "没背书包从家门出门会被母亲拦下"
+ },
+ "furniture": {
+  "rule": "地面层铺装 + 家具层实体；通行由家具外形决定",
+  "items": [
+   {
+    "id": "bed1",
+    "size": [
+     1,
+     2
+    ],
+    "solid": true
+   },
+   {
+    "id": "bed2",
+    "size": [
+     2,
+     2
+    ],
+    "solid": true
+   },
+   {
+    "id": "desk2",
+    "size": [
+     2,
+     1
+    ],
+    "solid": true
+   },
+   {
+    "id": "desk1",
+    "size": [
+     1,
+     1
+    ],
+    "solid": true
+   },
+   {
+    "id": "chair",
+    "size": [
+     1,
+     1
+    ],
+    "solid": false
+   },
+   {
+    "id": "podium",
+    "size": [
+     2,
+     1
+    ],
+    "solid": true
+   },
+   {
+    "id": "shelf",
+    "size": [
+     1,
+     2
+    ],
+    "solid": true
+   },
+   {
+    "id": "altar",
+    "size": [
+     2,
+     1
+    ],
+    "solid": true
+   },
+   {
+    "id": "counter",
+    "size": "可指定宽",
+    "solid": true
+   },
+   {
+    "id": "stove",
+    "size": [
+     2,
+     2
+    ],
+    "solid": true
+   },
+   {
+    "id": "anvil",
+    "size": [
+     1,
+     1
+    ],
+    "solid": true
+   },
+   {
+    "id": "crate",
+    "size": [
+     1,
+     1
+    ],
+    "solid": true
+   },
+   {
+    "id": "rug",
+    "size": "可指定",
+    "solid": false
+   },
+   {
+    "id": "pot",
+    "size": [
+     1,
+     1
+    ],
+    "solid": true
+   },
+   {
+    "id": "device",
+    "size": [
+     1,
+     1
+    ],
+    "solid": true
+   }
+  ]
+ },
+ "actor": {
+  "size": [
+   16,
+   24
+  ],
+  "dirs": [
+   "up",
+   "down",
+   "left",
+   "right"
+  ],
+  "frames": 2,
+  "outline": true,
+  "note": "正面双眼/背面整片后发/侧面单眼"
+ },
+ "beastShape": {
+  "乾": "quad",
+  "兑": "biped",
+  "坎": "fish",
+  "离": "quad",
+  "坤": "serpent",
+  "震": "quad",
+  "巽": "bird",
+  "艮": "blob"
+ },
+ "battle": {
+  "layers": [
+   "sky/mountain/ground",
+   "room wall/floor"
+  ],
+  "foeBox": [
+   8,
+   6,
+   110,
+   26
+  ],
+  "foeAt": [
+   172,
+   58
+  ],
+  "selfAt": [
+   62,
+   112
+  ],
+  "selfBox": [
+   120,
+   62,
+   114,
+   36
+  ],
+  "dialogY": 117,
+  "menuGrid": [
+   2,
+   2
+  ],
+  "moveRows": 4,
+  "introFrames": 12,
+  "menu": {
+   "layout": "cross",
+   "arms": {
+    "up": "招式",
+    "left": "换兽",
+    "right": "背包",
+    "down": "逃走"
+   },
+   "confirm": "a",
+   "cells": {
+    "招式": [
+     98,
+     118,
+     48,
+     14
+    ],
+    "换兽": [
+     50,
+     131,
+     48,
+     14
+    ],
+    "背包": [
+     142,
+     131,
+     48,
+     14
+    ],
+    "逃走": [
+     98,
+     144,
+     48,
+     14
+    ]
+   }
+  },
+  "moves": {
+   "layout": "cross",
+   "arms": {
+    "up": 0,
+    "right": 1,
+    "down": 2,
+    "left": 3
+   },
+   "center": "PP",
+   "panel": [
+    2,
+    98,
+    236,
+    62
+   ],
+   "cellH": 20,
+   "cells": {
+    "up": [
+     62,
+     99,
+     64,
+     20
+    ],
+    "right": [
+     128,
+     119,
+     50,
+     20
+    ],
+    "down": [
+     62,
+     139,
+     64,
+     20
+    ],
+    "left": [
+     2,
+     119,
+     58,
+     20
+    ]
+   },
+   "stats": [
+    180,
+    99,
+    58,
+    60
+   ],
+   "nameFont": "bold 12px",
+   "nameMax": 4
+  },
+  "panel": [
+   2,
+   100,
+   236,
+   58
+  ],
+  "own": {
+   "beast": [
+    62,
+    98
+   ],
+   "hpBox": [
+    120,
+    60,
+    114,
+    36
+   ]
+  }
+ },
+ "encounterSpot": {
+  "map": "town",
+  "rect": [
+   9,
+   13,
+   3,
+   3
+  ],
+  "tile": "G",
+  "table": [
+   [
+    "藤尾兔",
+    2,
+    4
+   ],
+   [
+    "沙行蜥",
+    2,
+    4
+   ],
+   [
+    "飘羽雀",
+    3,
+    4
+   ],
+   [
+    "砾壳蟹",
+    3,
+    4
+   ]
+  ],
+  "rate": 0.13
+ },
+ "autoWalk": {
+  "algo": "4 向 BFS 最短路",
+  "speed": "与键盘同速（疾行减半）",
+  "cancel": [
+   "方向键",
+   "遇敌",
+   "对话",
+   "切图"
+  ],
+  "objectClick": "走到最近可站格后 faceTo + interact"
+ },
+ "stairs": {
+  "land": "落在楼梯格本身",
+  "face": "背离楼梯",
+  "reuse": "站在楼梯格按回去的方向可再次使用"
+ },
+ "cardLayout": {
+  "avatar": [
+   8,
+   18,
+   34,
+   38
+  ],
+  "leftCol": 52,
+  "rightCol": 164,
+  "badges": {
+   "x": 30,
+   "y": 74,
+   "step": 19,
+   "size": 17
+  }
+ },
+ "render": {
+  "logical": [
+   240,
+   160
+  ],
+  "canvas": [
+   480,
+   320
+  ],
+  "px": 2,
+  "cssZoom": "整数倍 1/2/3，按窗口宽高自动挑选",
+  "note": "内部坐标不变，画布 2 倍超采样后再整数倍贴屏"
+ }
+}
