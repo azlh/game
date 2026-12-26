@@ -5569,9 +5569,11 @@ if (typeof document !== "undefined") (function () {
     id: "ludo", name: "飞行棋", desc: "15×15 方盘 · 待定区起飞 · 白圈到家",
     help: "<p>每方 4 架 ✈ 停在自己的<b>大本营</b>。点棋盘中央的 🎲 投掷：掷到 <b>5 或 6</b> 才能把一架飞机挪进己方内侧的<b>待定区</b>（四格白格，其中一格画着箭头）；待定区里的飞机，下次掷几点就<b>沿航线前进几格</b>——第一格就是<b>箭头所指的那一格</b>（掷 4 就走 4 格，而不是卡在出口）。</p>" +
       "<p>起飞后沿外圈<b>顺时针</b>绕行（外圈 52 个四色格严格按<b>蓝 → 绿 → 橙 → 黄</b>轮排），绕回自己的入口时转进同色的<b>归航道</b>，一路飞向中央；<b>踩到贴中央的白圈格就即刻到家</b>，那架飞机的 ✈ 变成 👑 回到大本营。必须刚好走到白圈，多一步都不行。</p>" +
-      "<p><b>梯形大飞格</b>：四个内拐角不是独立格子——那一格被<b>斜线对半切开</b>，两个半格分别并进<b>前后两格</b>，于是拐角连同前后两格共 12 格都多出一个尖角、成了<b>梯形</b>，这些梯形就是大飞格。飞机落在梯形上，就沿格里那道白箭头<b>飞到前方最近的同色格</b>（一般跳 4 格；中间隔着拐角时跳 5 格，正好跨过拐角）。内场还有四条淡色的<b>大飞航线</b>，把四个内拐角连成一圈：上面橙箭头向右、右面黄箭头向下、下面蓝箭头向左、左面绿箭头向上，箭头一律指着<b>顺时针</b>。</p>" +
-      "<p><b>炸机</b>：飞跳时航线上（含落点）只要有飞机，<b>不论哪一方一律炸回大本营</b>；平时落在棋盘格上，那一格<b>只有一架</b>对方的飞机也把它炸回大本营——叠了<b>两架以上就撞不掉</b>。</p>" +
-      "<p>掷出 6 可以再掷一次。右侧每方都可以在<b>玩家 / 电脑 / 空白</b>之间切换，<b>至少留两方参战</b>即可开局；「到家即胜」可设 1 架或 4 架：先让够数的飞机到家的一方获胜。</p>",
+      "<p><b>同色前飞</b>：飞机正好停到<b>自己颜色</b>的格子上，就再<b>往前飞 4 格</b>——一次走子里只吃一次。</p>" +
+      "<p><b>大飞航线</b>：四个内拐角之间那条内场跑道，每条航线两头的格子里印着<b>同色箭头牌</b>，其中<b>属于自己颜色的那一格</b>（正好在拐角后面）就是这条航线的<b>起始格</b>。只有<b>同色的一方</b>踩上去才算数——黄的飞机落在黄色航线的起始格，才能<b>沿箭头飞到对面那个同色格</b>（+12 格，横穿内场一个象限，上=橙向右、右=黄向下、下=蓝向左、左=绿向上；落到别人颜色的起始格什么也不发生）。结算顺序是：<b>先飞航线，再到降落格吃同色 +4</b>；反过来，如果这一手在抵达起始格之前已经吃过同色 +4，那就<b>只降落到降落格</b>，不再加飞。</p>" +
+      "<p><b>拐角</b>：四个内拐角<b>根本不是格子</b>——整个拐弯只有<b>两格</b>：那一格被<b>斜线对半切开</b>，两个半格分别并进<b>前格和后格</b>，于是这两格各多出一个尖角、长成<b>梯形</b>，两格沿斜线严丝合缝拼在一起；斜线两侧颜色各随它并进的那一格。飞机就是这么斜着拐过去的。</p>" +
+      "<p><b>炸机</b>：<b>同色棋子叠在一格互不伤害</b>；落到别方飞机的格子上，那一格<b>只有一架</b>就把它炸回大本营，叠了<b>两架以上撞不掉</b>；同色前飞航线经过的格子上停着别方飞机，也直接炸回大本营。</p>" +
+      "<p>每走完一手，盘上会留下<b>上一手的轨迹</b>（起点空心圈、中途落脚点、终点大圈，虚线相连；电脑走子也一样），下一步走完自动换成新的。掷出 6 可以再掷一次。右侧每方都可以在<b>玩家 / 电脑 / 空白</b>之间切换，<b>至少留两方参战</b>即可开局；「到家即胜」可设 1 架或 4 架：先让够数的飞机到家的一方获胜。</p>",
     build: function () {
       var S = 36, W = 15, H = 15;
       var ORDER = ["y", "b", "g", "o"];                 /* 顺时针出手：黄 → 蓝 → 绿 → 橙 */
@@ -5584,37 +5586,32 @@ if (typeof document !== "undefined") (function () {
       /* 外圈四色严格轮排：蓝 → 绿 → 橙 → 黄（与参考盘一致） */
       var CYCLE = ["b", "g", "o", "y"];
 
-      /* ---- 外圈 56 格（顺时针绕着四个大本营走一圈） ---- */
+      /* ---- 外圈 52 格（顺时针绕着四个大本营走一圈）----
+         四个内拐角**不是格子**：整个拐弯只有两格，拐角那一格被斜线对半切开、
+         两半分别并进前后两格（画盘时拼成两个梯形），所以外圈只有 52 格。 ---- */
       var RING = [];
+      var CORNERS = [[4, 4], [10, 4], [10, 10], [4, 10]];  /* 只用来画斜线，不占格位 */
+      var IS_CORNER = { "4,4": 1, "10,4": 1, "10,10": 1, "4,10": 1 };
       (function () {
         var i;
         for (i = 10; i >= 4; i--) RING.push([0, i]);     /* 左边 7 格，向上 */
-        for (i = 1; i <= 4; i++) RING.push([i, 4]);      /* 左上拐角，向右 */
-        for (i = 3; i >= 0; i--) RING.push([4, i]);      /* 左上拐角，向上 */
+        for (i = 1; i <= 3; i++) RING.push([i, 4]);      /* 左上拐角前，向右（拐角那格不画） */
+        for (i = 3; i >= 0; i--) RING.push([4, i]);      /* 左上拐角后，向上 */
         for (i = 5; i <= 10; i++) RING.push([i, 0]);     /* 上边 6 格，向右 */
-        for (i = 1; i <= 4; i++) RING.push([10, i]);     /* 右上拐角，向下 */
-        for (i = 11; i <= 14; i++) RING.push([i, 4]);    /* 右上拐角，向右 */
+        for (i = 1; i <= 3; i++) RING.push([10, i]);     /* 右上拐角前，向下 */
+        for (i = 11; i <= 14; i++) RING.push([i, 4]);    /* 右上拐角后，向右 */
         for (i = 5; i <= 10; i++) RING.push([14, i]);    /* 右边 6 格，向下 */
-        for (i = 13; i >= 10; i--) RING.push([i, 10]);   /* 右下拐角，向左 */
-        for (i = 11; i <= 14; i++) RING.push([10, i]);   /* 右下拐角，向下 */
+        for (i = 13; i >= 11; i--) RING.push([i, 10]);   /* 右下拐角前，向左 */
+        for (i = 11; i <= 14; i++) RING.push([10, i]);   /* 右下拐角后，向下 */
         for (i = 9; i >= 4; i--) RING.push([i, 14]);     /* 下边 6 格，向左 */
-        for (i = 13; i >= 10; i--) RING.push([4, i]);    /* 左下拐角，向上 */
-        for (i = 3; i >= 1; i--) RING.push([i, 10]);     /* 左下拐角，向左 */
+        for (i = 13; i >= 11; i--) RING.push([4, i]);    /* 左下拐角前，向上 */
+        for (i = 3; i >= 1; i--) RING.push([i, 10]);     /* 左下拐角后，向左 */
       })();
-      var RINGLEN = RING.length;                         /* 56：52 个四色格 + 4 个内拐角大格 */
-      /* 四个内拐角（参考盘上是空的斜线大格）：只画斜线双色 + 箭头，不占四色循环位，
-         所以整盘颜色不会因为拐角多一格而错位 */
-      var IS_CORNER = { "4,4": 1, "10,4": 1, "10,10": 1, "4,10": 1 };
-      var COLOROF = [];                                  /* 每格的颜色键；拐角为 null */
-      (function () {
-        var ci = 0;
-        RING.forEach(function (c) {
-          if (IS_CORNER[c[0] + "," + c[1]]) { COLOROF.push(null); return; }
-          COLOROF.push(CYCLE[ci++ % 4]);
-        });
-      })();
+      var RINGLEN = RING.length;                         /* 52 格，全是四色格 */
+      var COLOROF = [];                                  /* 每格的颜色键：蓝→绿→橙→黄 一路轮排 */
+      RING.forEach(function (c, i) { COLOROF.push(CYCLE[i % 4]); });
 
-      var START = { y: 6, b: 20, g: 34, o: 48 };         /* 起飞格＝待定区箭头所指那格 */
+      var START = { y: 6, b: 19, g: 32, o: 45 };         /* 起飞格＝待定区箭头所指那格 */
       var LANE = {                                       /* 归航道：末端那格是白圈 */
         y: [[1, 7], [2, 7], [3, 7], [4, 7], [5, 7], [6, 7]],
         b: [[7, 1], [7, 2], [7, 3], [7, 4], [7, 5], [7, 6]],
@@ -5695,15 +5692,15 @@ if (typeof document !== "undefined") (function () {
         });
       }
 
-      /* 拐角不是独立格子：那一格被斜线对半切开，两半分别并进**前后两格**，
-         于是拐角 + 前后两格共 12 格都成了带尖角的「梯形」，也就是大飞格。
-         落上去就沿箭头飞到前方最近的同色格（跨过拐角时正好多走一格）。 */
+      /* 拐角不是格子：整个拐弯只有**两格**——拐角那一格被斜线对半切开，两半分别并进
+         **前格和后格**，于是这两格各多出一个尖角、长成梯形（斜线两侧颜色各随它并进的那一格）。
+         这里给每个拐角的两个邻格算出合并后的五边形，并画一道拐弯白箭头。 */
       var MERGE_POLY = {}, FLY_ARROWS = [];
       (function () {
         var CEDGE = { "-1,0": 3, "1,0": 1, "0,-1": 0, "0,1": 2 };  /* 拐角朝邻居那条边：0上 1右 2下 3左 */
         var NEDGE = { "-1,0": 1, "1,0": 3, "0,-1": 2, "0,1": 0 };  /* 邻居朝拐角那条边 */
         var SIDE_C = [[0, 1], [1, 2], [3, 2], [0, 3]];             /* 边 → 两个角（TL,TR,BR,BL = 0,1,2,3） */
-        var INS = .9;
+        var INS = 0;                                              /* 不内缩：两个梯形的斜边严丝合缝贴上 */
         function cellPts(c) {
           var bx = px(c[0]) + INS, by = px(c[1]) + INS, a = S - INS * 2;
           return [[bx, by], [bx + a, by], [bx + a, by + a], [bx, by + a]];
@@ -5738,12 +5735,24 @@ if (typeof document !== "undefined") (function () {
             fill: "rgba(255,255,255,.95)", stroke: "rgba(60,50,30,.16)", "stroke-width": .6 }));
           return g;
         }
-        RING.forEach(function (c, i) {
-          if (COLOROF[i] !== null) return;
-          var pv = RING[(i - 1 + RINGLEN) % RINGLEN], nx = RING[(i + 1) % RINGLEN];
+        var RIDX = {};
+        RING.forEach(function (c, i) { RIDX[c.join(",")] = i; });
+        CORNERS.forEach(function (c) {
+          /* 拐角的两个邻格：外圈里与它上下左右相接的那两格（拐角本身不在 RING 里） */
+          var nb = [];
+          [[-1, 0], [1, 0], [0, -1], [0, 1]].forEach(function (d) {
+            var n = [c[0] + d[0], c[1] + d[1]];
+            if (RIDX[n.join(",")] !== undefined) nb.push(n);
+          });
+          if (nb.length !== 2) return;
+          /* 按外圈顺序分出「前格」「后格」 */
+          var i0 = RIDX[nb[0].join(",")], i1 = RIDX[nb[1].join(",")];
+          var pv = ((i0 + 1) % RINGLEN === i1) ? nb[0] : nb[1];
+          var nx = (pv === nb[0]) ? nb[1] : nb[0];
           var d1 = (pv[0] - c[0]) + "," + (pv[1] - c[1]);
           var d2 = (nx[0] - c[0]) + "," + (nx[1] - c[1]);
           var e1 = SIDE_C[CEDGE[d1]], e2 = SIDE_C[CEDGE[d2]];
+          if (!e1 || !e2) return;
           var sh = (e2.indexOf(e1[0]) >= 0) ? e1[0] : e1[1];
           var op = [2, 3, 0, 1][sh];                    /* 斜线：共用角 → 对角（TL↔BR、TR↔BL） */
           var C = cellPts(c), apex = C[op];
@@ -5789,37 +5798,25 @@ if (typeof document !== "undefined") (function () {
       })();
 
       /* 内场四条「大飞航线」：把四个内拐角两两接起来，围成一条顺时针的方形跑道。
-         淡色横条斜穿内场，每条被归航道从中间断开，两个半条各印一枚同色箭头
-         （上=橙自左向右、右=黄自上而下、下=蓝自右向左、左=绿自下而上），
-         箭头一律指顺时针，和飞机绕行的方向一致。 */
+         每条航线是 5 个和内圈、外圈**同样大小**的淡色格子（不是窄条），
+         两头正好贴住航线的**起始格**和**降落格**（拐角后面那一格），因此飞机是从一端的梯形格
+         笔直飞过这 5 格到达对角那一格；中间那格被归航道压住，另外两格各印一枚同色箭头牌：
+         上=橙自左向右、右=黄自上而下、下=蓝自右向左、左=绿自下而上，箭头一律指顺时针。 */
       (function () {
         var COR = [
-          { a: [4, 4], b: [10, 4], d: [1, 0], c: "o" },
-          { a: [10, 4], b: [10, 10], d: [0, 1], c: "y" },
-          { a: [10, 10], b: [4, 10], d: [-1, 0], c: "b" },
-          { a: [4, 10], b: [4, 4], d: [0, -1], c: "g" }
+          { at: [5, 3], d: [1, 0], c: "o" },
+          { at: [11, 5], d: [0, 1], c: "y" },
+          { at: [9, 11], d: [-1, 0], c: "b" },
+          { at: [3, 9], d: [0, -1], c: "g" }
         ];
-        var TH = S * .66, BW = S * .5;
+        var BW = S * .5;
         COR.forEach(function (k) {
-          var horiz = k.d[0] !== 0;
-          var lo = horiz ? Math.min(k.a[0], k.b[0]) : Math.min(k.a[1], k.b[1]);
-          var hi = horiz ? Math.max(k.a[0], k.b[0]) : Math.max(k.a[1], k.b[1]);
-          /* 起止都顶到拐角格的内边 */
-          var from = px(lo) + S, to = px(hi), len = to - from;
-          var midc = horiz ? px(k.a[1]) + S / 2 : px(k.a[0]) + S / 2;
-          var bx = horiz ? from : midc - TH / 2, by = horiz ? midc - TH / 2 : from;
-          /* 底下垫一层淡影，淡色条在奶油底上才看得出是「跑道」 */
-          svg.appendChild(el("rect", {
-            x: bx, y: by + 1.3, width: horiz ? len : TH, height: horiz ? TH : len, rx: TH * .45,
-            fill: "rgba(186,166,112,.30)"
-          }));
-          svg.appendChild(el("rect", {
-            x: bx, y: by, width: horiz ? len : TH, height: horiz ? TH : len, rx: TH * .45,
-            fill: "rgba(255,250,216,.99)", stroke: "rgba(200,182,132,.85)", "stroke-width": 1
-          }));
-          var col = SIDE[k.c];
-          [.25, .75].forEach(function (f) {
-            var t = from + len * f, cx = horiz ? t : midc, cy = horiz ? midc : t;
+          var i, c, cx, cy, col = SIDE[k.c];
+          for (i = 0; i < 5; i++) {
+            c = [k.at[0] + k.d[0] * i, k.at[1] + k.d[1] * i];
+            svg.appendChild(tile(c, "rgba(255,250,216,.99)", "rgba(196,178,124,.85)"));
+            if (i !== 1 && i !== 3) continue;
+            cx = px(c[0]) + S / 2; cy = px(c[1]) + S / 2;
             svg.appendChild(el("rect", {
               x: cx - BW / 2, y: cy - BW / 2, width: BW, height: BW, rx: 2.4,
               fill: col.fill, stroke: col.deep, "stroke-width": .8, "stroke-opacity": .35
@@ -5832,7 +5829,7 @@ if (typeof document !== "undefined") (function () {
               fill: "none", stroke: "rgba(255,255,255,.92)", "stroke-width": 2.2,
               "stroke-linecap": "round", "stroke-linejoin": "round"
             }));
-          });
+          }
         });
       })();
 
@@ -5945,10 +5942,54 @@ if (typeof document !== "undefined") (function () {
       function homeCount(s) {
         return st[s].filter(function (k) { return k >= LEN[s]; }).length;
       }
+      /* ---- 上一手轨迹：起点 → 各落脚点虚线连起来，末端套大圈（跟中国跳棋一个说法） ---- */
+      var lastTrace = null, gTrace = null;
+      function cellC(c) { return { x: S * c[0] + S / 2, y: S * c[1] + S / 2 }; }
+      function traceOf(s, from, m) {
+        var pts = [], i, p, end = (m.why === "home") ? LEN[s] - 1 : m.to;
+        if (from <= -3) p = STRIP[s].cells[-3 - from], p && pts.push(cellC(p));
+        else if (from === -1) pts.push(slotPos(s, m.idx));
+        for (i = (from >= 0 ? from : 0); i <= m.via; i++) { p = PATH[s][i]; if (p) pts.push(cellC(p)); }
+        if (m.hop4 >= 0 && (m.hopF < 0 || m.hop4 < m.hopF) && PATH[s][m.hop4 + 4]) pts.push(cellC(PATH[s][m.hop4 + 4]));
+        if (m.hopF >= 0 && PATH[s][m.hopF + ROUTE[m.hopF]]) pts.push(cellC(PATH[s][m.hopF + ROUTE[m.hopF]]));
+        if (m.hopF >= 0 && m.hop4 > m.hopF && PATH[s][m.hop4 + 4]) pts.push(cellC(PATH[s][m.hop4 + 4]));
+        if (PATH[s][end]) pts.push(cellC(PATH[s][end]));
+        /* 去掉相邻重复点，避免零长度的虚线小疙瘩 */
+        var out = [];
+        pts.forEach(function (q) {
+          var p0 = out[out.length - 1];
+          if (!p0 || Math.abs(p0.x - q.x) > .5 || Math.abs(p0.y - q.y) > .5) out.push(q);
+        });
+        return { s: s, pts: out };
+      }
+      function drawTrace() {
+        if (!gTrace) { gTrace = el("g", {}); svg.appendChild(gTrace); }
+        while (gTrace.firstChild) gTrace.removeChild(gTrace.firstChild);
+        if (!lastTrace || lastTrace.pts.length < 2) return;
+        var col = SIDE[lastTrace.s].deep, line = lastTrace.pts.map(function (p) {
+          return p.x.toFixed(2) + "," + p.y.toFixed(2);
+        }).join(" ");
+        gTrace.appendChild(el("polyline", { points: line, fill: "none", stroke: "rgba(255,255,255,.72)",
+          "stroke-width": 4.4, "stroke-linecap": "round", "stroke-linejoin": "round" }));
+        gTrace.appendChild(el("polyline", { points: line, fill: "none", stroke: col, "stroke-width": 2.2,
+          "stroke-linecap": "round", "stroke-linejoin": "round", opacity: .9, "stroke-dasharray": "6 4.6" }));
+        var s0 = lastTrace.pts[0], s1 = lastTrace.pts[lastTrace.pts.length - 1], i, q;
+        gTrace.appendChild(el("circle", { cx: s0.x, cy: s0.y, r: 6.2, fill: "none",
+          stroke: "rgba(255,255,255,.85)", "stroke-width": 3.2 }));
+        gTrace.appendChild(el("circle", { cx: s0.x, cy: s0.y, r: 6.2, fill: "none", stroke: col, "stroke-width": 1.6 }));
+        for (i = 1; i < lastTrace.pts.length - 1; i++) {
+          q = lastTrace.pts[i];
+          gTrace.appendChild(el("circle", { cx: q.x, cy: q.y, r: 2.4, fill: col,
+            stroke: "rgba(255,255,255,.9)", "stroke-width": 1 }));
+        }
+        gTrace.appendChild(el("circle", { cx: s1.x, cy: s1.y, r: 9.4, fill: "rgba(255,255,255,.18)",
+          stroke: "rgba(255,255,255,.9)", "stroke-width": 3 }));
+        gTrace.appendChild(el("circle", { cx: s1.x, cy: s1.y, r: 9.4, fill: "none", stroke: col, "stroke-width": 1.7 }));
+      }
       function copySt(o) { var r = {}; ORDER.forEach(function (s) { r[s] = o[s].slice(); }); return r; }
       var hist = BG.hist(
         function () { return { st: copySt(st), turn: turn, phase: phase, dv: dv, over: over, movers: movers.slice(), mvN: mvN, ln: BG.logCount() }; },
-        function (s) { st = s.st; turn = s.turn; phase = s.phase; dv = s.dv; over = s.over; movers = s.movers; mvN = s.mvN; face(dv); BG.logTrim(s.ln); render(); }
+        function (s) { st = s.st; turn = s.turn; phase = s.phase; dv = s.dv; over = s.over; movers = s.movers; mvN = s.mvN; lastTrace = null; face(dv); BG.logTrim(s.ln); render(); }
       );
       function reset() {
         st = {};
@@ -5961,7 +6002,7 @@ if (typeof document !== "undefined") (function () {
         var act0 = activeSeats();
         turn = act0.length ? act0[0] : ORDER[0]; phase = "roll"; dv = 0; over = false; movers = [];
         face(0); dice.classList.remove("roll");
-        hist.clear(); mvN = 0; fsel = null;
+        hist.clear(); mvN = 0; fsel = null; lastTrace = null;
         render();
         BG.log("新局开始：黄方先行（" + need + " 架到家即胜），点中央的 🎲 投掷");
         BG.touch();
@@ -5975,17 +6016,7 @@ if (typeof document !== "undefined") (function () {
         }
         return -1;
       }
-      /* ---- 梯形大飞格 + 撞子 ---- */
-      /* 大飞格：拐角（两半并进前后两格后剩下的斜线处）与跟它合并的前后两格 */
-      var FLYCELL = {};
-      (function () {
-        RING.forEach(function (c, i) {
-          if (COLOROF[i] !== null) return;
-          FLYCELL[c.join(",")] = 1;
-          FLYCELL[RING[(i - 1 + RINGLEN) % RINGLEN].join(",")] = 1;
-          FLYCELL[RING[(i + 1) % RINGLEN].join(",")] = 1;
-        });
-      })();
+      /* ---- 同色前飞 + 大飞航线 + 撞子 ---- */
       function colorAt(s, t) {
         if (t < 0 || t >= LEN[s] || t >= RINGLEN - 2) return null;   /* 归航道没有色 */
         return COLOROF[(START[s] + t) % RINGLEN];
@@ -5996,38 +6027,39 @@ if (typeof document !== "undefined") (function () {
         var c = PATH[s][k];
         return c ? c.join(",") : null;
       }
-      function isFly(s, t) {
-        var c = PATH[s][t];
-        return !!(c && FLYCELL[c.join(",")]);
-      }
-      /* 大飞落点：前方最近的同色格（中间隔着拐角时正好多走一格，跨过拐角） */
-      function flyTo(s, t) {
-        var col = colorAt(s, t);
-        if (col === null) col = colorAt(s, t - 1);          /* 站在斜线上：按进来的那半取色 */
-        if (col === null) return -1;
-        for (var j = t + 1; j <= LEN[s] - 1; j++) {
-          if (j >= RINGLEN - 2) return -1;                  /* 进归航道就别飞了 */
-          if (colorAt(s, j) === col) return j;
-        }
-        return -1;
-      }
-      /* 落在某格：先看是不是梯形大飞格；via 记下这次落地/起飞后真正开始走的那一格 */
+      /* 大飞航线的「起始格」：每条航线上**属于自己颜色**的那一格（拐角后面那一格，
+         格里有同色箭头牌）。四方走一圈，这一格都落在航线第 17 格（0 基），
+         踩上去就沿航线飞到对面同色的「降落格」——正好 +12 格，横穿内场一个象限。
+         别的颜色的航线起始格踩上去什么也不发生：**只有同色的一方才能飞**。 */
+      var ROUTE = { 17: 12 };
+      /* 落点结算：① 踩到自己颜色的航线起始格 → 沿航线大飞；② 落在自己颜色的格 → 再往前飞 4 格。
+         两条每次走子各只吃一次：先飞航线，落到降落格还能再吃一次同色 +4；
+         反过来先吃过同色 +4 再到起始格，就只降落到降落格，不再加飞。 */
       function land(s, t, why) {
-        if (t >= 0 && t < LEN[s] - 1 && isFly(s, t)) {
-          var ft = flyTo(s, t);
-          if (ft > t) return { to: ft, why: ft === LEN[s] - 1 ? "home" : "fly", via: t };
+        var ln = LEN[s], cur = t, used4 = false, usedF = false, guard = 0, hopF = -1, hop4 = -1;
+        while (guard++ < 4) {
+          if (!usedF && cur >= 0 && cur < ln - 1 && ROUTE[cur] && colorAt(s, cur) === s &&
+              cur + ROUTE[cur] <= ln - 2) {
+            hopF = cur; cur += ROUTE[cur]; usedF = true; continue;
+          }
+          if (!used4 && cur >= 0 && cur < ln - 1 && colorAt(s, cur) === s && cur + 4 <= ln - 1) {
+            hop4 = cur; cur += 4; used4 = true; continue;
+          }
+          break;
         }
-        return { to: t, why: t === LEN[s] - 1 ? "home" : why, via: t };
+        return { to: cur, why: cur === ln - 1 ? "home" : why, via: t, hopF: hopF, hop4: hop4 };
       }
       function bombHome(s2, i) {
         st[s2][i] = -1;
         BG.log("💥 " + SIDE[s2].name + " 一架被炸回大本营");
       }
-      /* 飞跳航线上（不含起点、含落点）任何一方的飞机，一律炸回大本营 */
+      /* 同色前飞时经过的格子（不含起点、含落点）上只要停着**别方**的飞机，一律炸回大本营；
+         自己同色的棋子叠在一起不会被炸。 */
       function bombRoute(s2, from, to) {
         var keys = {}, t, kk;
         for (t = from + 1; t <= to; t++) { kk = cellKey(s2, t); if (kk) keys[kk] = 1; }
         ORDER.forEach(function (s3) {
+          if (s3 === s2) return;
           st[s3].forEach(function (k, i) {
             if (k === -2) return;
             var ck = cellKey(s3, k);
@@ -6035,7 +6067,7 @@ if (typeof document !== "undefined") (function () {
           });
         });
       }
-      /* 落地撞子：这一格只有一架敌机 → 炸回大本营；两架以上叠子撞不掉 */
+      /* 落地撞子：这一格只有一架敌机 → 炸回大本营；两架以上叠子撞不掉；自己同色的棋子不受影响 */
       function crashAt(s2, key) {
         if (!key) return;
         var hit = [];
@@ -6061,27 +6093,36 @@ if (typeof document !== "undefined") (function () {
           if (k <= -3) {                                    /* 待定区 → 掷几点就沿航线前进几格（第 1 格＝箭头格） */
             var t0 = d - 1;
             if (t0 > LEN[s] - 1) return;
-            var r0 = land(s, t0, "out");
-            out.push({ idx: idx, to: r0.to, why: r0.why === "fly" ? "outfly" : r0.why, via: t0 });
+            var r0 = land(s, t0, "");
+            out.push({ idx: idx, to: r0.to, why: r0.why, via: t0, hopF: r0.hopF, hop4: r0.hop4 });
             return;
           }
           var t = k + d;
           if (t > LEN[s] - 1) return;                        /* 必须刚好踩到白圈 */
           var r = land(s, t, "");
-          out.push({ idx: idx, to: r.to, why: r.why, via: r.via });
+          out.push({ idx: idx, to: r.to, why: r.why, via: t, hopF: r.hopF, hop4: r.hop4 });
         });
         return out;
       }
       function doMove(m) {
-        var s = turn, from = st[s][m.idx];
-        if (m.why === "in") BG.log(SIDE[s].name + " 一架进入待定区");
-        else if (m.why === "out") BG.log(SIDE[s].name + " 一架从待定区起飞，沿航线前进 " + (m.to + 1) + " 格");
-        else if (m.why === "outfly") BG.log(SIDE[s].name + " 一架从待定区起飞，沿航线前进 " + (m.via + 1) +
-          " 格，落在梯形大飞格，再沿箭头飞到第 " + (m.to + 1) + " 格");
-        else if (m.why === "fly") BG.log(SIDE[s].name + " 一架落在梯形大飞格，沿箭头飞到第 " + (m.to + 1) + " 格");
-        else if (m.why === "home") BG.log(SIDE[s].name + " 一架踩到白圈，到家 👑");
-        /* 飞跳航线上有飞机：不论哪一方，直接炸回大本营 */
-        if (m.via !== undefined && m.to !== m.via) bombRoute(s, m.via, m.to);
+        var s = turn, from = st[s][m.idx], nm = SIDE[s].name, parts = [], h4 = -1;
+        if (m.why === "in") {
+          BG.log(nm + " 一架进入待定区");
+        } else {
+          if (from <= -3) parts.push("从待定区起飞，沿航线前进 " + (m.via + 1) + " 格");
+          else parts.push("前进 " + (m.via - from) + " 格");
+          /* 两条加飞按真实先后记下来：同色 +4 在前、大飞航线在后 */
+          if (m.hop4 >= 0 && (m.hopF < 0 || m.hop4 < m.hopF)) { h4 = m.hop4; parts.push("落到同色格再飞 4 格"); }
+          if (m.hopF >= 0) {
+            parts.push("踩到大飞起始格，沿航线飞到第 " + (m.hopF + ROUTE[m.hopF] + 1) + " 格");
+            if (m.hop4 > m.hopF) { h4 = m.hop4; parts.push("再落到同色格飞 4 格"); }
+          }
+          if (m.why === "home") parts.push("刚好踩到白圈，到家 👑");
+          BG.log(nm + " 一架" + parts.join("，"));
+        }
+        /* 同色前飞经过的格子上有别方的飞机：直接炸回大本营 */
+        if (h4 >= 0) bombRoute(s, h4, h4 + 4);
+        lastTrace = traceOf(s, from, m);
         st[s][m.idx] = (m.why === "home") ? LEN[s] : m.to;
         /* 落在棋盘格上：只有一架敌机就把它炸回去（叠了 2 架以上撞不掉） */
         if (m.why !== "in" && m.why !== "home") crashAt(s, cellKey(s, m.to));
@@ -6175,9 +6216,10 @@ if (typeof document !== "undefined") (function () {
             var m = BG.pick(movers, function (mm) {
               var v = 0;
               if (mm.why === "home") v = 200;
-              else if (mm.why === "fly" || mm.why === "outfly") v = 120 + mm.to * 0.5;
-              else if (mm.why === "out") v = 90;
+              else if (mm.hopF >= 0) v = 130 + mm.to * 0.5;
+              else if (mm.hop4 >= 0) v = 110 + mm.to * 0.5;
               else if (mm.why === "in") v = 80 + Math.random() * 10;
+              else if (mm.idx >= 0 && st[turn][mm.idx] <= -3) v = 90 + mm.to * 0.5;
               else v = mm.to * 0.5;
               return v + Math.random();
             });
@@ -6203,6 +6245,7 @@ if (typeof document !== "undefined") (function () {
           });
         });
         var OFF = [[-1, -1], [1, -1], [-1, 1], [1, 1]];
+        drawTrace();
         ORDER.forEach(function (s) {
           st[s].forEach(function (k, idx) {
             var d = tk[s][idx];
@@ -6305,7 +6348,7 @@ if (typeof document !== "undefined") (function () {
       cur.load = function (d) {
         st = d.st; turn = d.turn; phase = d.phase; dv = d.dv || 0; over = d.over;
         movers = d.movers || []; need = d.need || need; mvN = d.n || 0;
-        hist.clear(); fsel = null;
+        hist.clear(); fsel = null; lastTrace = null;
         face(dv);
         BG.resetLog(); BG.log("已恢复上局");
         render(); maybeAI();

@@ -1,6 +1,6 @@
 ﻿{
   "name": "sanguo-qi",
-  "version": "0.26.1",
+  "version": "0.27.0",
   "private": true,
   "description": "桌游大厅 · 三国棋 + 17 款棋 + 9 款牌类 + 塔罗牌（纯前端单文件）",
   "scripts": {
