@@ -1,8 +1,8 @@
-// 首页：背景插画 + 四个入口（继续游戏 / 开始新轮 / 收藏成就 / 关于游戏）
-import { openSlots } from './slotPicker.js?v=52';
-import { list as achievementList, count as achievementCount } from '../data/achievements.js?v=52';
-import { play } from '../engine/audio.js?v=52';
-import { keymap } from './keymap.js?v=52';
+// 首页：闪动的「按下任意处进入游戏」→ 居中的四入口（重回故事 / 翻开新篇 / 收藏成就 / 关于游戏）
+import { openSlots } from './slotPicker.js?v=55';
+import { list as achievementList, count as achievementCount } from '../data/achievements.js?v=55';
+import { play } from '../engine/audio.js?v=55';
+import { keymap } from './keymap.js?v=55';
 
 export class Home {
   constructor(opts = {}) {
@@ -12,35 +12,49 @@ export class Home {
     this.root = document.getElementById('home');
     this.resumeCb = null;
     this.focusIdx = 0;
+    this.entered = false;      // false = 标题闪动页；true = 选项栏
     this.build();
     this.offKey = keymap.use((a) => this.onAction(a));
+    // 闪动页要「按下任意键/点任意处」都能进，不受键位表限制
+    this.onAnyKey = (e) => {
+      if (this.entered) return;
+      if (this.root.classList.contains('hidden')) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      this.enter();
+    };
+    this.onAnyTap = () => {
+      if (this.entered || this.root.classList.contains('hidden')) return;
+      this.enter();
+    };
+    window.addEventListener('keydown', this.onAnyKey);
+    this.root.addEventListener('pointerdown', this.onAnyTap);
   }
 
   build() {
     this.root.innerHTML =
       '<img class="home-bg" src="assets/home.jpg" alt="" />' +
       '<div class="home-veil"></div>' +
-      '<div class="home-content">' +
-      '  <div class="home-brand">' +
-      '    <img class="home-icon" src="assets/icon.png" alt="" />' +
-      '    <h1>逆转英杰传</h1>' +
-      '    <p class="home-sub">穿越时空 · 拯救英杰</p>' +
-      '  </div>' +
+      '<div class="home-splash" id="homeSplash">' +
+      '  <h1 class="home-title">逆转英杰传</h1>' +
+      '  <p class="home-press" id="homePress">按下任意处进入游戏</p>' +
+      '</div>' +
+      '<div class="home-content hidden" id="homeContent">' +
       '  <nav class="home-menu" id="homeMenu">' +
-      '    <button data-act="resume" class="hidden">回到当前对局</button>' +
-      '    <button data-act="continue">继续游戏</button>' +
-      '    <button data-act="new">开始新轮</button>' +
+      '    <button data-act="continue">重回故事</button>' +
+      '    <button data-act="new">翻开新篇</button>' +
       '    <button data-act="ach">收藏成就<span class="hm-count" id="achCount"></span></button>' +
       '    <button data-act="about">关于游戏</button>' +
       '  </nav>' +
-      '  <div class="home-tip" id="homeTip"></div>' +
       '</div>' +
+      '<div class="home-tip" id="homeTip"></div>' +
       '<div class="home-panel hidden" id="homePanel">' +
       '  <div class="hp-head"><span id="hpTitle"></span><button class="hp-close">×</button></div>' +
       '  <div class="hp-body" id="hpBody"></div>' +
       '</div>';
 
     this.el = {
+      splash: this.root.querySelector('#homeSplash'),
+      content: this.root.querySelector('#homeContent'),
       menu: this.root.querySelector('#homeMenu'),
       panel: this.root.querySelector('#homePanel'),
       title: this.root.querySelector('#hpTitle'),
@@ -60,6 +74,25 @@ export class Home {
     this.refreshCount();
   }
 
+  /** 闪动页 → 选项栏 */
+  enter() {
+    if (this.entered) return;
+    this.entered = true;
+    play('click');
+    this.el.splash.classList.add('hidden');
+    this.el.content.classList.remove('hidden');
+    this.focusIdx = 0;
+    this.mark();
+  }
+
+  /** 退回闪动页（每次从游戏里回到首页都会重新闪一次） */
+  splash() {
+    this.entered = false;
+    this.el.content.classList.add('hidden');
+    this.el.splash.classList.remove('hidden');
+    this.buttons().forEach((b) => b.classList.remove('kb-on'));
+  }
+
   refreshCount() {
     const n = achievementCount();
     this.el.achCount.textContent = n ? ` ${n}/${achievementList().length}` : '';
@@ -69,12 +102,9 @@ export class Home {
     this.resumeCb = opts.onResume || null;
     this.root.classList.remove('hidden');
     this.closePanel();
-    const resumeBtn = this.el.menu.querySelector('[data-act="resume"]');
-    resumeBtn.classList.toggle('hidden', !this.resumeCb);
     this.refreshCount();
     this.el.tip.textContent = '';
-    this.focusIdx = 0;
-    this.mark();
+    this.splash();
   }
 
   // ---------- 键盘 / 手柄 ----------
@@ -88,6 +118,11 @@ export class Home {
 
   onAction(a) {
     if (this.root.classList.contains('hidden')) return false;
+    if (!this.entered) {
+      // 闪动页：任意键都进选项栏
+      this.enter();
+      return true;
+    }
     if (!this.el.panel.classList.contains('hidden')) {
       if (a === 'cancel' || a === 'confirm' || a === 'menu') {
         this.closePanel();
@@ -120,17 +155,18 @@ export class Home {
   }
 
   act(what) {
-    if (what === 'resume') {
-      this.hide();
-      this.resumeCb?.();
-      return;
-    }
     if (what === 'new') {
       this.hide();
       this.onNew?.();
       return;
     }
     if (what === 'continue') {
+      // 有正在进行的对局时，重回故事＝直接回到那一局；否则打开存档格
+      if (this.resumeCb) {
+        this.hide();
+        this.resumeCb();
+        return;
+      }
       openSlots({
         mode: 'load',
         game: this.game,
@@ -187,7 +223,7 @@ export class Home {
         '<p>《逆转英杰传》是一款战棋游戏：在 16×12 的格子上调兵遣将，用兵种相克、地形、天气与八卦技能改写战局。每个时空有它自己的战场与规矩，有的要靠奇袭，有的要靠守城。</p>' +
         '<p>你的初始兵种由开局的五维问答决定——开放是门客、尽责是哨兵、外倾是弓兵、宜人是步兵、神经质是骑兵；两轮凑对了还能撞见隐藏的医者与雅客。</p>' +
         '<div class="about-meta">' +
-        '<span>版本 v12</span><span>操作：空格结束回合 · R 重开 · 双击武将看详情</span>' +
+        '<span>版本 ' + (document.getElementById('verTag')?.textContent || 'v53') + '</span><span>操作：空格结束回合 · R 重开 · 双击武将看详情</span>' +
         '</div>' +
         '<p class="hp-note">存档放在本机 AppData\\Roaming\\NiZhuanYingJieZhuan\\saves，共 4 格。</p>' +
         '</div>'

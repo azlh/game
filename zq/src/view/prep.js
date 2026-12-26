@@ -1,9 +1,9 @@
 // 战斗准备：开始战役 / 出战选人 / 出击位置 / 菜单 / 退却
-import { parseMap } from '../engine/map.js?v=52';
-import { canEnterTerrain } from '../engine/terrain.js?v=52';
-import { deployCells } from '../data/maps.js?v=52';
-import { keymap } from './keymap.js?v=52';
-import { play } from '../engine/audio.js?v=52';
+import { parseMap } from '../engine/map.js?v=55';
+import { canEnterTerrain } from '../engine/terrain.js?v=55';
+import { deployCells } from '../data/maps.js?v=55';
+import { keymap } from './keymap.js?v=55';
+import { play } from '../engine/audio.js?v=55';
 
 const MENU = [
   { id: 'start', label: '开始战役', sub: '出发' },

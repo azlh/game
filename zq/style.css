@@ -21,7 +21,16 @@ html, body {
   background: radial-gradient(1200px 700px at 50% -10%, #23262f 0%, var(--bg) 60%);
   color: var(--text);
   font-family: var(--font);
+  /* 游戏里点到文字不该选中：全局关掉文本选择，输入框单独放开 */
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }
+input, textarea, select, [contenteditable="true"] {
+  -webkit-user-select: text;
+  user-select: text;
+}
+img { -webkit-user-drag: none; user-select: none; }
 
 #app {
   min-height: 100%;
@@ -79,7 +88,18 @@ html, body {
 
 /* 菜单按钮 + 下拉 */
 .menu-wrap { position: relative; }
-.menu-btn { padding: 7px 12px; letter-spacing: 2px; }
+.menu-btn {
+  min-height: 44px;
+  padding: 10px 20px;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  border-color: #4a4f5d;
+  border-radius: 10px;
+  background: #2b2f3a;
+  color: #f2e6c9;
+}
+.menu-btn:hover:not(:disabled) { background: #363b48; border-color: #8a7444; color: #ffe9b0; }
 .menu-pop {
   position: absolute;
   right: 0;
@@ -975,6 +995,26 @@ main {
   min-height: 16px;
 }
 
+/* 十问：「返回上一题」放在对话框内部右上角 */
+.intro-box { position: relative; }
+.intro-back {
+  align-self: flex-end;
+  margin: -8px -6px 0 0;
+  font: inherit;
+  font-size: 13px;
+  letter-spacing: 1.5px;
+  padding: 6px 14px;
+  color: #cfc7b2;
+  background: rgba(24, 27, 34, 0.92);
+  border: 1px solid #4b4535;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: 0.15s;
+}
+.intro-back:hover:not(:disabled) { color: #ffe6a8; border-color: #907643; }
+.intro-back:disabled { opacity: 0.35; cursor: default; }
+.intro-back.hidden { display: none; }
+
 .intro-white {
   display: flex;
   flex-direction: column;
@@ -1021,63 +1061,86 @@ main {
     radial-gradient(120% 80% at 20% 40%, rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.75) 70%),
     linear-gradient(90deg, rgba(5, 6, 9, 0.9) 0%, rgba(5, 6, 9, 0.55) 45%, rgba(5, 6, 9, 0.2) 100%);
 }
-.home-content {
+/* 进场页：标题居中，下面一条闪动的「按下任意处进入游戏」 */
+.home-splash {
   position: relative;
   z-index: 2;
-  width: min(1180px, 92vw);
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: 40px;
+  gap: 30px;
+  text-align: center;
 }
-.home-brand { display: flex; flex-direction: column; gap: 6px; }
-.home-icon {
-  width: 96px;
-  height: 96px;
-  filter: drop-shadow(0 10px 26px rgba(0, 0, 0, 0.7));
-}
-.home-brand h1 {
-  margin: 8px 0 0;
-  font-size: 46px;
+.home-splash.hidden { display: none; }
+.home-title {
+  margin: 0;
+  font: 700 46px/1.2 "STKaiti", "KaiTi", serif;
   letter-spacing: 14px;
   color: #f3e3ba;
   text-shadow: 0 4px 0 #000, 0 0 34px rgba(190, 140, 60, 0.35);
 }
-.home-sub {
+.home-press {
   margin: 0;
-  font-size: 14px;
-  letter-spacing: 8px;
-  color: #b9a887;
+  font-size: 15px;
+  letter-spacing: 7px;
+  color: #d8c9a4;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+  animation: homeBlink 1.5s ease-in-out infinite;
 }
+@keyframes homeBlink {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-press { animation: none; opacity: 0.92; }
+}
+
+/* 选项栏：整块居中，屏幕上只有它 */
+.home-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(1180px, 92vw);
+}
+.home-content.hidden { display: none; }
 
 .home-menu {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  min-width: 250px;
+  gap: 12px;
+  min-width: 300px;
 }
 .home-menu button {
   position: relative;
   font: inherit;
-  font-size: 17px;
-  letter-spacing: 6px;
-  text-align: left;
-  padding: 13px 22px;
+  font-size: 18px;
+  letter-spacing: 8px;
+  text-align: center;
+  padding: 14px 26px;
   color: #e7dfcb;
-  background: linear-gradient(90deg, rgba(28, 26, 22, 0.86), rgba(20, 20, 22, 0.5));
+  background: linear-gradient(180deg, rgba(28, 26, 22, 0.86), rgba(20, 20, 22, 0.62));
   border: 1px solid #4b4535;
   border-left: 3px solid transparent;
+  border-right: 3px solid transparent;
   border-radius: 6px;
   cursor: pointer;
-  transition: 0.18s;
+  transform-origin: center center;
+  transition: transform 0.18s ease, color 0.18s, border-color 0.18s, background 0.18s, box-shadow 0.18s;
   backdrop-filter: blur(2px);
 }
-.home-menu button:hover {
+/* 光标选中：既有金色高亮，再放大一点 */
+.home-menu button:hover,
+.home-menu button.kb-on {
   color: #ffe9b0;
   border-color: #907643;
   border-left-color: #d9b866;
-  background: linear-gradient(90deg, rgba(58, 49, 30, 0.92), rgba(28, 26, 22, 0.6));
-  transform: translateX(4px);
+  border-right-color: #d9b866;
+  background: linear-gradient(180deg, rgba(58, 49, 30, 0.94), rgba(30, 28, 22, 0.72));
+  transform: scale(1.07);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(217, 184, 102, 0.45);
+  z-index: 1;
 }
 .home-menu button.hidden { display: none; }
 .hm-count { font-size: 12px; letter-spacing: 1px; color: #b39c6c; margin-left: 8px; }
@@ -1096,10 +1159,10 @@ main {
 .home-panel {
   position: absolute;
   z-index: 3;
-  right: max(4vw, 24px);
+  left: 50%;
   top: 50%;
-  transform: translateY(-50%);
-  width: min(460px, 86vw);
+  transform: translate(-50%, -50%);
+  width: min(520px, 88vw);
   max-height: 78vh;
   display: flex;
   flex-direction: column;
@@ -1240,13 +1303,21 @@ main {
 }
 
 @media (max-width: 1000px) {
-  .home-content { flex-direction: column; align-items: flex-start; justify-content: center; gap: 26px; width: 88vw; }
-  .home-icon { width: 62px; height: 62px; }
-  .home-brand h1 { font-size: 30px; letter-spacing: 7px; }
-  .home-sub { font-size: 12px; letter-spacing: 5px; }
+  .home-title { font-size: 30px; letter-spacing: 7px; }
+  .home-press { font-size: 13px; letter-spacing: 4px; }
+  .home-splash { gap: 20px; }
+  .home-content { width: 88vw; }
   .home-menu { min-width: 0; width: 100%; }
-  .home-menu button { font-size: 15px; letter-spacing: 3px; padding: 11px 16px; }
-  .home-panel { left: 4vw; right: 4vw; width: auto; top: auto; bottom: 4vh; transform: none; max-height: 62vh; }
+  .home-menu button { font-size: 15px; letter-spacing: 3px; padding: 12px 16px; }
+  .home-panel {
+    left: 50%;
+    right: auto;
+    top: 50%;
+    bottom: auto;
+    transform: translate(-50%, -50%);
+    width: min(520px, 92vw);
+    max-height: 82vh;
+  }
   .slot-grid { grid-template-columns: 1fr; }
   .slot-panel { max-height: 90vh; }
 }
@@ -1321,74 +1392,119 @@ main {
   pointer-events: none;
   background: linear-gradient(180deg, rgba(0,0,0,0.30), rgba(0,0,0,0.05) 40%, rgba(0,0,0,0.72));
 }
+/* 底部对话框：整块居中，左右留出放头像的空档（宽屏不再顶到屏幕边） */
 .st-box {
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
   display: flex;
-  gap: 14px;
-  padding: 16px max(4vw, 18px) 22px;
-  background: linear-gradient(180deg, rgba(6, 8, 12, 0), rgba(6, 8, 12, 0.9) 32%, rgba(6, 8, 12, 0.96));
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(12px, 1.6vw, 28px);
+  padding: 0 clamp(18px, 7vw, 140px) clamp(18px, 3.2vh, 46px);
   cursor: pointer;
-  min-height: 150px;
 }
+/* 说话框本体：缩短（不铺满）并拉高，半透明深底 + 金线 */
+.st-main {
+  position: relative;
+  flex: 1 1 auto;
+  max-width: min(1040px, 66vw);
+  min-height: clamp(168px, 22vh, 250px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  padding: clamp(16px, 1.5vw, 26px) clamp(20px, 2.1vw, 38px) clamp(14px, 1.3vw, 22px);
+  background: rgba(9, 11, 16, 0.84);
+  border: 1px solid rgba(216, 181, 106, 0.26);
+  border-radius: 16px;
+  box-shadow: 0 18px 54px rgba(0, 0, 0, 0.66), inset 0 0 46px rgba(0, 0, 0, 0.32);
+  backdrop-filter: blur(3px);
+}
+/* 头像移到框外右侧，并加大（左右留白就是给它留的） */
 .st-face {
+  order: 2;
   flex: 0 0 auto;
-  width: 96px;
-  height: 96px;
-  border: 1px solid #4b4535;
-  border-radius: 8px;
+  width: clamp(104px, 11.5vw, 176px);
+  height: clamp(104px, 11.5vw, 176px);
+  border: 2px solid #6f5a2c;
+  border-radius: 14px;
   overflow: hidden;
   /* 立绘多为白底像素胸像，配暖白相纸底，透明底立绘也读得通 */
   background: #f4f1e8;
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.7), 0 0 0 3px rgba(8, 10, 14, 0.5);
 }
 .st-face.hidden { display: none; }
 .st-face img { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
-.st-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
 .st-who {
-  font-size: 13px;
-  letter-spacing: 4px;
+  font-size: clamp(14px, 1vw, 17px);
+  font-weight: 600;
+  letter-spacing: 5px;
   color: #f0d9a8;
-  min-height: 17px;
+  min-height: 20px;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
 }
 .st-text {
-  font-size: 16px;
-  line-height: 1.85;
-  color: #e7e2d6;
-  letter-spacing: 1px;
-  min-height: 60px;
+  font-size: clamp(17px, 0.95vw + 9px, 22px);
+  line-height: 1.9;
+  color: #efe9db;
+  letter-spacing: 1.2px;
+  min-height: 3em;
   white-space: pre-wrap;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
 }
-.story.st-narration .st-text { color: #b9b3a3; font-style: normal; }
+.story.st-narration .st-text { color: #c6c0b0; font-style: normal; }
+/* 选项层：脱离对话框，浮在屏幕正中（对话框之上），容器给一层高透明度黑底 */
 .st-choices {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  align-items: center;
-  min-height: 34px;
+  position: fixed;
+  left: 50%;
+  top: 46%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  display: none;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 2px;
+  min-width: min(340px, 76vw);
+  max-width: min(760px, 86vw);
+  max-height: 46vh;
+  overflow: auto;
+  padding: 10px clamp(12px, 1.5vw, 22px);
+  border-radius: 14px;
+  pointer-events: auto;
 }
+.st-choices.has-choice {
+  display: flex;
+  background: rgba(4, 6, 10, 0.64);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05), 0 12px 40px rgba(0, 0, 0, 0.45);
+}
+.st-choices.has-choice > div { display: flex; flex-direction: column; gap: 2px; }
+/* 选项本身无边框；选中时变黄 + 字号变大 */
 .st-choice {
   font: inherit;
-  font-size: 14px;
+  font-size: clamp(16px, 0.6vw + 11px, 20px);
   letter-spacing: 2px;
-  padding: 7px 14px;
+  padding: 8px 18px;
   color: #e7dfcb;
-  background: rgba(28, 30, 38, 0.9);
-  border: 1px solid #4b4535;
-  border-radius: 6px;
+  background: none;
+  border: 0;
+  border-radius: 8px;
   cursor: pointer;
+  text-align: center;
+  transition: color 0.15s, font-size 0.15s, letter-spacing 0.15s, text-shadow 0.15s;
 }
-.st-choice:hover { color: #ffe6a8; border-color: #907643; background: rgba(58, 49, 30, 0.9); }
-/* 键控高亮：与全站高亮统一 */
-.st-choice.kb-on,
-.st-next.kb-on {
-  color: #ffe6a8;
-  border-color: #d8b56a;
-  background: rgba(66, 56, 34, 0.95);
-  box-shadow: 0 0 0 1px rgba(216, 181, 106, .55) inset, 0 0 10px rgba(216, 181, 106, .35);
+.st-choice:hover,
+.st-choice.kb-on {
+  color: #ffd766;
+  font-size: clamp(18px, 0.78vw + 12px, 23px);
+  letter-spacing: 3px;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  text-shadow: 0 0 16px rgba(255, 196, 84, 0.55), 0 2px 6px rgba(0, 0, 0, 0.9);
 }
+.st-foot { display: flex; justify-content: flex-end; margin-top: auto; min-height: 0; }
 .st-next {
   margin-left: auto;
   font: inherit;
@@ -1403,6 +1519,15 @@ main {
   animation: st-blink 1.4s steps(2, end) infinite;
 }
 @keyframes st-blink { 50% { opacity: 0.35; } }
+/* 窄屏：对话框贴边一点，头像缩小，但左右仍留出呼吸位 */
+@media (max-width: 760px) {
+  .st-box { padding: 0 10px 12px; gap: 8px; }
+  .st-main { max-width: none; min-height: 140px; padding: 14px 16px 12px; }
+  .st-text { font-size: 17px; line-height: 1.8; }
+  .st-face { width: 84px; height: 84px; border-radius: 10px; }
+  .st-choice { font-size: 16px; padding: 7px 12px; }
+  .st-choices { top: 42%; min-width: 84vw; max-width: 92vw; max-height: 44vh; }
+}
 .st-skip {
   position: absolute;
   top: 12px;
@@ -1538,12 +1663,12 @@ main {
 
 /* ===== 小世界 · 灵山四合院 ===== */
 .estate { position: fixed; inset: 0; z-index: 240; overflow: hidden;
-  background: #07090c; color: #e8e2d4; display: flex; align-items: center; justify-content: center; }
+  background: #0a1220; color: #e8e2d4; display: flex; align-items: center; justify-content: center; }
 .estate.hidden { display: none; }
 .est-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
   image-rendering: pixelated; filter: saturate(.9) brightness(1); }
-.est-veil { position: absolute; inset: 0;
-  background: radial-gradient(125% 105% at 50% 42%, rgba(6,9,13,.06), rgba(6,9,13,.55)); }
+.est-veil { position: absolute; inset: 0; z-index: 1;
+  background: radial-gradient(125% 105% at 50% 42%, rgba(6,9,13,.02), rgba(6,9,13,.30)); }
 .est-head { position: absolute; top: 0; left: 0; right: 0; padding: 16px 22px; z-index: 3;
   display: flex; align-items: baseline; justify-content: center; gap: 16px;
   background: linear-gradient(180deg, rgba(6,9,13,.86), rgba(6,9,13,0)); }
@@ -1906,7 +2031,7 @@ body.estate-on #app { display: none; }
 }
 
 /* 所有窗口外壳同一套皮 */
-.mw-panel, .est-panel, .um-box, .map-panel, .slot-panel, .home-panel, .prep-panel, .nz-panel, .st-box {
+.mw-panel, .est-panel, .um-box, .map-panel, .slot-panel, .home-panel, .prep-panel, .nz-panel {
   background: var(--panel-bg);
   border: 1px solid var(--panel-line);
   border-radius: 10px;
@@ -2007,8 +2132,9 @@ body.estate-on #app { display: none; }
 .nz-empty { color: #7f8794; list-style: none; margin-left: -18px; }
 .log-modal .nz-panel { width: min(94vw, 620px); }
 
-/* 键控高亮兜底：任何 button.kb-on 都要看得见（房间面板 .btn、通用弹窗等） */
-button.kb-on,
+/* 键控高亮兜底：任何 button.kb-on 都要看得见（房间面板 .btn、通用弹窗等）
+   剧情选项 .st-choice 有自己的一套（无边框 + 变黄 + 字号变大），放行 */
+button.kb-on:not(.st-choice),
 .btn.kb-on {
   outline: 2px solid #ffdf9b !important;
   outline-offset: 2px;
@@ -2056,8 +2182,27 @@ button.kb-on,
 .est-wrap .est-cell.z-door { background: rgba(140,84,60,.20); }
 /* v34：背景延展 1.2 倍并与 7×7 格对齐 */
 .est-wrap { overflow: visible; }
-.est-wrap .est-bg { transform: scale(1.3); transform-origin: 50% 50%; }
+.est-wrap .est-bg { transform: scale(1.3); transform-origin: 50% 50%;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 16%, #000 84%, transparent 100%),
+    linear-gradient(180deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  mask-composite: intersect; }
 .est-head .est-title { letter-spacing: .3em; }
+
+/* v54：云海铺满整个画面，压在小世界四合院图片的底层 */
+.est-cloud {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 62%;
+  image-rendering: pixelated;
+  pointer-events: none;
+  opacity: .95;
+  filter: brightness(1.06) contrast(1.02) saturate(1.05);
+}
+.est-tip { bottom: clamp(16px, 3vh, 34px); }
 
 /* ===== 小世界对话层（复用剧情 .st-* 样式） ===== */
 .est-dlg { background: transparent; }

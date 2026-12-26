@@ -1,9 +1,9 @@
 // 存档：4 个槽位，优先存到玩家本机 AppData\Roaming\NiZhuanYingJieZhuan\saves\slotN.json
 // （由 tools/serve.py 的 /api/save 接口写入）；接口不可用时退回 localStorage，保证还能玩
-import { WEATHERS } from '../config.js?v=52';
-import { recalc } from './unit.js?v=52';
-import { CLASSES } from '../data/classes.js?v=52';
-import { loadParty } from '../data/party.js?v=52';
+import { WEATHERS } from '../config.js?v=55';
+import { recalc } from './unit.js?v=55';
+import { CLASSES } from '../data/classes.js?v=55';
+import { loadParty } from '../data/party.js?v=55';
 
 export const SLOTS = 4;
 const LS_PREFIX = 'nz_slot_';

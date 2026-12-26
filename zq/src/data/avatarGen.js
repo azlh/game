@@ -11,7 +11,7 @@ export const SIZE = 128;
 
 // 素材目录按模块位置解析，保证从根页或 tools/ 下的预览页打开都能取到
 const ASSET_DIR = new URL('../../assets/avatar/', import.meta.url).href;
-const ASSET_VER = '?v=52';
+const ASSET_VER = '?v=55';
 
 export const FACE_SHAPES = ['圆脸', '鹅蛋脸', '瓜子脸', '方脸'];
 export const HAIRS = ['短发三七分', '双马尾', '长直发', '寸头'];

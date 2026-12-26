@@ -1,25 +1,25 @@
 // 小世界 · 灵山四合院
 // 7×7 = 49 格，合并成 19 个区块。方向键 / WASD 逐格走，鼠标点击（触摸）任意格也走过去。
 // 交互统一走「确认键 / 再点一下」：单纯走过格子只报地名，站在 NPC 面前要按确认（或点一下）才开口。
-import { COLS, ROWS, ROOMS, NPCS, HOME_CELL, roomAtCell, npcAt, cellsOf, centerOf } from '../data/estate.js?v=52';
-import { avatarSrc, readAvatar } from '../data/portraits.js?v=52';
-import { readPlayerName } from '../engine/save.js?v=52';
-import { ACHIEVEMENTS, unlocked } from '../data/achievements.js?v=52';
-import { SKILLS } from '../data/skills.js?v=52';
-import { hasQuest, stepDone } from '../data/quests.js?v=52';
-import { daysInfo, DAYS_NOTE } from '../data/council.js?v=52';
-import { SECTIONS } from '../data/chapter1.js?v=52';
-import { CH1_PACE } from '../data/balance.js?v=52';
-import { secState, isUnlocked } from '../data/chapterState.js?v=52';
-import { luoState, zhengqi, zhengqiLabel, zqPercent } from '../data/luoshu.js?v=52';
-import { siteState } from '../data/lingshan.js?v=52';
-import { openSlots } from './slotPicker.js?v=52';
-import { play } from '../engine/audio.js?v=52';
-import { keymap } from './keymap.js?v=52';
-import { Modal } from './ui.js?v=52';
-import { EstateMenus } from './estateMenus.js?v=52';
-import { estTalk } from './estateTalk.js?v=52';
-import { lmScript, sgScript, hallScript, houseScript } from '../data/estateDialogue.js?v=52';
+import { COLS, ROWS, ROOMS, NPCS, HOME_CELL, roomAtCell, npcAt, cellsOf, centerOf } from '../data/estate.js?v=55';
+import { avatarSrc, readAvatar } from '../data/portraits.js?v=55';
+import { readPlayerName } from '../engine/save.js?v=55';
+import { ACHIEVEMENTS, unlocked } from '../data/achievements.js?v=55';
+import { SKILLS } from '../data/skills.js?v=55';
+import { hasQuest, stepDone } from '../data/quests.js?v=55';
+import { daysInfo, DAYS_NOTE } from '../data/council.js?v=55';
+import { SECTIONS } from '../data/chapter1.js?v=55';
+import { CH1_PACE } from '../data/balance.js?v=55';
+import { secState, isUnlocked } from '../data/chapterState.js?v=55';
+import { luoState, zhengqi, zhengqiLabel, zqPercent } from '../data/luoshu.js?v=55';
+import { siteState } from '../data/lingshan.js?v=55';
+import { openSlots } from './slotPicker.js?v=55';
+import { play } from '../engine/audio.js?v=55';
+import { keymap } from './keymap.js?v=55';
+import { Modal } from './ui.js?v=55';
+import { EstateMenus } from './estateMenus.js?v=55';
+import { estTalk } from './estateTalk.js?v=55';
+import { lmScript, sgScript, hallScript, houseScript } from '../data/estateDialogue.js?v=55';
 
 export class Estate {
   constructor(opts) {
@@ -53,12 +53,13 @@ export class Estate {
     root.id = 'estate';
     root.className = 'estate hidden';
     root.innerHTML =
+      '<img class="est-cloud" src="assets/scenes/clouds.png" alt="">' +
+      '<div class="est-veil"></div>' +
       '<div class="est-head">' +
       '  <div class="est-title">小世界</div>' +
       '</div>' +
       '<div class="est-wrap">' +
       '  <img class="est-bg" src="assets/scenes/estate.png" alt="">' +
-      '  <div class="est-veil"></div>' +
       '  <div class="est-grid" id="estGrid"></div>' +
       '</div>' +
       '<div class="est-tip" id="estTip"></div>';

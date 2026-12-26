@@ -5,10 +5,10 @@
 //   { choices: [{ label, run?, then? }] }    选项；then 是选完插进来的后续台词
 //   { run: fn }                              只执行，不显示
 //   { close: true }                          结束
-import { keymap } from './keymap.js?v=52';
-import { play } from '../engine/audio.js?v=52';
-import { readPlayerName } from '../engine/save.js?v=52';
-import { avatarSrc, readAvatar } from '../data/portraits.js?v=52';
+import { keymap } from './keymap.js?v=55';
+import { play } from '../engine/audio.js?v=55';
+import { readPlayerName } from '../engine/save.js?v=55';
+import { avatarSrc, readAvatar } from '../data/portraits.js?v=55';
 
 const SPEAKERS = {
   me: { color: '#f0d9a8' },
@@ -38,9 +38,10 @@ export class EstateTalk {
       '  <div class="st-main">' +
       '    <div class="st-who"></div>' +
       '    <div class="st-text"></div>' +
-      '    <div class="st-choices"></div>' +
+      '    <div class="st-foot"></div>' +
       '  </div>' +
-      '</div>';
+      '</div>' +
+      '<div class="st-choices"></div>';
     document.body.appendChild(this.root);
     this.el = {
       box: this.root.querySelector('.st-box'),
@@ -48,11 +49,12 @@ export class EstateTalk {
       who: this.root.querySelector('.st-who'),
       text: this.root.querySelector('.st-text'),
       choices: this.root.querySelector('.st-choices'),
+      foot: this.root.querySelector('.st-foot'),
     };
     this.el.box.addEventListener('click', (e) => {
       if (e.target.closest('button')) return;
       if (this.typing) { this.typing.skip(); return; }
-      if (!this.el.choices.querySelector('button')) this.advance();
+      if (!this.el.choices.classList.contains('has-choice')) this.advance();
     });
   }
 
@@ -148,6 +150,8 @@ export class EstateTalk {
     if (i >= this.queue.length) return this.close();
     const step = this.queue[i];
     this.el.choices.innerHTML = '';
+    this.el.choices.classList.remove('has-choice');
+    this.el.foot.innerHTML = '';
 
     if (step.run) step.run();
 
@@ -157,6 +161,7 @@ export class EstateTalk {
       this.setWho(step.who || null);
       this.root.classList.toggle('st-narration', !step.who);
       if (step.text) await this.type(step.text);
+      this.el.choices.classList.add('has-choice');
       const wrap = document.createElement('div');
       step.choices.forEach((c) => {
         const b = document.createElement('button');
@@ -191,7 +196,7 @@ export class EstateTalk {
       play('click');
       this.advance();
     });
-    this.el.choices.appendChild(more);
+    this.el.foot.appendChild(more);
     this.focusIdx = 0;
   }
 }

@@ -1,11 +1,11 @@
 // 调试台：直接编辑 data/db.json
 // ID 规则：bz 兵种 / jn 技能 / zb 装备 / dj 道具 / wj 武将 / dj1xx 敌将 / zj 战局
 // 战局的出生点：spawns（谁站在哪，ref 指向 wj / dj）+ deploy（0/1 区域，开战前只能把武将摆在这些格）
-import { TERRAIN } from '../config.js?v=52';
-import { WEAPONS, PATTERNS } from '../data/classes.js?v=52';
-import { ELEMENTS, TIER_NAME } from '../data/skills.js?v=52';
-import { canEnterTerrain } from '../engine/terrain.js?v=52';
-import { STATUS } from '../engine/status.js?v=52';
+import { TERRAIN } from '../config.js?v=55';
+import { WEAPONS, PATTERNS } from '../data/classes.js?v=55';
+import { ELEMENTS, TIER_NAME } from '../data/skills.js?v=55';
+import { canEnterTerrain } from '../engine/terrain.js?v=55';
+import { STATUS } from '../engine/status.js?v=55';
 
 const $ = (id) => document.getElementById(id);
 const pad = (n) => String(n).padStart(3, '0');

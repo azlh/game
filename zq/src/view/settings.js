@@ -1,5 +1,5 @@
 // 系统设置：音量 / 亮度 / 字速 / 战斗动画，存 localStorage
-import { getVolume, setVolume } from '../engine/audio.js?v=52';
+import { getVolume, setVolume } from '../engine/audio.js?v=55';
 
 const KEY = 'nz_set';
 const DEFAULTS = { brightness: 100, textSpeed: 40, battleAnim: true };

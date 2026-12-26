@@ -3,7 +3,7 @@
 // 想改平衡，优先改这里和数据表（data/），尽量不动引擎代码
 // 成长与经验曲线统一在 data/balance.js
 // ============================================================
-import { LEVEL } from './data/balance.js?v=52';
+import { LEVEL } from './data/balance.js?v=55';
 
 export const TILE = 48;          // 每格像素
 export const MAX_TURNS = 60;     // 回合上限（超过判定平局）
@@ -93,7 +93,7 @@ export const WEATHERS = [
 
 // 经验 / 转职门槛
 // 经验来源与等级曲线统一放在 src/data/balance.js（一套数值，改一处全站生效）
-export { LEVEL, EXP_GAIN as EXP } from './data/balance.js?v=52';
+export { LEVEL, EXP_GAIN as EXP } from './data/balance.js?v=55';
 export const PROMOTE_LV = { 1: 20, 2: 40 };  // 初级 20 级、中级 40 级可转职
 
 // 是否“主将阵亡即败”

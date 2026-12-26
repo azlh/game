@@ -1,4 +1,4 @@
-import { SHU_UNITS, WEI_UNITS } from './roster.js?v=52';
+import { SHU_UNITS, WEI_UNITS } from './roster.js?v=55';
 
 // 地图用字符绘画，每个字符一格（见 config.js 的 TERRAIN 表）
 //  . 平地   , 道路   f 树林   ^ 山丘   s 沙漠   ~ 水域   M 高山   = 桥面   C 城镇   v 村落   c 营寨

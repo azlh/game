@@ -19,6 +19,21 @@ python tools/serve.py 8000
 > 因为用了 ES Module，直接双击 `index.html` 会被浏览器的 `file://` 安全策略拦住，必须走本地服务。
 > 用自带的 `tools/serve.py` 而不是 `python -m http.server`：它带 `no-store`，改完 JS/CSS 刷新就生效，不会吃到旧缓存。
 
+## 游戏设定总表（`游戏设定总表.xlsx`，自动生成）
+
+项目根目录的 `游戏设定总表.xlsx` 是全部游戏设定的单一查阅入口：世界观与序章剧本、小世界 7×7 地块与 19 个区块、对话脚本、第一章六节主线、52 名武将 + 4 名敌将、24 个兵种、60 个技能、道具、数值与成长曲线、10 张战局、任务与成就、地形天气战斗参数、操作与联调。
+
+**改完本体代码后跑一条命令，文档就跟着更新，并自动留一条更新记录：**
+
+```bat
+python tools/design-doc.py        :: 或双击项目根目录的「更新设定文档.bat」
+```
+
+- 它先跑 `node --import ./tools/_vstrip-register.mjs tools/design-export.mjs`，把 `data/db.json` 与 `src/**` 的设定抽成 `tools/_design.json`，再用 openpyxl 整份重建 xlsx。
+- `tools/design-doc-history.json` 存更新记录：按源文件内容指纹判断，设定没变不会重复追加；变了就在「总览与版本记录」页第三块多一行（版本 / 时间 / 指纹 / 规模变化）。
+- 数值只认 `src/data/balance.js` 与 `src/config.js`；改了它们重跑一次，成长曲线、六节节奏、敌方模板全表同步。
+- 文档工具不参与前端加载，所以不需要跟着升 `?v=` 版本号。
+
 ## 调试台（debug.html）
 
 同一个端口、另一个页面：`http://127.0.0.1:8000/debug.html`。它读写 `data/db.json`，游戏启动时通过 `/api/db` 读这份档案，所以改完点「保存到服务器」再刷新游戏就生效。
@@ -656,3 +671,151 @@ B 真实线（1.1 必败 + 85% 交战度）  收尾 主角 Lv10 · 吴起/扁鹊
 - `node --check` 全模块通过，`node tools/dbcheck.mjs` 全部通过，`node tools/balance-sim.mjs` 输出见上。
 
 版本：`?v=52`，顶栏 `v52`。
+
+## v53 · 首页重做：闪动进场页 + 居中选项栏
+
+改动只落在 `src/view/home.js`、`style.css` 首页段、`index.html` 版本号（`src/**` 全线 `?v=53`）。
+
+**进场页（第一屏）**
+
+- 打开页面不再直接甩出选项栏：先是一屏「闪动页」——标题「逆转英杰传」居中在上，下面是
+  `按下任意处进入游戏`（`@keyframes homeBlink`，1.5s 呼吸式明暗，`prefers-reduced-motion` 下不闪）。
+- 任意键 / 任意点击 / 触摸都会进选项栏（`Home.enter()`）；此时按 Enter 不会误触菜单按钮。
+  修饰键（Ctrl/Alt/Meta）不算，免得被浏览器快捷键带进游戏。
+- 从游戏里回到首页（`showHome()`）→ `show()` 都会回到闪动页，不会停在旧菜单。
+
+**选项栏（第二屏）**
+
+- 整块居中（`.home-content` 由 `space-between` 改成 `center`），屏幕上只有四个按钮，原先的
+  图标 / 标题 / 副标题 / 「回到当前对局」按钮全部撤掉。
+- 文本改成：`重回故事` / `翻开新篇` / `收藏成就` / `关于游戏`。
+- 光标项：原来只有金色高亮，现在再加 `transform: scale(1.07)`（`.home-menu button:hover` 与
+  `.kb-on` 同一套），上下键移动时能看到选中框略有放大；旧的 `translateX(4px)` 位移取消。
+- 弹窗（成就 / 关于 / 读档）全部居中：`.home-panel` 由 `right: max(4vw,24px)` 改成
+  `left: 50% / top: 50% / translate(-50%,-50%)`；窄屏媒体查询同步改掉，不再贴底。
+- 「关于游戏」的版本号改为读顶栏 `#verTag`，不再写死，升版本不用改两处。
+
+**行为对应**
+
+| 选项 | 行为 |
+| --- | --- |
+| 重回故事 | 有进行中的对局（`onResume` 有值）→ 直接回到那一局；否则打开读档面板（自动存档 + 4 格） |
+| 翻开新篇 | 清进度、Lv1 步兵主角、进序章（原逻辑不变） |
+| 收藏成就 | 六个成就，已达成的标日期 |
+| 关于游戏 | 世界观简述 + 版本号 + 操作说明 + 存档位置 |
+
+**自测（浏览器实测，v53）**
+
+- 首屏：标题居中、`按下任意处进入游戏` 呼吸闪动；按 Enter 或点空白处 → 选项栏。
+- 选项栏：四个按钮居中竖排，`重回故事` 默认带金框并放大；↓ 键移到 `翻开新篇` 时放大框跟着走，
+  上一个收回原尺寸。
+- `收藏成就` 面板在屏幕正中；`关于游戏` 面板居中且版本显示 `v53`；`翻开新篇` 仍直接进序章取名；
+  无进行中对局时 `重回故事` 打开读档面板（自动存档「灵山 · 第 1 回合」在列）。
+- `node --check src/view/home.js`、`node tools/dbcheck.mjs` 全部通过，控制台无 error/warn。
+
+版本：`?v=53`，顶栏 `v53`。
+
+## v54 · 十问返回 + 对话框重排 + 云海条 + 细节（禁选中 / 菜单键）
+
+改到 `src/view/intro.js`、`src/view/story.js`、`src/view/estateTalk.js`、`src/view/estate.js`、
+`style.css`，外加新图 `assets/scenes/clouds.png` 与工具 `tools/bump-version.py`。
+
+**1. 开局的十个问题：可返回上一题**
+
+- 右上角新增 `‹ 返回上一题`（`#introBack`）。鼠标点它、按 `Backspace` 或 `Esc` 都会退回上一题；
+  第一题时按钮置灰（只跳过当前打字动画）。
+- 实现上把 `playRound` 拆成「循环 + `askOne(q, idx, total)`」：每题返回 `{v}` 或 `{back:true}`；
+  退回时清掉打字机与选项、`answers.length = i` 重新作答，已答的题不会重复计分。
+- 结果页 / 结束时按钮自动隐藏，不会残留。
+
+**2. 底部对话框整套重排（所有剧情、小世界对话、战场过场共用 `.st-box`）**
+
+- 框体：宽度 `min(1040px, 66vw)`，两侧留出 `clamp(18px,7vw,140px)` 的屏幕边距，宽屏下不再满屏拉通；
+  高度 `clamp(168px,22vh,250px)`，比原来矮而厚，圆角 16px、金色 1px 细边、`rgba(9,11,16,.84)` 底 + 背板模糊。
+- 文字：`clamp(17px, 0.95vw+9px, 22px)`，行高 1.9，正文垂直居中偏下，读起来不再挤成一坨。
+- 头像：从框内搬到**框外右侧**，尺寸 `clamp(104px,11.5vw,176px)`（原来 72px 左右），金边 + 外投影；
+  框体与头像之间留 14px 空隙，头像底边与框底线对齐。
+- 选项：容器 `.st-choices.has-choice` 居中、黑底 `rgba(4,6,10,.64)`（白色文字有对比）；选项本身无边框无底色，
+  字号约 20px，光标所在项变金色 `#ffd766` 且字号放大到约 23px。`story.js` / `estateTalk.js` 渲染选项时打 `has-choice` 标记。
+- 关键修复：`style.css` 后段那条「任何 `button.kb-on` 都涂金底金边」的兜底加了 `:not(.st-choice)`，
+  否则剧情选项会被兜底涂成一块金砖，盖掉新的高亮规则。
+- 760px 以下收缩：边距 10px、正文 17px、头像 84px、框体不再限宽（手机/窄窗口不溢出）。
+
+**3. 全局禁止鼠标选中文本**
+
+- `html, body` 加 `user-select:none` + `-webkit-tap-highlight-color:transparent`，
+  连点对话不再拖出蓝底反白；`input / textarea / select / [contenteditable]` 单独放开，取名仍可正常输入；
+  `img` 禁拖拽。战场日志、设定面板里的长文本仍可复制（它们带 `.selectable`）。
+
+**4. 右上角菜单键**
+
+- `.menu-btn` 从原来的一行小字改成 44px 高、17px 加粗、`padding 10px 20px`、字距 3px、圆角 10px，
+  悬停有金边；触屏和 4K 下都点得准。
+
+**5. 小世界底部的云海条**
+
+- `assets/scenes/clouds.png`（1536×512）：把一张平涂云海缩到 384 宽、量化 48 色、再 4× NEAREST 放大，
+  得到硬边像素云，与四合院地图同一画风；生成脚本留 `tools/_cloud.py`（源图 `_clouds_raw.png`）。
+- `estate.js` 在 `.est-wrap` 之后铺一张 `.est-cloud`：贴底、`object-fit:cover`、高度 `clamp(104px,21vh,260px)`、
+  上沿渐隐遮罩，随分辨率自适应；`.estate` 底部补 `clamp(112px,20vh,250px)` 内边距，四合院画面不会被云海压住，
+  底部提示文字也抬到云海之上。
+
+**自测（浏览器实测，v54）**
+
+- 窄窗口 711×777 与 iframe 撑到 1280 宽两种视口都量过：`.st-main` 宽 845 / 左右各留 134、头像 147 在框外右侧、正文 22px。
+- 十问：第 2 题右上按钮可点、点按与 `Backspace` 都能回第 1 题且进度回退，第 1 题按钮灰。
+- 序章选项：容器黑底、选项无边框，光标项金色 `#ffd766` 且字号变大（此前金底金边的 `!important` 兜底已失效）。
+- 小世界：四合院下方云海条随窗口缩放，底部提示不被遮挡；`getComputedStyle(document.body).userSelect === 'none'`。
+- `node --check` 四个改动模块通过、`node tools/dbcheck.mjs` 全过，控制台无 error。
+
+版本：`?v=54`，顶栏 `v54`。升版本用 `python tools/bump-version.py 54`（`--check` 只体检不写）。
+
+## v55 · 四处对位修正：返回键进框、选项浮到屏幕中央、去掉多余台词、云海铺满底层
+
+**1. 十问的「返回上一题」搬进对话框**
+- 不再贴屏幕右上角：按钮现在是 `#introBox` 里的第一个元素（`align-self:flex-end` + 负边距），
+  显示在题目框内部右上角，跟着框体走；第 1 题仍置灰，点按 / `Backspace` / `Esc` 都能回上一题。
+
+**2. 对话选项改成「浮在屏幕中央」的一层**
+- `#stChoices` / `.st-choices` 从 `.st-main` 里搬出来，成为 `.story` 的直接子元素，
+  样式改 `position:fixed; left:50%; top:46%; translate(-50%,-50%)`：**选项组居中在屏幕中间、位于对话框上方**，
+  不再跟着文本框跑。容器仍是高透明黑底 `rgba(4,6,10,.64)`，无选项时 `display:none`。
+- 因为选项层不再承载「继续」键，新增 `.st-foot`（`.st-main` 底部右对齐）专门放 `▼`，
+  否则 `▼` 会跟着 `display:none` 一起消失。`story.js` / `estateTalk.js` 同步改；
+  `estateTalk` 的「点框推进」判断也从「choices 里有没有 button」改成「有没有 has-choice」。
+- 窄屏时选项层收窄到 `min-width:84vw`、`top:42%`，避免压到对话框。
+
+**3. 序章开场少一句主角台词**
+- 删掉 `{ who:'me', text:'……你们是谁？' }`，把两个选项直接挂到旁白那句
+  「（声音没有停。黑暗深处，两点光慢慢浮上来。）」上：旁白之后主角不说话，直接出选项，选项本身就是他的问话。
+
+**4. 云海改成铺满整屏的底层**
+- `estate.js` 里 `.est-cloud` 提到最前面（`position:absolute; inset:0; width/height:100%; object-fit:cover`，
+  `z-index:0`），四合院那层 `.est-wrap` 仍是 `z-index:2`：云海**垫在整个画面最底层**，不再是画面下方的一条。
+- `.est-veil` 从 `.est-wrap` 里提到根层（`z-index:1`），改成全屏淡暗角（`.02 → .30`），云海和四合院共用同一层压暗，不再出现方块边。
+- `.est-wrap .est-bg` 加双向渐隐 mask（左右 16%、上下 10%，`mask-composite:intersect`，`scale(1.3)` 仍在），
+  宽屏时四合院画四边化进云海，不再有硬梆梆的竖边和横边；`object-position` 调到 `50% 62%`，把云海的亮部留给底部。
+- 云海本身 `opacity:.95`、`filter:brightness(1.06) contrast(1.02) saturate(1.05)`：原画天空均值 (176,208,240)、云海 (194,213,223)，
+  压暗过头的旧版会显出一条灰带，现在两边色调接得上。
+
+**自测（浏览器实测，v55）**
+- 十问第 2 题：返回键在题目框内部右上角，点它回到第 1 题（第 1 题置灰）。
+- 序章第 1 句：旁白直接带选项，选项组居中在屏幕中央（`48→554` px / 611 宽视口），对话框在底部；选完 `▼` 回到框内右下角。
+- 小世界：1941×1265 下云海铺满全屏，四合院画四边渐隐溶进云海；611×720 下四合院画铺满，云海在四周补位。
+- `node --check` 四个模块、`node tools/dbcheck.mjs` 全过；`python tools/bump-version.py 55 --check` 无残留。
+
+版本：`?v=55`，顶栏 `v55`。
+
+## 设定文档工具（v52 附带，不参与前端加载）
+
+| 文件 | 作用 |
+| --- | --- |
+| `游戏设定总表.xlsx` | 交付物：15 个工作表，全部设定一册可查 |
+| `tools/design-export.mjs` | 从 `data/db.json` + `src/data/*` + `src/config.js` + 台词文件抽 `tools/_design.json` |
+| `tools/_vstrip.mjs` / `tools/_vstrip-register.mjs` | Node 端去掉 `?v=NN` 版本号再 import 的钩子（只在生成文档时用） |
+| `tools/design-doc.py` | 一条命令跑完导出 + 出 xlsx + 记一条更新记录 |
+| `tools/design-doc-history.json` | 更新记录（版本 / 时间 / 数据指纹 / 规模变化） |
+| `更新设定文档.bat` | 双击即重建（Windows） |
+
+**流程约定**：每一轮改完游戏本体（数值、兵种、技能、章节、地图、台词、小世界、任务），收尾时跑一次 `python tools/design-doc.py`，确认「总览与版本记录」页多了一条当轮记录，再交付。
+

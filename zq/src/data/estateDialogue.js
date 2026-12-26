@@ -2,9 +2,9 @@
 // 每个函数返回台词数组，交给 view/estateTalk.js 播放
 //
 // 任务归属：龙马发全部主线，神龟发全部支线（外带灵山巡视这条主线，跟教程绑在一起）
-import { acceptAll, acceptQuest, doneStep, hasQuest, stepDone } from './quests.js?v=52';
-import { addZhengqi, giveMaterial, luoState, setLuo, zhengqi, zhengqiLabel } from './luoshu.js?v=52';
-import { daysInfo } from './council.js?v=52';
+import { acceptAll, acceptQuest, doneStep, hasQuest, stepDone } from './quests.js?v=55';
+import { addZhengqi, giveMaterial, luoState, setLuo, zhengqi, zhengqiLabel } from './luoshu.js?v=55';
+import { daysInfo } from './council.js?v=55';
 
 const sayOf = (ctx) => ctx?.say || (() => {});
 

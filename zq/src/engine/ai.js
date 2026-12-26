@@ -1,6 +1,6 @@
-import { moveRange, pathTo, key, unkey, dist, tileCanHit } from './grid.js?v=52';
-import { forecast } from './combat.js?v=52';
-import { terrainRule } from './terrain.js?v=52';
+import { moveRange, pathTo, key, unkey, dist, tileCanHit } from './grid.js?v=55';
+import { forecast } from './combat.js?v=55';
+import { terrainRule } from './terrain.js?v=55';
 
 /**
  * 敌方 AI：为单个单位生成行动计划

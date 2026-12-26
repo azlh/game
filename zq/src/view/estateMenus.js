@@ -1,17 +1,17 @@
 // 小世界的菜单：任务 / 整队 / 仓库 / 系统（十字悬浮窗进入）
-import { MenuWindow, Cross, toast } from './ui.js?v=52';
-import { UnitModal } from './unitModal.js?v=52';
-import { PLAYER } from '../config.js?v=52';
-import { ROOMS } from '../data/estate.js?v=52';
-import { listQuests, KIND_NAME } from '../data/quests.js?v=52';
-import { openQuestPanel, questPanelOpen } from './questPanel.js?v=52';
-import { ACHIEVEMENTS, unlocked } from '../data/achievements.js?v=52';
-import { loadParty, saveParty } from '../data/party.js?v=52';
-import { loadBag, dropItem, togglePin, KINDS, KIND_ORDER } from '../data/bag.js?v=52';
-import { SKILLS } from '../data/skills.js?v=52';
-import { CLASSES } from '../data/classes.js?v=52';
-import { TERRAIN, WEATHERS } from '../config.js?v=52';
-import { recalc } from '../engine/unit.js?v=52';
+import { MenuWindow, Cross, toast } from './ui.js?v=55';
+import { UnitModal } from './unitModal.js?v=55';
+import { PLAYER } from '../config.js?v=55';
+import { ROOMS } from '../data/estate.js?v=55';
+import { listQuests, KIND_NAME } from '../data/quests.js?v=55';
+import { openQuestPanel, questPanelOpen } from './questPanel.js?v=55';
+import { ACHIEVEMENTS, unlocked } from '../data/achievements.js?v=55';
+import { loadParty, saveParty } from '../data/party.js?v=55';
+import { loadBag, dropItem, togglePin, KINDS, KIND_ORDER } from '../data/bag.js?v=55';
+import { SKILLS } from '../data/skills.js?v=55';
+import { CLASSES } from '../data/classes.js?v=55';
+import { TERRAIN, WEATHERS } from '../config.js?v=55';
+import { recalc } from '../engine/unit.js?v=55';
 
 const TASKS = [];
 

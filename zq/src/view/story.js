@@ -7,9 +7,9 @@
 //   { ..., end: 'home' | 'game' }        收尾：home = 坏结局退回首页，game = 进小世界
 //   { mark: 'label' }                    只做跳转锚点，不显示
 // who: me / friend / lib / lm / sg / null(旁白)
-import { avatarSrc } from '../data/portraits.js?v=52';
-import { keymap } from './keymap.js?v=52';
-import { play } from '../engine/audio.js?v=52';
+import { avatarSrc } from '../data/portraits.js?v=55';
+import { keymap } from './keymap.js?v=55';
+import { play } from '../engine/audio.js?v=55';
 
 const BG = {
   black: '',
@@ -34,8 +34,7 @@ function script(name) {
   const N = name || '你';
   return [
     // ================= 梦 =================
-    { bg: 'black', who: null, text: '（声音没有停。黑暗深处，两点光慢慢浮上来。）' },
-    { bg: 'black', who: 'me', text: '……你们是谁？', choices: [
+    { bg: 'black', who: null, text: '（声音没有停。黑暗深处，两点光慢慢浮上来。）', choices: [
       { label: '你们是谁？', to: 'd2' },
       { label: '为什么你们在我梦里？', to: 'd2' },
     ] },
@@ -230,9 +229,10 @@ export class Story {
       '  <div class="st-main">' +
       '    <div class="st-who" id="stWho"></div>' +
       '    <div class="st-text" id="stText"></div>' +
-      '    <div class="st-choices" id="stChoices"></div>' +
+      '    <div class="st-foot" id="stFoot"></div>' +
       '  </div>' +
       '</div>' +
+      '<div class="st-choices" id="stChoices"></div>' +
       '<div class="st-skip">' +
       '  <button id="stMenu">菜单 ☰</button>' +
       '</div>';
@@ -244,6 +244,7 @@ export class Story {
       who: this.root.querySelector('#stWho'),
       text: this.root.querySelector('#stText'),
       choices: this.root.querySelector('#stChoices'),
+      foot: this.root.querySelector('#stFoot'),
     };
     this.el.box.addEventListener('click', (e) => {
       if (e.target.closest('button')) return;
@@ -429,6 +430,8 @@ export class Story {
     this.pendingTo = step.to || null;
     this.choices = null;
     this.el.choices.innerHTML = '';
+    this.el.choices.classList.remove('has-choice');
+    this.el.foot.innerHTML = '';
     this.setBg(step.bg);
     this.setWho(step.who);
     this.root.classList.toggle('st-narration', !step.who);
@@ -440,6 +443,7 @@ export class Story {
     if (step.choices) {
       this.choices = step.choices;
       this.el.choices.innerHTML = '';
+      this.el.choices.classList.add('has-choice');
       step.choices.forEach((c) => {
         const b = document.createElement('button');
         b.className = 'st-choice';
@@ -472,7 +476,7 @@ export class Story {
       play('click');
       this.advance();
     });
-    this.el.choices.appendChild(more);
+    this.el.foot.appendChild(more);
     this.focusIdxReset();
   }
 

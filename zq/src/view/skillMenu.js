@@ -1,7 +1,7 @@
-import { TILE } from '../config.js?v=52';
+import { TILE } from '../config.js?v=55';
 import {
   skillsOf, canCast, ELEMENTS, TIER_NAME, describe, groupByElement,
-} from '../data/skills.js?v=52';
+} from '../data/skills.js?v=55';
 
 /**
  * 技能选择悬浮窗：选「技能」指令后在武将旁边弹出

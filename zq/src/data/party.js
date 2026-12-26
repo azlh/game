@@ -1,5 +1,5 @@
 // 队伍数据：小世界与战场共用，存在 localStorage
-import { CLASSES } from './classes.js?v=52';
+import { CLASSES } from './classes.js?v=55';
 
 const KEY = 'nz_party_v3';
 

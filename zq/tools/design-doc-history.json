@@ -1,0 +1,74 @@
+[
+  {
+    "version": "v52",
+    "generatedAt": "2026-12-26 12:03",
+    "fingerprint": "388fee61eb336e93c4124300eddc9c07b7b2b713",
+    "counts": {
+      "classes": 24,
+      "skills": 60,
+      "items": 14,
+      "heroes": 52,
+      "dj": 4,
+      "maps": 10,
+      "sections": 6,
+      "quests": 9,
+      "achievements": 6,
+      "rooms": 19
+    },
+    "note": "首次生成"
+  },
+  {
+    "version": "v53",
+    "generatedAt": "2026-12-26 17:52",
+    "fingerprint": "5c67efb889461c0df1b9bb13abdf8fb1996c9621",
+    "counts": {
+      "classes": 24,
+      "skills": 60,
+      "items": 14,
+      "heroes": 52,
+      "dj": 4,
+      "maps": 10,
+      "sections": 6,
+      "quests": 9,
+      "achievements": 6,
+      "rooms": 19
+    },
+    "note": "数值/文案调整（数量未变）"
+  },
+  {
+    "version": "v54",
+    "generatedAt": "2026-12-26 18:36",
+    "fingerprint": "774b747a5828ac4fbec0551324a907614ba0cd5c",
+    "counts": {
+      "classes": 24,
+      "skills": 60,
+      "items": 14,
+      "heroes": 52,
+      "dj": 4,
+      "maps": 10,
+      "sections": 6,
+      "quests": 9,
+      "achievements": 6,
+      "rooms": 19
+    },
+    "note": "数值/文案调整（数量未变）"
+  },
+  {
+    "version": "v55",
+    "generatedAt": "2026-12-26 18:56",
+    "fingerprint": "8833dd5e54a31f44d54f7d469fc7ee70471fdb73",
+    "counts": {
+      "classes": 24,
+      "skills": 60,
+      "items": 14,
+      "heroes": 52,
+      "dj": 4,
+      "maps": 10,
+      "sections": 6,
+      "quests": 9,
+      "achievements": 6,
+      "rooms": 19
+    },
+    "note": "界面四修：返回键进对话框 / 选项浮到屏幕中央 / 删掉序章多余主角台词 / 云海铺满整屏做四合院底层"
+  }
+]

@@ -3,14 +3,14 @@
 //       → 不是我 → 算了（回评语）/ 好（再来 10 题）
 //       → 两轮凑成「尽责+宜人」= 医者、「神经质+外倾」= 雅客，否则以第二轮为准
 //       → 进入白屏剧情
-import { PLAYER } from '../config.js?v=52';
-import { CLASSES } from '../data/classes.js?v=52';
-import { recalc } from '../engine/unit.js?v=52';
-import { drawTest, scoreTest, resultOf, mergeRounds, commentText } from '../data/personality.js?v=52';
-import { readAvatar, writeAvatar } from '../data/portraits.js?v=52';
-import { FACE_SHAPES, HAIRS, EYES, BROWS, MOUTHS, SKIN_PAL, HAIR_PAL, BROW_PAL, EYE_PAL, loadCfg, saveCfg, avatarDataUrl, paintPreview, ensureAssets } from '../data/avatarGen.js?v=52';
-import { keymap } from './keymap.js?v=52';
-import { play } from '../engine/audio.js?v=52';
+import { PLAYER } from '../config.js?v=55';
+import { CLASSES } from '../data/classes.js?v=55';
+import { recalc } from '../engine/unit.js?v=55';
+import { drawTest, scoreTest, resultOf, mergeRounds, commentText } from '../data/personality.js?v=55';
+import { readAvatar, writeAvatar } from '../data/portraits.js?v=55';
+import { FACE_SHAPES, HAIRS, EYES, BROWS, MOUTHS, SKIN_PAL, HAIR_PAL, BROW_PAL, EYE_PAL, loadCfg, saveCfg, avatarDataUrl, paintPreview, ensureAssets } from '../data/avatarGen.js?v=55';
+import { keymap } from './keymap.js?v=55';
+import { play } from '../engine/audio.js?v=55';
 
 const SCALE = [
   { v: 1, emoji: '😡', label: '绝非' },
@@ -51,6 +51,7 @@ export class Intro {
       '<div class="intro-stage">' +
       '  <div class="intro-hint" id="introHint"><span>一个模糊的声音叫出了你的名字（在 <b>___</b> 上填入你的名字）</span></div>' +
       '  <div class="intro-box" id="introBox">' +
+      '    <button class="intro-back hidden" id="introBack" type="button">‹ 返回上一题</button>' +
       '    <div class="intro-text" id="introText"></div>' +
       '    <div class="intro-choices" id="introChoices"></div>' +
       '  </div>' +
@@ -63,7 +64,13 @@ export class Intro {
       text: this.root.querySelector('#introText'),
       choices: this.root.querySelector('#introChoices'),
       progress: this.root.querySelector('#introProgress'),
+      back: this.root.querySelector('#introBack'),
     };
+    // 右上角「返回上一题」：回到前一题重新作答（第一题时禁用）
+    this.el.back.addEventListener('click', (e) => {
+      e.stopPropagation();
+      this.backQuestion();
+    });
     // 点对话框可以跳过打字；点空白处等同确认
     this.el.box.addEventListener('click', (e) => {
       if (e.target.closest('input, button')) return;
@@ -79,7 +86,9 @@ export class Intro {
 
   start() {
     this.root.classList.remove('hidden', 'white', 'fading');
-    this.run().catch((e) => console.error('[intro]', e));
+    this.run().catch((e) => {
+      if (!this.dead) console.error('[intro]', e);
+    });
   }
 
   // ---------- 键盘 / 手柄 ----------
@@ -111,6 +120,8 @@ export class Intro {
     }
     if (this.stage === 'avatar') return this.avatarKey(a);
     if (this.stage === 'name') return this.nameKey(a);
+    // 十问里按返回键（Backspace / Esc）= 回上一题
+    if (a === 'cancel' && this.qToken) return this.backQuestion();
     if (a === 'up' || a === 'left') { this.moveFocus(-1); return true; }
     if (a === 'down' || a === 'right') { this.moveFocus(1); return true; }
     if (a === 'confirm') {
@@ -263,6 +274,9 @@ export class Intro {
     this.dead = true;
     clearInterval(this.typing?.timer);
     this.typing = null;
+    this.qToken = null;
+    this.qResolve = null;
+    this.el?.back?.classList.add('hidden');
     this.offKey?.();
   }
 
@@ -522,20 +536,21 @@ export class Intro {
     this.el.hint.innerHTML = '<span>一个模糊的声音叫出了你的名字（在 <b>___</b> 上填入你的名字）</span>';
   }
 
-  /** 跑一轮 10 题，返回最高的维度 key */
-  async playRound() {
-    this.round += 1;
-    const qs = drawTest(Math.random, this.round > 1 ? this.usedTexts : []);
-    for (const q of qs) if (!this.usedTexts.includes(q.text)) this.usedTexts.push(q.text);
-    const answers = [];
-
-    for (let i = 0; i < qs.length; i++) {
-      this.el.progress.textContent = '第 ' + (i + 1) + ' / ' + qs.length + ' 题';
-      await this.type(qs[i].text);
-      this.el.choices.innerHTML = '';
-      this.el.choices.classList.add('scale');
-      this.focusIdx = 0;
-      const v = await new Promise((resolve) => {
+  /** 单题：打字 → 五个选项；返回 { v } 或 { back: true } */
+  async askOne(q, idx, total) {
+    this.qIdx = idx;
+    this.el.progress.textContent = '第 ' + (idx + 1) + ' / ' + total + ' 题';
+    this.el.choices.innerHTML = '';
+    this.el.choices.classList.add('scale');
+    this.focusIdx = 0;
+    this.el.back.disabled = idx === 0;
+    const token = {};
+    this.qToken = token;
+    const typed = this.type(q.text);
+    const answer = await new Promise((resolve) => {
+      this.qResolve = resolve;
+      typed.then(() => {
+        if (this.qToken !== token) return;
         SCALE.forEach((s) => {
           const b = document.createElement('button');
           b.className = 'intro-btn scale-btn';
@@ -548,17 +563,68 @@ export class Intro {
           b.appendChild(face);
           b.appendChild(lab);
           b.addEventListener('click', () => {
+            if (this.qToken !== token) return;
             play('click');
+            this.qToken = null;
+            this.qResolve = null;
             this.el.choices.classList.remove('scale');
             this.el.choices.innerHTML = '';
-            resolve(s.v);
+            resolve({ v: s.v });
           });
           this.el.choices.appendChild(b);
         });
         this.markFocus();
       });
-      answers.push(v);
+    });
+    if (this.qToken === token) this.qToken = null;
+    return answer;
+  }
+
+  /** 回上一题：正在打字就先跳完，再退回去重答 */
+  backQuestion() {
+    if (!this.qToken) return false;
+    if (this.qIdx === 0) {
+      // 第一题没有上一题，只把打字跳过
+      this.skipTyping();
+      return true;
     }
+    clearInterval(this.typing?.timer);
+    this.typing = null;
+    const r = this.qResolve;
+    this.qResolve = null;
+    this.qToken = null;
+    this.el.choices.classList.remove('scale');
+    this.el.choices.innerHTML = '';
+    this.el.back.disabled = true;
+    play('click');
+    r?.({ back: true });
+    return true;
+  }
+
+  /** 跑一轮 10 题，返回最高的维度 key */
+  async playRound() {
+    this.round += 1;
+    const qs = drawTest(Math.random, this.round > 1 ? this.usedTexts : []);
+    for (const q of qs) if (!this.usedTexts.includes(q.text)) this.usedTexts.push(q.text);
+    const answers = [];
+    this.el.back.classList.remove('hidden');
+    let i = 0;
+    while (i < qs.length) {
+      const r = await this.askOne(qs[i], i, qs.length);
+      if (this.dead) {
+        this.el.back.classList.add('hidden');
+        throw new Error('intro killed');
+      }
+      if (r && r.back) {
+        i = Math.max(0, i - 1);
+        answers.length = i;
+        continue;
+      }
+      answers[i] = r.v;
+      i += 1;
+    }
+    this.el.back.classList.add('hidden');
+    this.qIdx = -1;
 
     this.el.progress.textContent = '';
     const scored = scoreTest(qs, answers);
@@ -579,6 +645,7 @@ export class Intro {
   async finish(result) {
     this.pendingResult = result;
     this.applyToGame(result);
+    this.el.back.classList.add('hidden');
     this.root.classList.add('hidden');
     this.offKey?.();
     this.onDone?.(result);

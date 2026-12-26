@@ -1,6 +1,6 @@
 // 任务面板：一条任务一张卡，分点逐条打勾
-import { MenuWindow } from './ui.js?v=52';
-import { listQuests, KIND_NAME } from '../data/quests.js?v=52';
+import { MenuWindow } from './ui.js?v=55';
+import { listQuests, KIND_NAME } from '../data/quests.js?v=55';
 
 let win = null;
 

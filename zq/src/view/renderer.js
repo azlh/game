@@ -1,7 +1,7 @@
-import { TILE, FACTIONS, PLAYER } from '../config.js?v=52';
-import { pathTo, key } from '../engine/grid.js?v=52';
-import { statusList } from '../engine/status.js?v=52';
-import { NIGHT_VISION } from '../engine/terrain.js?v=52';
+import { TILE, FACTIONS, PLAYER } from '../config.js?v=55';
+import { pathTo, key } from '../engine/grid.js?v=55';
+import { statusList } from '../engine/status.js?v=55';
+import { NIGHT_VISION } from '../engine/terrain.js?v=55';
 
 const CN_FONT = '"Noto Serif SC", "Songti SC", "SimSun", serif';
 

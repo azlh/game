@@ -1,9 +1,9 @@
 // 单位工厂与派生属性
 // 六大属性 → 活力(HP) / 精力(MP) / 信心 / 物攻 / 策攻 / 防御 / 闪避 / 回击 / 暴击 / 策攻闪避
-import { CLASSES, patternOf, WEAPONS } from '../data/classes.js?v=52';
-import { SKILLS } from '../data/skills.js?v=52';
-import { STAT, COMBAT } from '../config.js?v=52';
-import { atkMul, stratMul, defMul, effMov } from './status.js?v=52';
+import { CLASSES, patternOf, WEAPONS } from '../data/classes.js?v=55';
+import { SKILLS } from '../data/skills.js?v=55';
+import { STAT, COMBAT } from '../config.js?v=55';
+import { atkMul, stratMul, defMul, effMov } from './status.js?v=55';
 
 const r1 = (n) => Math.round(n * 10) / 10;
 

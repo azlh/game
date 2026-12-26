@@ -1,24 +1,24 @@
-import { parseMap } from './map.js?v=52';
-import { createUnit, recalc } from './unit.js?v=52';
+import { parseMap } from './map.js?v=55';
+import { createUnit, recalc } from './unit.js?v=55';
 import {
   calcDamage, stratDamage, effectiveness, hitChance, critChance,
   riposteChance, comboChance, stratChance,
-} from './combat.js?v=52';
-import { tileCanHit } from './grid.js?v=52';
-import { SKILLS, inRangeOf } from '../data/skills.js?v=52';
-import { CLASSES } from '../data/classes.js?v=52';
+} from './combat.js?v=55';
+import { tileCanHit } from './grid.js?v=55';
+import { SKILLS, inRangeOf } from '../data/skills.js?v=55';
+import { CLASSES } from '../data/classes.js?v=55';
 import {
   addStatus, removeStatus, clearAllStatus, hasStatus, tickStatuses, turnBlocked, statusList, STATUS,
-} from './status.js?v=52';
+} from './status.js?v=55';
 import {
   FACTIONS, MUL, COMBAT, PLAYER, ENEMY, MAX_TURNS, LEADER_DEFEAT_ENDS,
   WEATHERS, WEATHER_CHANGE, EXP, PROMOTE_LV,
-} from '../config.js?v=52';
+} from '../config.js?v=55';
 import {
   envMod, WEATHER_HAZARD, nearMountain, isNightTurn, dayInCycle,
   NIGHT_VISION, DAY_TURNS, NIGHT_TURNS, terrainRule,
-} from './terrain.js?v=52';
-import { expNeedOf } from '../data/balance.js?v=52';
+} from './terrain.js?v=55';
+import { expNeedOf } from '../data/balance.js?v=55';
 
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 /** 升到下一级所需经验（曲线在 data/balance.js） */

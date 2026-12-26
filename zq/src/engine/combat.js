@@ -1,8 +1,8 @@
 // 战斗结算：相克、伤害、命中/闪避、暴击、连击、回击、策略
-import { COUNTER, MUL, COMBAT } from '../config.js?v=52';
-import { attackPower, defendPower, stratPower, moraleRatio } from './unit.js?v=52';
-import { hitDelta } from './status.js?v=52';
-import { tileCanHit } from './grid.js?v=52';
+import { COUNTER, MUL, COMBAT } from '../config.js?v=55';
+import { attackPower, defendPower, stratPower, moraleRatio } from './unit.js?v=55';
+import { hitDelta } from './status.js?v=55';
+import { tileCanHit } from './grid.js?v=55';
 
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
