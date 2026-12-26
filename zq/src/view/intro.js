@@ -3,14 +3,14 @@
 //       → 不是我 → 算了（回评语）/ 好（再来 10 题）
 //       → 两轮凑成「尽责+宜人」= 医者、「神经质+外倾」= 雅客，否则以第二轮为准
 //       → 进入白屏剧情
-import { PLAYER } from '../config.js?v=35';
-import { CLASSES } from '../data/classes.js?v=35';
-import { recalc } from '../engine/unit.js?v=35';
-import { drawTest, scoreTest, resultOf, mergeRounds, commentText } from '../data/personality.js?v=35';
-import { readAvatar, writeAvatar } from '../data/portraits.js?v=35';
-import { FACE_SHAPES, HAIRS, EYES, BROWS, ACCS, SKIN_PAL, HAIR_PAL, BROW_PAL, ACC_PAL, loadCfg, saveCfg, avatarDataUrl, paintPreview } from '../data/avatarGen.js?v=35';
-import { keymap } from './keymap.js?v=35';
-import { play } from '../engine/audio.js?v=35';
+import { PLAYER } from '../config.js?v=52';
+import { CLASSES } from '../data/classes.js?v=52';
+import { recalc } from '../engine/unit.js?v=52';
+import { drawTest, scoreTest, resultOf, mergeRounds, commentText } from '../data/personality.js?v=52';
+import { readAvatar, writeAvatar } from '../data/portraits.js?v=52';
+import { FACE_SHAPES, HAIRS, EYES, BROWS, MOUTHS, SKIN_PAL, HAIR_PAL, BROW_PAL, EYE_PAL, loadCfg, saveCfg, avatarDataUrl, paintPreview, ensureAssets } from '../data/avatarGen.js?v=52';
+import { keymap } from './keymap.js?v=52';
+import { play } from '../engine/audio.js?v=52';
 
 const SCALE = [
   { v: 1, emoji: '😡', label: '绝非' },
@@ -25,9 +25,9 @@ const NAME_KEY = 'nz_player_name';
 const AV_GROUPS = [
   { name: '脸型', list: FACE_SHAPES, key: 'face', hue: 'hSkin', hueName: '肤色', pal: SKIN_PAL },
   { name: '发型', list: HAIRS, key: 'hair', hue: 'hHair', hueName: '发色', pal: HAIR_PAL },
-  { name: '眼型', list: EYES, key: 'eye', hue: 'hEye', hueName: '瞳色', pal: HAIR_PAL },
+  { name: '眼型', list: EYES, key: 'eye', hue: 'hEye', hueName: '瞳色', pal: EYE_PAL },
   { name: '眉毛', list: BROWS, key: 'brow', hue: 'hBrow', hueName: '眉色', pal: BROW_PAL },
-  { name: '配饰', list: ACCS, key: 'acc', hue: 'hAcc', hueName: '饰品色', pal: ACC_PAL },
+  { name: '嘴型', list: MOUTHS, key: 'mouth', hue: null, hueName: '', pal: null },
 ];
 
 export class Intro {
@@ -406,11 +406,14 @@ export class Intro {
     this.el.choices.classList.add('avatar-build');
 
     const cfg = loadCfg();
+    ensureAssets();
     const wrap = document.createElement('div');
     wrap.className = 'av-build';
     wrap.innerHTML =
       '<div class="av-left">' +
-      '  <canvas id="avPreview" class="av-preview" width="192" height="192"></canvas>' +
+      '  <div class="av-frame">' +
+      '    <canvas id="avPreview" class="av-preview" width="256" height="256"></canvas>' +
+      '  </div>' +
       '  <div class="av-tools">' +
       '    <button class="intro-btn" id="avRandom" type="button">随机</button>' +
       '    <button class="intro-btn primary" id="avOk" type="button">就这张</button>' +
@@ -424,12 +427,18 @@ export class Intro {
       (g) =>
         `<div class="av-row" data-key="${g.key}">` +
         `<span class="av-name">${g.name}</span>` +
+        `<div class="av-ctl">` +
         `<button class="av-arrow" type="button" data-d="-1">‹</button>` +
         `<span class="av-val">${g.list[cfg[g.key]]}</span>` +
         `<button class="av-arrow" type="button" data-d="1">›</button>` +
-        `<label class="av-color"><span>${g.hueName}</span>` +
-        `<input type="range" min="0" max="${g.pal.length - 1}" step="1" value="${cfg[g.hue]}" data-hue="${g.hue}" ` +
-        `style="background:linear-gradient(90deg,${g.pal.join(',')})" /></label>` +
+        `</div>` +
+        (g.hue
+          ? `<label class="av-color">` +
+            `<input type="range" min="0" max="${g.pal.length - 1}" step="1" value="${cfg[g.hue]}" data-hue="${g.hue}" ` +
+            `style="background:linear-gradient(90deg,${g.pal.join(',')})" />` +
+            `<span>${g.hueName}</span>` +
+            `</label>`
+          : `<span class="av-color dim">—</span>`) +
         `</div>`
     ).join('');
 
@@ -460,12 +469,12 @@ export class Intro {
     wrap.querySelector('#avRandom').addEventListener('click', () => {
       AV_GROUPS.forEach((g) => {
         cfg[g.key] = Math.floor(Math.random() * g.list.length);
-        cfg[g.hue] = Math.floor(Math.random() * g.pal.length);
+        if (g.hue) cfg[g.hue] = Math.floor(Math.random() * g.pal.length);
       });
       rows.forEach((row) => {
         const g = AV_GROUPS.find((x) => x.key === row.dataset.key);
         row.querySelector('.av-val').textContent = g.list[cfg[g.key]];
-        row.querySelector('input[data-hue]').value = cfg[g.hue];
+        if (g.hue) row.querySelector('input[data-hue]').value = cfg[g.hue];
       });
       paint();
       play('click');
@@ -482,6 +491,7 @@ export class Intro {
       });
     });
 
+    await ensureAssets();
     this.playerAvatar = avatarDataUrl(cfg);
     writeAvatar(this.playerAvatar);
     saveCfg(cfg);

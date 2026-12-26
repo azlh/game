@@ -1,10 +1,10 @@
 // 系统窗口：存档 / 操作（键位自定义）/ 设置 / 返回首页
 // 小世界和战场共用
-import { MenuWindow, Cross, toast, ask } from './ui.js?v=35';
-import { keymap, ACTIONS, ACTION_NAME, DEFAULT_GAMEPAD, DEFAULT_KEYBOARD, KEY_LABEL } from './keymap.js?v=35';
-import { settings, applyVolume, setBrightness, setTextSpeed, toggleAnim } from './settings.js?v=35';
-import { listSlots, readSlot, writeSlot, deleteSlot, buildSaveData, fmtTime } from '../engine/save.js?v=35';
-import { getVolume, play } from '../engine/audio.js?v=35';
+import { MenuWindow, Cross, toast, ask } from './ui.js?v=52';
+import { keymap, ACTIONS, ACTION_NAME, DEFAULT_GAMEPAD, DEFAULT_KEYBOARD, KEY_LABEL } from './keymap.js?v=52';
+import { settings, applyVolume, setBrightness, setTextSpeed, toggleAnim } from './settings.js?v=52';
+import { listSlots, readSlot, writeSlot, deleteSlot, buildSaveData, fmtTime } from '../engine/save.js?v=52';
+import { getVolume, play } from '../engine/audio.js?v=52';
 
 export function createSystemWindow(ctx = {}) {
   const { game, onHome } = ctx;

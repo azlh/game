@@ -1,9 +1,9 @@
 // 单位工厂与派生属性
 // 六大属性 → 活力(HP) / 精力(MP) / 信心 / 物攻 / 策攻 / 防御 / 闪避 / 回击 / 暴击 / 策攻闪避
-import { CLASSES, patternOf, WEAPONS } from '../data/classes.js?v=35';
-import { SKILLS } from '../data/skills.js?v=35';
-import { STAT, COMBAT } from '../config.js?v=35';
-import { atkMul, stratMul, defMul, effMov } from './status.js?v=35';
+import { CLASSES, patternOf, WEAPONS } from '../data/classes.js?v=52';
+import { SKILLS } from '../data/skills.js?v=52';
+import { STAT, COMBAT } from '../config.js?v=52';
+import { atkMul, stratMul, defMul, effMov } from './status.js?v=52';
 
 const r1 = (n) => Math.round(n * 10) / 10;
 
@@ -18,7 +18,7 @@ export function createUnit(def, faction) {
     clsName: cls.name,
     tier: cls.tier,
     lv: def.lv || 1,
-    exp: 0,
+    exp: def.exp || 0,        // 队伍记录里带着的零头经验，不能在这里丢掉
     stat: { ...def.stat },
     weapon: def.weapon || cls.weapon,
     skills: def.skills === 'ALL' ? Object.keys(SKILLS) : (def.skills || []).slice(),
@@ -26,6 +26,8 @@ export function createUnit(def, faction) {
     items: (def.items || []).map((i) => ({ ...i })),
     status: {},
     leader: !!def.leader,
+    // 友军 NPC：算我方阵营（会被敌方打、也算「我方还有人」），但玩家不能选中/操控
+    npc: !!def.npc,
     x: def.x,
     y: def.y,
     done: false,
@@ -43,7 +45,7 @@ export function createUnit(def, faction) {
 
 /**
  * 重算派生值。fill=true 时把三条槽拉满（新建/转职用），否则只做上限裁剪。
- * 等级成长：每级 +1%（config.STAT.lvGrowth）
+ * 等级成长：每级 +STAT.lvGrowth（当前 4%，见 data/balance.js 的 LEVEL.growth）
  */
 export function recalc(u, fill = false) {
   const c = CLASSES[u.cls];

@@ -1,8 +1,8 @@
-import { FACTIONS } from '../config.js?v=35';
-import { CLASSES, rangeLabel, weaponsOf, WEAPONS } from '../data/classes.js?v=35';
-import { skillsOf, canCast, ELEMENTS, TIER_NAME, describe } from '../data/skills.js?v=35';
-import { statusList } from '../engine/status.js?v=35';
-import { keymap } from './keymap.js?v=35';
+import { FACTIONS } from '../config.js?v=52';
+import { CLASSES, rangeLabel, weaponsOf, WEAPONS } from '../data/classes.js?v=52';
+import { skillsOf, canCast, ELEMENTS, TIER_NAME, describe } from '../data/skills.js?v=52';
+import { statusList } from '../engine/status.js?v=52';
+import { keymap } from './keymap.js?v=52';
 
 const pct = (v) => `${Math.round(v * 100)}%`;
 const one = (v) => Math.round(v * 10) / 10;

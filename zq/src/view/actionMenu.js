@@ -1,6 +1,6 @@
 // 战场指令：↑攻击 →技能 ↓待命 ←道具（统一用 Cross 十字悬浮窗渲染）
-import { TILE } from '../config.js?v=35';
-import { Cross } from './ui.js?v=35';
+import { TILE } from '../config.js?v=52';
+import { Cross } from './ui.js?v=52';
 
 export class ActionMenu {
   constructor(stage, canvas, game, onPick) {

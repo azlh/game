@@ -1,7 +1,7 @@
 // 通用界面组件：十字悬浮窗 + 标签页窗口 + 通用弹窗 + 小提示
 // 约定：所有窗口都能用 方向键/摇杆 选、确认键点、返回键关；点窗外＝返回。
-import { keymap } from './keymap.js?v=35';
-import { play } from '../engine/audio.js?v=35';
+import { keymap } from './keymap.js?v=52';
+import { play } from '../engine/audio.js?v=52';
 
 const DIRS = ['up', 'right', 'down', 'left'];
 

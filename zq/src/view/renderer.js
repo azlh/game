@@ -1,7 +1,7 @@
-import { TILE, FACTIONS, PLAYER } from '../config.js?v=35';
-import { pathTo, key } from '../engine/grid.js?v=35';
-import { statusList } from '../engine/status.js?v=35';
-import { NIGHT_VISION } from '../engine/terrain.js?v=35';
+import { TILE, FACTIONS, PLAYER } from '../config.js?v=52';
+import { pathTo, key } from '../engine/grid.js?v=52';
+import { statusList } from '../engine/status.js?v=52';
+import { NIGHT_VISION } from '../engine/terrain.js?v=52';
 
 const CN_FONT = '"Noto Serif SC", "Songti SC", "SimSun", serif';
 
@@ -99,6 +99,7 @@ export class Renderer {
     ctx.save();
     ctx.translate(-this.cam.x, -this.cam.y);
     this.drawTerrain();
+    this.drawChannels();
 
     const c = this.ctrl;
     if (c && c.mode === 'move' && c.moveInfo) {
@@ -207,6 +208,21 @@ export class Renderer {
   drawDeco(type, px, py) {
     const ctx = this.ctx;
     switch (type) {
+      case 'trail':
+        // 山道：碎石与凿痕
+        ctx.fillStyle = 'rgba(232,224,204,0.22)';
+        for (const [ox, oy, r] of [[10, 14, 2.4], [26, 20, 2], [34, 34, 2.6], [16, 32, 1.8]]) {
+          ctx.beginPath();
+          ctx.arc(px + ox, py + oy, r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.strokeStyle = 'rgba(0,0,0,0.16)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(px + 6, py + 26);
+        ctx.lineTo(px + 42, py + 26);
+        ctx.stroke();
+        break;
       case 'forest':
         ctx.fillStyle = 'rgba(18,36,18,0.75)';
         for (const [ox, oy, s] of [[12, 30, 9], [26, 22, 11], [34, 34, 8]]) {
@@ -319,6 +335,33 @@ export class Renderer {
       default:
         break;
     }
+  }
+
+  // ---------- 山门通道 ----------
+  /** 灵山各战场上的「某某山通道」：直接标在那一格上，能走的用金色边框 */
+  drawChannels() {
+    const list = this.game.mapDef?.channels;
+    if (!Array.isArray(list) || !list.length) return;
+    const ctx = this.ctx;
+    ctx.save();
+    ctx.font = `700 10px ${CN_FONT}`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    for (const ch of list) {
+      const px = ch.x * TILE + TILE / 2;
+      const py = ch.y * TILE + TILE / 2;
+      if (px < this.cam.x - TILE || px > this.cam.x + this.vw + TILE) continue;
+      if (py < this.cam.y - TILE || py > this.cam.y + this.vh + TILE) continue;
+      const w = ctx.measureText(ch.name).width + 8;
+      ctx.fillStyle = ch.to ? 'rgba(26,42,32,0.86)' : 'rgba(16,18,24,0.72)';
+      ctx.fillRect(px - w / 2, py - 7, w, 14);
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = ch.to ? 'rgba(246,214,132,0.8)' : 'rgba(255,255,255,0.22)';
+      ctx.strokeRect(px - w / 2 + 0.5, py - 6.5, w - 1, 13);
+      ctx.fillStyle = ch.to ? '#f6d684' : '#cfd6dd';
+      ctx.fillText(ch.name, px, py + 0.5);
+    }
+    ctx.restore();
   }
 
   // ---------- 高亮 ----------

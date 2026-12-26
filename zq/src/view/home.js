@@ -1,8 +1,8 @@
 // 首页：背景插画 + 四个入口（继续游戏 / 开始新轮 / 收藏成就 / 关于游戏）
-import { openSlots } from './slotPicker.js?v=35';
-import { list as achievementList, count as achievementCount } from '../data/achievements.js?v=35';
-import { play } from '../engine/audio.js?v=35';
-import { keymap } from './keymap.js?v=35';
+import { openSlots } from './slotPicker.js?v=52';
+import { list as achievementList, count as achievementCount } from '../data/achievements.js?v=52';
+import { play } from '../engine/audio.js?v=52';
+import { keymap } from './keymap.js?v=52';
 
 export class Home {
   constructor(opts = {}) {

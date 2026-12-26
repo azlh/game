@@ -22,6 +22,7 @@ export const WHEELED = ['chariot', 'cannon'];
 export const TERRAIN_RULES = {
   plain:   { },
   road:    { },
+  trail:   { note: '山道：人工凿出的石径，通行无碍，连着各处山门通道' },
   forest:  {
     block: ['cavalry', 'heavycav', 'hussar', 'horsebow', 'chariot', 'gunner', 'cannon'],
     slow: true, boost: 'li', weak: 'xun',

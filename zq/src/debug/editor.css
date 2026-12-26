@@ -97,15 +97,37 @@ h1 { font-size: 16px; margin: 0; letter-spacing: 2px; font-weight: 700; }
 }
 .chip.on { border-color: var(--gold); color: var(--gold); background: #332f20; }
 
-.footer-bar { position: sticky; bottom: 0; background: #171a21cc; backdrop-filter: blur(4px); border-top: 1px solid var(--line); padding: 8px 0; display: flex; gap: 8px; }
+.footer-bar { position: static; margin-top: 10px; background: #171a21cc; border-top: 1px solid var(--line); padding: 8px 0; display: flex; gap: 8px; }
 
 /* 战局编辑器 */
-.map-wrap { display: flex; gap: 18px; flex-wrap: wrap; }
-#mapCanvas { background: #10131a; border: 1px solid var(--line); border-radius: 8px; cursor: crosshair; }
+.map-wrap { display: flex; gap: 18px; flex-wrap: wrap; align-items: flex-start; }
+#mapCanvas { background: #10131a; border: 1px solid var(--line); border-radius: 8px; cursor: crosshair; max-width: 100%; height: auto; }
+.new-extra { display: inline-flex; gap: 4px; }
+.new-extra .btn { white-space: nowrap; }
 .palette { display: flex; flex-wrap: wrap; gap: 5px; max-width: 420px; }
 .pal-btn { display: flex; align-items: center; gap: 5px; border: 1px solid var(--line); background: var(--panel2); border-radius: 6px; padding: 3px 8px; cursor: pointer; color: var(--text); font: inherit; font-size: 12px; }
-.pal-btn.on { border-color: var(--gold); color: var(--gold); }
+.pal-btn.on { border-color: var(--gold); color: var(--gold); background: #332f20; }
 .pal-sw { width: 12px; height: 12px; border-radius: 3px; border: 1px solid #0006; }
+
+/* 出生点工具 */
+.map-side { display: flex; flex-direction: column; gap: 10px; flex: 1; min-width: 300px; max-width: 380px; }
+.tool-box { border: 1px solid var(--line); border-radius: 8px; background: var(--panel); padding: 8px 10px; }
+.tool-box h4 { margin: 0 0 6px; font-size: 12px; letter-spacing: 1px; color: var(--gold); font-weight: 600; }
+.tool-box h4 .hint { margin-left: 6px; letter-spacing: 0; font-weight: 400; }
+.tool-box .palette { max-width: none; }
+.tool-box .hint { display: block; margin: 6px 0 0; line-height: 1.5; }
+.unit-list { margin-top: 8px; max-height: 250px; overflow: auto; border-top: 1px solid var(--line); }
+.unit-row {
+  display: flex; align-items: center; gap: 6px; padding: 3px 6px; cursor: pointer;
+  border-bottom: 1px solid #24272f; font-size: 12px;
+}
+.unit-row:hover { background: #20242d; }
+.unit-row.on { background: #2b2a20; box-shadow: inset 2px 0 0 var(--gold); }
+.unit-row .idtag { color: var(--gold); font-size: 11px; }
+.unit-row small { color: var(--muted); font-size: 11px; }
+.unit-row .pos { margin-left: auto; color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.unit-row.at .pos { color: #9bd3a8; }
+.unit-row .row-del { padding: 0 6px; }
 
 .check-list { display: flex; flex-direction: column; gap: 6px; }
 .check-item { padding: 6px 10px; border-radius: 6px; background: var(--panel); border-left: 3px solid var(--green); }

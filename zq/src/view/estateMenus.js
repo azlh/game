@@ -1,21 +1,19 @@
 // 小世界的菜单：任务 / 整队 / 仓库 / 系统（十字悬浮窗进入）
-import { MenuWindow, Cross, toast } from './ui.js?v=35';
-import { UnitModal } from './unitModal.js?v=35';
-import { PLAYER } from '../config.js?v=35';
-import { ROOMS } from '../data/estate.js?v=35';
-import { ACHIEVEMENTS, unlocked } from '../data/achievements.js?v=35';
-import { loadParty, saveParty } from '../data/party.js?v=35';
-import { loadBag, dropItem, togglePin, KINDS, KIND_ORDER } from '../data/bag.js?v=35';
-import { SKILLS } from '../data/skills.js?v=35';
-import { CLASSES } from '../data/classes.js?v=35';
-import { TERRAIN, WEATHERS } from '../config.js?v=35';
-import { recalc } from '../engine/unit.js?v=35';
+import { MenuWindow, Cross, toast } from './ui.js?v=52';
+import { UnitModal } from './unitModal.js?v=52';
+import { PLAYER } from '../config.js?v=52';
+import { ROOMS } from '../data/estate.js?v=52';
+import { listQuests, KIND_NAME } from '../data/quests.js?v=52';
+import { openQuestPanel, questPanelOpen } from './questPanel.js?v=52';
+import { ACHIEVEMENTS, unlocked } from '../data/achievements.js?v=52';
+import { loadParty, saveParty } from '../data/party.js?v=52';
+import { loadBag, dropItem, togglePin, KINDS, KIND_ORDER } from '../data/bag.js?v=52';
+import { SKILLS } from '../data/skills.js?v=52';
+import { CLASSES } from '../data/classes.js?v=52';
+import { TERRAIN, WEATHERS } from '../config.js?v=52';
+import { recalc } from '../engine/unit.js?v=52';
 
-const TASKS = [
-  { name: '主线 · 出灵山', desc: '击破守在山门的四只灵兽，把裂缝补上。', done: false },
-  { name: '支线 · 收拾宅院', desc: '把 12 处未解锁的房间打开（随剧情推进）。', done: false },
-  { name: '支线 · 认识龙马', desc: '在正堂与龙马说话，问清小世界的规矩。', done: true },
-];
+const TASKS = [];
 
 export class EstateMenus {
   constructor(opts = {}) {
@@ -96,7 +94,7 @@ export class EstateMenus {
   }
 
   get open() {
-    return this.cross.open || !!this.win?.open || !!this.sysWin?.open || !!this.unitModal?.visible;
+    return this.cross.open || !!this.win?.open || !!this.sysWin?.open || !!this.unitModal?.visible || questPanelOpen();
   }
 
   isOpen() {
@@ -115,11 +113,19 @@ export class EstateMenus {
         { id: 'ach', label: '成就' },
       ],
       rows: (tab) => {
-        if (tab === 'task') return TASKS.map((t) => ({ label: t.name, value: t.done ? '已完成' : '进行中' }));
+        if (tab === 'task') {
+          const qs = listQuests();
+          if (!qs.length) return [{ label: '还没有接到任务', value: '去和龙马、神龟聊聊' }];
+          return qs.map((q) => ({
+            label: `${KIND_NAME[q.kind] || ''} · ${q.name}`,
+            value: q.done ? '已完成' : `${q.steps.filter((s) => s.done).length}/${q.steps.length}`,
+            onPick: () => { this.win?.close(); openQuestPanel('all'); },
+          }));
+        }
         if (tab === 'place') {
           return ROOMS.map((r) => ({
-            label: r.name,
-            value: r.locked ? '未解锁' : r.act ? '可进入' : '开放',
+            label: `${r.r},${r.c} ${r.name}${(r.cw || 1) > 1 || (r.rh || 1) > 1 ? `（${r.rh || 1}×${r.cw || 1}）` : ''}`,
+            value: r.locked ? '年久失修' : r.act === 'battle' ? '通向灵山' : r.act ? '可进入' : '开放',
           }));
         }
         if (tab === 'ach') {

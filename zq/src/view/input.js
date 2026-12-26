@@ -1,14 +1,14 @@
-import { moveRange, attackTilesFor, key } from '../engine/grid.js?v=35';
+import { moveRange, attackTilesFor, key } from '../engine/grid.js?v=52';
 import {
   skillByKey, skillsOf, canCast, canCastAny, inRangeOf, describe,
-} from '../data/skills.js?v=35';
-import { playCombatEvents } from './floaters.js?v=35';
-import { keymap } from './keymap.js?v=35';
-import { Cross, MenuWindow, Modal, toast } from './ui.js?v=35';
-import { settings } from './settings.js?v=35';
-import { terrainRule } from '../engine/terrain.js?v=35';
-import { PLAYER } from '../config.js?v=35';
-import { loadBag, KINDS } from '../data/bag.js?v=35';
+} from '../data/skills.js?v=52';
+import { playCombatEvents } from './floaters.js?v=52';
+import { keymap } from './keymap.js?v=52';
+import { Cross, MenuWindow, Modal, toast } from './ui.js?v=52';
+import { settings } from './settings.js?v=52';
+import { terrainRule } from '../engine/terrain.js?v=52';
+import { PLAYER } from '../config.js?v=52';
+import { loadBag, KINDS } from '../data/bag.js?v=52';
 
 /**
  * 输入控制器：把鼠标/键盘意图翻译成引擎动作

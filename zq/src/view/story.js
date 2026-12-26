@@ -1,8 +1,15 @@
 // 开场剧情：河图洛书（白屏之后 → 进战局之前）
-// 步骤：{ bg, who, text, choices? }  who: me / friend / lib / longma / null(旁白)
-import { avatarSrc } from '../data/portraits.js?v=35';
-import { keymap } from './keymap.js?v=35';
-import { play } from '../engine/audio.js?v=35';
+//
+// 步骤格式：
+//   { bg, who, text }                    普通一句
+//   { ..., choices: [{ label, to?, reply?, favor? }] }   选项
+//   { ..., to: 'label' }                 说完之后跳到某个 label
+//   { ..., end: 'home' | 'game' }        收尾：home = 坏结局退回首页，game = 进小世界
+//   { mark: 'label' }                    只做跳转锚点，不显示
+// who: me / friend / lib / lm / sg / null(旁白)
+import { avatarSrc } from '../data/portraits.js?v=52';
+import { keymap } from './keymap.js?v=52';
+import { play } from '../engine/audio.js?v=52';
 
 const BG = {
   black: '',
@@ -15,99 +22,177 @@ const BG = {
 
 const SPEAKERS = {
   me: { name: '', color: '#f0d9a8' },
-  friend: { name: '陆晨', color: '#8fd0ff' },
-  lib: { name: '图书管理员', color: '#c9e08a' },
-  longma: { name: '龙马 · 神龟', color: '#7fe0d0' },
+  friend: { name: '陆晨', color: '#8fd0ff', pic: 'assets/portraits/friend.png' },
+  lib: { name: '图书管理员', color: '#c9e08a', pic: 'assets/portraits/librarian.png' },
+  lm: { name: '龙马', color: '#7fe0d0', pic: 'assets/portraits/lm.png' },
+  sg: { name: '神龟', color: '#a9d977', pic: 'assets/portraits/sg.png' },
 };
+
+const FAVOR_KEY = 'nz_favor';
 
 function script(name) {
   const N = name || '你';
   return [
-    { bg: 'black', who: 'me', text: '……你到底是谁？' },
-    { bg: 'black', who: 'longma', text: '我是龙马，我是神龟。' },
-    { bg: 'black', who: 'me', text: '龙马……神龟……' },
+    // ================= 梦 =================
+    { bg: 'black', who: null, text: '（声音没有停。黑暗深处，两点光慢慢浮上来。）' },
+    { bg: 'black', who: 'me', text: '……你们是谁？', choices: [
+      { label: '你们是谁？', to: 'd2' },
+      { label: '为什么你们在我梦里？', to: 'd2' },
+    ] },
+    { mark: 'd2' },
+    { bg: 'black', who: 'lm', text: '我们是龙马，和——' },
+    { bg: 'black', who: 'sg', text: '还有我，神龟～' },
+    { bg: 'black', who: null, text: '（一匹发光的马，一只笑眯眯的龟。梦里的光很薄。）' },
+    { bg: 'black', who: null, text: '（它们好像已经等了我很久。）', choices: [
+      { label: '龙马神龟？', to: 'd3' },
+      { label: '这个梦真奇怪。', to: 'd3' },
+    ] },
+    { mark: 'd3' },
+    { bg: 'black', who: 'lm', text: `我们马上就会见面……${N}。` },
     { bg: 'black', who: null, text: '（声音散了。像水面被人抹了一把。）' },
 
-    { bg: 'room', who: null, text: '（日光把窗帘照得发白。闹钟指向九点十七分。）' },
-    { bg: 'room', who: 'me', text: '（我什么时候回的床？我明明还在写卷子……）' },
-    {
-      bg: 'room',
-      who: null,
-      text: '（心口还留着那句话的余音，莫名其妙。）',
-      choices: [
-        { label: '（刚才那是梦？）', reply: 'me|梦得这么真，连声音的凉意都还在。' },
-        { label: '（龙马神龟，好像在哪听过。）', reply: null },
-      ],
-    },
-    { bg: 'room', who: null, text: '咣——咣——窗户被楼下的人拍了两下。' },
-    { bg: 'room', who: 'friend', text: `${N}！不是说好今天去图书馆吗？再磨蹭占不到座了！` },
-    { bg: 'room', who: 'me', text: '……现在几点？' },
-    { bg: 'room', who: 'friend', text: '九点二十。你那张脸，跟见了鬼似的。' },
-    { bg: 'room', who: null, text: '（我套上鞋，抓了书包就出门。）' },
+    // ================= 房间 =================
+    { bg: 'room', who: null, text: `${N}！` },
+    { bg: 'room', who: null, text: '（突然在自己房间里醒来，窗外有人一直在叫自己。）' },
+    { bg: 'room', who: null, text: `（${N}打开窗户看去，是死党陆晨。）` },
+    { bg: 'room', who: 'friend', text: `${N}！不是说你来我家找我，一起去图书馆吗？都要等到中午了！再不去都没位了！` },
+    { bg: 'room', who: null, text: `（${N}看向时钟，竟然一觉睡到了十点。）` },
+    { bg: 'room', who: 'friend', text: '赶紧出来啊！愣着干嘛？' },
+    { bg: 'room', who: null, text: '（套上了鞋，随手抓上书包就出了门。）' },
 
-    { bg: 'street', who: 'friend', text: '听说图书馆新收了一批旧书，连馆长都亲自去搬。' },
-    { bg: 'street', who: 'me', text: '陆晨，你听过“龙马神龟”吗？' },
-    { bg: 'street', who: 'friend', text: '听着像庙里那对石像。你问这个干吗？' },
-    { bg: 'street', who: 'me', text: '（我也不知道。这四个字从刚才起就在脑子里打转。）' },
+    // ================= 图书馆 =================
+    { bg: 'library', who: 'friend', text: '我就说吧！都没有位置了，都怪你！' },
+    { bg: 'library', who: 'lib', text: '同学，请不要大声喧哗。' },
+    { bg: 'library', who: 'friend', text: '抱歉，抱歉～' },
+    { bg: 'library', who: null, text: `（${N}看着坐满人的阅读区。）` },
 
-    { bg: 'library', who: null, text: '（旧图书馆的木头味，一进门就压在鼻子上。）' },
-    { bg: 'library', who: 'lib', text: '找书？新到的在里间，别乱翻上层，书架年头久了。' },
-    {
-      bg: 'library',
-      who: 'me',
-      text: '阿姨，我想问一下——“龙马神龟”是什么？',
-      choices: [
-        { label: '先问她知不知道这个说法', reply: null },
-        { label: '直接说：我想找《河图洛书》', reply: 'me|我想找一本书，叫《河图洛书》。' },
-      ],
-    },
-    { bg: 'library', who: 'lib', text: '龙马神龟啊……那是《河图洛书》的由来。' },
+    { mark: 'pick' },
+    { bg: 'library', who: null, text: '（接下来怎么办？）', choices: [
+      { label: '询问陆晨', to: 'qFriend' },
+      { label: '询问管理员', to: 'qLib' },
+      { label: '自行寻找', to: 'qSelf' },
+    ] },
+
+    // —— 问陆晨：答非所问，回到选择 ——
+    { mark: 'qFriend' },
+    { bg: 'library', who: 'friend', text: '龙马？那个打网球的吗？他为什么和忍者神龟打起来了？' },
+    { bg: 'library', who: null, text: '（……问错人了。）', to: 'pick' },
+
+    // —— 自己找：书太多，回到选择 ——
+    { mark: 'qSelf' },
+    { bg: 'library', who: null, text: `${N}望着海量的书架，立即打消了这个念头。` },
+    { bg: 'library', who: null, text: '（还是找个人问吧。）', to: 'pick' },
+
+    // —— 问管理员：河图洛书的由来 ——
+    { mark: 'qLib' },
+    { bg: 'library', who: 'lib', text: '龙马神龟？那不就是河图洛书的由来嘛。' },
+    { bg: 'library', who: null, text: '（这个名字，刚才在梦里听过。）', choices: [
+      { label: '和我讲讲吧', to: 'lore1' },
+      { label: '我梦到他们了', to: 'libSkip' },
+    ] },
+
+    { mark: 'lore1' },
     { bg: 'library', who: 'lib', text: '古书上说，伏羲时黄河里浮出一匹龙马，背上驮着图，就是“河图”；大禹治水时洛水里浮出一只神龟，背上驮着书，就是“洛书”。' },
+    { bg: 'library', who: null, text: '（她把书脊转过来给我看。）', choices: [
+      { label: '耐心听讲', to: 'lore2' },
+      { label: '我梦到他们了', to: 'libSkip' },
+    ] },
+
+    { mark: 'lore2' },
     { bg: 'library', who: 'lib', text: '一图一书，八卦与九畴都从这里来。后人拿它推天时、排兵阵，说得玄乎。' },
-    { bg: 'library', who: 'friend', text: '阿姨，那这书真有人见过？' },
-    { bg: 'library', who: 'lib', text: '见过的人不多。里间第三排最上层，有一册旧的，书脊是空的——谁也不敢动它。' },
-    { bg: 'library', who: null, text: '（陆晨被同学叫走了。我一个人往里间走。）' },
+    { bg: 'library', who: null, text: '（管理员停了停，像在等我问什么。）', choices: [
+      { label: '继续耐心听讲', to: 'lore3' },
+      { label: '我梦到他们了', to: 'libSkip' },
+    ] },
 
-    { bg: 'shelf', who: null, text: '（第三排，最上层。灰在光柱里浮着。）' },
-    { bg: 'shelf', who: 'me', text: '……就是它。书脊上没有字，可我知道它叫什么。' },
-    {
-      bg: 'shelf',
-      who: 'me',
-      text: '（手刚碰到书脊，指尖一凉。）',
-      choices: [
-        { label: '“《河图洛书》。”念出声', reply: null },
-        { label: '先抽出来看看', reply: null },
-      ],
-    },
+    { mark: 'lore3' },
+    { bg: 'library', who: 'lib', text: '说到底，河图洛书不是一本书，是一张图。天底下所有的位置、先后、命数，都画在那张图上。' },
+    { bg: 'library', who: 'lib', text: '真要考究，你去文化区第四排，那儿有一批上古神话和神兽的书。', to: 'afterLib' },
+
+    { mark: 'libSkip' },
+    { bg: 'library', who: 'lib', text: '梦到？哈哈，看你很感兴趣啊。' },
+    { bg: 'library', who: 'lib', text: '你去文化区第四排，可以找到有关的文献呢。', to: 'afterLib' },
+
+    { mark: 'afterLib' },
+    { bg: 'library', who: null, text: '（陆晨跑去漫画区看漫画了，自己一个人去看看吧。）' },
+
+    // ================= 书籍区 =================
+    { bg: 'shelf', who: null, text: `（${N}来到对应区域，翻了很多上古神话、神兽的书，越看越有意思。）` },
+    { bg: 'shelf', who: null, text: '（时光飞快，很快下午五点了，准备去漫画区找陆晨。）' },
+    { bg: 'shelf', who: null, text: '（路过最后一个书架，上面有一本很古老的书籍在发光。）' },
+    { bg: 'shelf', who: null, text: '（那光很淡，像有人在书页里点了一盏灯。）', choices: [
+      { label: '抽出来看', to: 'fall' },
+      { label: '轻轻抽出', to: 'fall' },
+    ] },
+
+    { mark: 'fall' },
     { bg: 'shelf', who: null, text: '轰——' },
-    { bg: 'shelf', who: null, text: '（整排书架朝我压下来。书页翻成一片白。）' },
+    { bg: 'shelf', who: null, text: `（整排书架突然朝${N}压来。速度极快，心里一惊，心想自己肯定躲不开。）` },
+    { bg: 'black', who: null, text: '（……似乎时间突然暂停了。书架明明已经倾斜，却没有倒下。）' },
 
-    { bg: 'black', who: 'longma', text: '别怕。你的身子还在书架底下，只是魂先到这儿了。' },
-    { bg: 'black', who: 'me', text: '你到底想干什么？' },
-    { bg: 'black', who: 'longma', text: '有人搅动时空。史书上的墨迹正在被一笔一笔擦掉。' },
-    { bg: 'black', who: 'longma', text: '河图洛书是这世间的底图。底图一乱，所有年代都要跟着塌。' },
-    { bg: 'black', who: 'me', text: '这跟我有什么关系？' },
-    { bg: 'black', who: 'longma', text: '你摸到它了。摸到的人，就得进去把它补回来。' },
-    { bg: 'void', who: 'longma', text: '这里是河图洛书的小世界。你看脚下——一格一格，都是没写完的命。' },
-    {
-      bg: 'void',
-      who: 'me',
-      text: '我怎么回原来的世界？',
-      choices: [
-        { label: '先问怎么回去', reply: null },
-        { label: '先问这里是什么地方', reply: 'me|这里……到底是什么地方？' },
-      ],
-    },
-    { bg: 'void', who: 'longma', text: '把被搅乱的时空一段一段扶正。补完了，路自然开。' },
-    { bg: 'void', who: 'me', text: '我一个人？' },
-    { bg: 'void', who: 'longma', text: '你一个人，挡不住那么多刀。' },
-    { bg: 'void', who: 'longma', text: '但你可以借力——借那些本该死在那一夜的人。' },
-    { bg: 'void', who: 'me', text: '借死人的力？' },
-    { bg: 'void', who: 'longma', text: '只要历史线没被改写，他们的命就还在原处。你替他们把那一夜打赢，他们便替你把路打通。' },
-    { bg: 'void', who: 'me', text: '……听起来像在骗人。' },
-    { bg: 'void', who: 'longma', text: '你可以不信。可书架已经压下来了，你没有第二个身子好醒。' },
-    { bg: 'void', who: null, text: '（光从脚下漫上来，一格一格，亮成棋盘。）' },
-    { bg: 'black', who: null, text: '（远处的鼓声，一下，又一下。）' },
+    { bg: 'black', who: 'sg', text: '还好我们跟着你，不然你现在就被压成饼了～' },
+    { bg: 'black', who: 'lm', text: '果然你就是天选之人，河图会对你显现。' },
+
+    { bg: 'black', who: null, text: '（一匹马，一只龟，就站在倾斜的书架底下。）', choices: [
+      { label: '你们是什么怪物？', to: 'rude' },
+      { label: '这是怎么回事？', to: 'rude' },
+      { label: '卧槽，时间暂停？', to: 'rude' },
+      { label: '谢谢你们', to: 'polite', favor: 'sg' },
+    ] },
+
+    { mark: 'rude' },
+    { bg: 'black', who: 'sg', text: '你这人真没礼貌。龟刚刚救了你，你不先和我说一声谢谢？', choices: [
+      { label: '沉默', to: 'rude2' },
+      { label: '谢谢', to: 'polite2', favor: 'sg' },
+    ] },
+    { mark: 'rude2' },
+    { bg: 'black', who: 'sg', text: '哼。' },
+    { bg: 'black', who: 'sg', text: '算了，救人一命胜造七级浮屠，龟不和你计较。', to: 'meet' },
+
+    { mark: 'polite2' },
+    { bg: 'black', who: 'sg', text: '哈哈，真有礼貌～', to: 'meet' },
+
+    { mark: 'polite' },
+    { bg: 'black', who: 'sg', text: '嘿嘿，还是你懂事～', to: 'meet' },
+
+    { mark: 'meet' },
+    { bg: 'black', who: 'lm', text: '有人搅乱了时空，我们需要天选之人去找出裂缝点。' },
+    { bg: 'black', who: null, text: '（龙马说得很慢，像在念一句念了很多年的话。）', choices: [
+      { label: '天选之人？', reply: 'sg|没错没错，就是你～', to: 'explain' },
+      { label: '关我什么事？', to: 'explain' },
+      { label: '又是俗套的拯救世界的故事？', to: 'explain' },
+    ] },
+
+    { mark: 'explain' },
+    { bg: 'black', who: 'lm', text: '如果你不找出裂缝点，这个世界就会毁灭。过去、现在、未来都会混乱在一起，时空会趋向崩坏。' },
+    { bg: 'black', who: 'sg', text: '简单点说，你不拯救世界，世界就会毁灭，那我就让你现在就压成肉饼。' },
+    { bg: 'black', who: 'lm', text: '神龟，你别捣乱。' },
+    { bg: 'black', who: 'lm', text: '你不愿协助我们，我们会去找另一个时空的你。' },
+    { bg: 'black', who: 'sg', text: '赶紧答应吧～和我们去拯救世界，到时候天道认可你，你可就成仙啦～' },
+
+    { bg: 'black', who: null, text: '（书架停在头顶上。灰落下来，落得很慢。）', choices: [
+      { label: '点头', to: 'yes' },
+      { label: '摇头', to: 'no' },
+    ] },
+
+    // —— 摇头：坏结局，退回首页 ——
+    { mark: 'no' },
+    { bg: 'black', who: 'lm', text: '……那就随你。' },
+    { bg: 'shelf', who: null, text: '（时间突然恢复正常。）' },
+    { bg: 'shelf', who: null, text: `三米高的整排铁书架，朝${N}压下——` },
+    { bg: 'black', who: null, text: '（眼前一黑。）', end: 'home' },
+
+    // —— 点头：前往小世界 ——
+    { mark: 'yes' },
+    { bg: 'black', who: 'lm', text: '破坏时空的人已经找到你。这次的危险就是这个人做的，我们会把你转移到安全的地方。' },
+    { bg: 'black', who: 'sg', text: '走吧～走吧～，河图洛书的小世界最安全了～很久没人去做客了呢。' },
+    { bg: 'black', who: null, text: '（突然一阵强光，你感觉自己被吸入了那本发光的古书之中……）' },
+
+    { bg: 'void', who: null, text: '（脚下亮起一格一格的棋盘。远处有鼓声，一下，又一下。）' },
+    { bg: 'void', who: 'lm', text: '这里是河图洛书的小世界。一格一格，都是没写完的命。' },
+    { bg: 'void', who: 'lm', text: '被搅乱的时空会一段段压过来。你一个人挡不住，得借那些本该死在那一夜的人的力。' },
+    { bg: 'void', who: 'sg', text: '打赢一场，就多一个人肯跟着你～' },
+    { bg: 'void', who: null, text: '（光从脚下漫上来，一格一格，亮成棋盘。）', end: 'game' },
   ];
 }
 
@@ -117,11 +202,21 @@ export class Story {
     this.avatar = opts.avatar || 'p01';
     this.onDone = opts.onDone;
     this.onMenu = opts.onMenu;
+    this.onBack = opts.onBack;
     this.root = document.getElementById('story');
-    this.steps = script(this.playerName);
+    this.steps = [];
+    this.labels = {};
+    const raw = script(this.playerName);
+    for (const s of raw) {
+      if (s.mark) { this.labels[s.mark] = this.steps.length; continue; }
+      this.steps.push(s);
+    }
     this.i = -1;
     this.typing = null;
     this.choices = null;
+    this.favor = {};
+    try { this.favor = JSON.parse(localStorage.getItem(FAVOR_KEY) || '{}') || {}; } catch { this.favor = {}; }
+    this.log = [];
     this.build();
     this.offKey = keymap.use((a) => this.onAction(a));
   }
@@ -156,7 +251,7 @@ export class Story {
         this.typing.skip();
         return;
       }
-      if (!this.choices) this.next();
+      if (!this.choices) this.advance();
     });
     // 右上角只留一个菜单键：跳过 / 快进 / 对话记录都在菜单的「对话」页里
     this.root.querySelector('#stMenu').addEventListener('click', () => {
@@ -204,19 +299,22 @@ export class Story {
     list.forEach((b, i) => b.classList.toggle('kb-on', i === this.focusIdx));
   }
 
-  /** 快进：自动跳过打字并按第一个选项走 */
+  /** 快进：自动跳过打字并按第一个选项走（选项成环时自我终止） */
   fastForward() {
     this.stopAuto();
     this.auto = true;
+    this.ffTick = 0;
     const tick = () => {
       if (!this.auto || this.root.classList.contains('hidden')) return this.stopAuto();
+      this.ffTick += 1;
+      if (this.ffTick > 400) return this.stopAuto();
       if (this.typing) {
         this.typing.skip();
       } else if (this.choices) {
         const b = this.el.choices.querySelector('button');
         if (b) b.click();
       } else {
-        this.next();
+        this.advance();
       }
       this.autoTimer = setTimeout(tick, 90);
     };
@@ -227,6 +325,7 @@ export class Story {
     this.auto = false;
     clearTimeout(this.autoTimer);
   }
+
   pushLog(who, text) {
     this.log = this.log || [];
     this.log.push({ who, text });
@@ -236,7 +335,7 @@ export class Story {
     this.root.classList.remove('hidden');
     this.root.classList.add('story-on');
     this.i = -1;
-    this.next();
+    this.go(0);
   }
 
   setBg(bg) {
@@ -258,21 +357,18 @@ export class Story {
     const s = who ? SPEAKERS[who] : null;
     if (!s) {
       this.el.face.innerHTML = '';
+      this.el.face.dataset.pic = '';
       this.el.face.classList.add('hidden');
       this.el.who.textContent = '';
       return;
     }
     const name = who === 'me' ? this.playerName || '我' : s.name;
-    const pic =
-      who === 'me'
-        ? avatarSrc(this.avatar)
-        : who === 'friend'
-        ? 'assets/portraits/friend.png'
-        : who === 'lib'
-        ? 'assets/portraits/librarian.png'
-        : 'assets/portraits/longma.png';
+    const pic = who === 'me' ? avatarSrc(this.avatar) : s.pic;
     this.el.face.classList.remove('hidden');
-    this.el.face.innerHTML = `<img src="${pic}" alt="" />`;
+    if (this.el.face.dataset.pic !== pic) {
+      this.el.face.dataset.pic = pic;
+      this.el.face.innerHTML = `<img src="${pic}" alt="" />`;
+    }
     this.el.who.textContent = name;
     this.el.who.style.color = s.color;
   }
@@ -297,10 +393,40 @@ export class Story {
     });
   }
 
-  async next() {
-    this.i += 1;
-    if (this.i >= this.steps.length) return this.finish();
-    const step = this.steps[this.i];
+  /** 好感度 +1，并在屏幕上飘一条提示 */
+  addFavor(key) {
+    if (!key) return;
+    this.favor[key] = (this.favor[key] || 0) + 1;
+    try { localStorage.setItem(FAVOR_KEY, JSON.stringify(this.favor)); } catch { /* 忽略 */ }
+    const tip = document.createElement('div');
+    tip.className = 'st-toast';
+    tip.textContent = `${SPEAKERS[key]?.name || key} 好感 +1`;
+    this.root.appendChild(tip);
+    setTimeout(() => tip.classList.add('out'), 1100);
+    setTimeout(() => tip.remove(), 2100);
+  }
+
+  jump(label) {
+    const i = this.labels[label];
+    if (i == null) return this.go(this.i + 1);
+    return this.go(i);
+  }
+
+  /** 说完这一句之后去哪：有 to 就跳，否则下一句 */
+  advance() {
+    if (this.pendingTo) {
+      const t = this.pendingTo;
+      this.pendingTo = null;
+      return this.jump(t);
+    }
+    return this.go(this.i + 1);
+  }
+
+  async go(i) {
+    this.i = i;
+    if (i >= this.steps.length) return this.finish();
+    const step = this.steps[i];
+    this.pendingTo = step.to || null;
     this.choices = null;
     this.el.choices.innerHTML = '';
     this.setBg(step.bg);
@@ -308,6 +434,8 @@ export class Story {
     this.root.classList.toggle('st-narration', !step.who);
     this.pushLog(this.whoName(step.who), step.text);
     await this.type(step.text);
+
+    if (step.end) return this.endStep(step.end);
 
     if (step.choices) {
       this.choices = step.choices;
@@ -320,13 +448,15 @@ export class Story {
           play('click');
           this.el.choices.innerHTML = '';
           this.choices = null;
+          if (c.favor) this.addFavor(c.favor);
           if (c.reply) {
             const [who, line] = c.reply.split('|');
             this.setWho(who);
             this.pushLog(this.whoName(who), line);
             await this.type(line);
           }
-          this.next();
+          if (c.to) this.jump(c.to);
+          else this.go(this.i + 1);
         });
         this.el.choices.appendChild(b);
       });
@@ -336,37 +466,39 @@ export class Story {
 
     const more = document.createElement('button');
     more.className = 'st-next';
-    more.textContent = this.i >= this.steps.length - 1 ? '进入战局' : '▼';
+    more.textContent = step.to ? '▼' : i >= this.steps.length - 1 ? '进入小世界' : '▼';
     more.addEventListener('click', (e) => {
       e.stopPropagation();
       play('click');
-      this.next();
+      this.advance();
     });
     this.el.choices.appendChild(more);
     this.focusIdxReset();
   }
 
-  skip() {
-    this.finish();
+  /** 收尾：坏结局先黑屏再退回首页 */
+  endStep(kind) {
+    this.root.classList.add('st-dark');
+    if (kind === 'home') {
+      this.root.classList.add('st-narration');
+      setTimeout(() => this.finish(true), 1300);
+      return;
+    }
+    setTimeout(() => this.finish(false), 900);
   }
 
-  finish() {
+  skip() {
+    this.finish(false);
+  }
+
+  finish(abort = false) {
     this.stopAuto();
     this.choices = null;
+    this.pendingTo = null;
     this.offKey?.();
     this.root.classList.add('hidden');
-    this.root.classList.remove('story-on');
-    this.onDone?.();
+    this.root.classList.remove('story-on', 'st-dark');
+    if (abort) this.onBack?.();
+    else this.onDone?.();
   }
 }
-
-
-
-
-
-
-
-
-
-
-

@@ -1,7 +1,9 @@
 // 战斗准备：开始战役 / 出战选人 / 出击位置 / 菜单 / 退却
-import { parseMap } from '../engine/map.js?v=35';
-import { keymap } from './keymap.js?v=35';
-import { play } from '../engine/audio.js?v=35';
+import { parseMap } from '../engine/map.js?v=52';
+import { canEnterTerrain } from '../engine/terrain.js?v=52';
+import { deployCells } from '../data/maps.js?v=52';
+import { keymap } from './keymap.js?v=52';
+import { play } from '../engine/audio.js?v=52';
 
 const MENU = [
   { id: 'start', label: '开始战役', sub: '出发' },
@@ -32,16 +34,61 @@ export class BattlePrep {
   show(opts) {
     this.opts = opts;
     this.map = parseMap(opts.mapDef);
+    // 出生点区域：null = 这张图没画区域，全图随便摆
+    this.zone = deployCells(opts.mapDef, 'shu');
+    this.warn = '';
     const cap = Math.min(opts.capacity || 6, opts.party.length || 1);
     this.picked = opts.party.slice(0, cap);
-    this.positions = (opts.positions || []).slice();
     // 队伍中的主角优先
     this.picked.sort((a, b) => (b.id === 'hero' ? 1 : 0) - (a.id === 'hero' ? 1 : 0));
+    this.positions = this.placeAll(opts.positions || []);
     this.active = 0;
     this.mode = 'menu';
     this.open = true;
     this.el.classList.remove('hidden');
     this.render();
+  }
+
+  /** 区域转成 "x,y" 集合，顺序按行扫下来的先后 */
+  zoneSet() {
+    if (!this.zone) return null;
+    return new Set(this.zone.map((c) => `${c.x},${c.y}`));
+  }
+
+  /**
+   * 按出生点区域把 N 个武将摆好：先占预设位置，占不下就顺着区域找空格
+   */
+  placeAll(seed = []) {
+    const zoneSet = this.zoneSet();
+    const used = new Set();
+    const n = this.picked.length;
+    const out = new Array(n);
+    const free = (i, x, y) => {
+      if (used.has(`${x},${y}`)) return false;
+      if (zoneSet && !zoneSet.has(`${x},${y}`)) return false;
+      return canEnterTerrain(this.picked[i]?.cls, this.map.terrainAt(x, y));
+    };
+    for (let i = 0; i < n; i++) {
+      const s = seed[i];
+      if (!s) continue;
+      if (free(i, s.x, s.y)) {
+        out[i] = { x: s.x, y: s.y };
+        used.add(`${s.x},${s.y}`);
+      }
+    }
+    const cells = this.zone
+      ? this.zone
+      : Array.from({ length: this.map.rows }, (_, y) => ({ y }))
+          .flatMap(({ y }) => Array.from({ length: this.map.cols }, (_, x) => ({ x, y })));
+    for (let i = 0; i < n; i++) {
+      if (out[i]) continue;
+      const c = cells.find((p) => free(i, p.x, p.y));
+      if (c) {
+        out[i] = { x: c.x, y: c.y };
+        used.add(`${c.x},${c.y}`);
+      }
+    }
+    return out.filter(Boolean);
   }
 
   hide() {
@@ -120,7 +167,7 @@ export class BattlePrep {
       if (this.picked.length >= cap) return; // 上限由战役决定
       this.picked.push(rec);
     }
-    this.positions = this.positions.slice(0, this.picked.length);
+    this.positions = this.placeAll(this.positions);
     this.render();
   }
 
@@ -179,8 +226,13 @@ export class BattlePrep {
   }
 
   hint() {
+    if (this.warn) return this.warn;
     if (this.mode === 'pick') return '↑↓ 选人 · 确认键加入/移出 · Esc 返回';
-    if (this.mode === 'place') return '↑↓ 换武将 · 点击地图格子放人 · Esc 返回';
+    if (this.mode === 'place') {
+      return this.zone
+        ? '↑↓ 换武将 · 点击青色区域内的格子放人 · Esc 返回'
+        : '↑↓ 换武将 · 点击地图格子放人 · Esc 返回';
+    }
     return '↑↓ 选择 · 确认键进入 · Esc 退却';
   }
 
@@ -197,6 +249,16 @@ export class BattlePrep {
       for (let x = 0; x < cols; x++) {
         ctx.fillStyle = this.map.terrainAt(x, y).color;
         ctx.fillRect(x * cell, y * cell, cell, cell);
+      }
+    }
+    // 出生点区域：开战前只能把武将摆在这些格子里
+    if (this.zone) {
+      for (const { x, y } of this.zone) {
+        ctx.fillStyle = 'rgba(120,214,255,.22)';
+        ctx.fillRect(x * cell, y * cell, cell, cell);
+        ctx.strokeStyle = 'rgba(150,226,255,.55)';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(x * cell + 0.5, y * cell + 0.5, cell - 1, cell - 1);
       }
     }
     this.picked.forEach((p, i) => {
@@ -218,8 +280,24 @@ export class BattlePrep {
       const r = cv.getBoundingClientRect();
       const x = Math.floor(((e.clientX - r.left) / r.width) * cols);
       const y = Math.floor(((e.clientY - r.top) / r.height) * rows);
-      const t = this.map.terrainAt(x, y);
-      if (!t || t.pass === false) return;
+      const unit = this.picked[this.unitIdx];
+      const zoneSet = this.zoneSet();
+      if (zoneSet && !zoneSet.has(`${x},${y}`)) {
+        this.warn = '只能摆在青色的出生点区域里';
+        this.render();
+        return;
+      }
+      if (!canEnterTerrain(unit?.cls, this.map.terrainAt(x, y))) {
+        this.warn = `${unit?.name || '这个兵种'}进不了这格地形`;
+        this.render();
+        return;
+      }
+      if (this.positions.some((p, i) => i !== this.unitIdx && p && p.x === x && p.y === y)) {
+        this.warn = '这一格已经有人了';
+        this.render();
+        return;
+      }
+      this.warn = '';
       this.positions[this.unitIdx] = { x, y };
       this.render();
     };

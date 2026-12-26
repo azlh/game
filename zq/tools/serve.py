@@ -150,7 +150,10 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
             with open(DB, "w", encoding="utf-8") as f:
                 json.dump(payload, f, ensure_ascii=False, indent=2)
-            self._json({"ok": True, "counts": {k: len(payload[k]) for k in need}})
+            counts = {k: len(payload[k]) for k in need}
+            if isinstance(payload.get("dj"), list):
+                counts["dj"] = len(payload["dj"])
+            self._json({"ok": True, "counts": counts})
             return
 
         # ---- 存档槽 ----

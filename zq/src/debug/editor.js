@@ -1,9 +1,11 @@
 // 调试台：直接编辑 data/db.json
-// ID 规则：bz 兵种 / jn 技能 / zb 装备 / dj 道具 / wj 武将 / zj 战局，三位数
-import { TERRAIN } from '../config.js?v=35';
-import { WEAPONS, PATTERNS } from '../data/classes.js?v=35';
-import { ELEMENTS, TIER_NAME } from '../data/skills.js?v=35';
-import { STATUS } from '../engine/status.js?v=35';
+// ID 规则：bz 兵种 / jn 技能 / zb 装备 / dj 道具 / wj 武将 / dj1xx 敌将 / zj 战局
+// 战局的出生点：spawns（谁站在哪，ref 指向 wj / dj）+ deploy（0/1 区域，开战前只能把武将摆在这些格）
+import { TERRAIN } from '../config.js?v=52';
+import { WEAPONS, PATTERNS } from '../data/classes.js?v=52';
+import { ELEMENTS, TIER_NAME } from '../data/skills.js?v=52';
+import { canEnterTerrain } from '../engine/terrain.js?v=52';
+import { STATUS } from '../engine/status.js?v=52';
 
 const $ = (id) => document.getElementById(id);
 const pad = (n) => String(n).padStart(3, '0');
@@ -11,16 +13,31 @@ const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<
 
 let db = null;
 let tab = 'classes';
-const sel = { classes: null, skills: null, heroes: null, items: null, maps: null };
+const sel = { classes: null, skills: null, heroes: null, enemies: null, items: null, maps: null };
 let mapBrush = '.';
-let spawnHeroId = '';
+// 画布上的工具：地形笔刷 / 出生点区域笔刷 / 点格子摆人
+let mapTool = { kind: 'terrain', side: 'shu', mode: 'paint' };
+const spawnSel = { shu: '', wei: '' };
 let search = '';
+let mapMsg = '';
 
 // ---------- 小工具 ----------
 const kindLabel = { damage: '伤害', heal: '回血', mp: '回精力', buff: '增益', debuff: '减益', cleanse: '驱散', utility: '特殊' };
 
+function tables() {
+  if (!Array.isArray(db.dj)) db.dj = [];
+  return {
+    classes: db.classes,
+    skills: db.skills,
+    items: db.items,
+    heroes: db.heroes,
+    enemies: db.dj,
+    maps: db.maps,
+  };
+}
+
 function tableOf(t) {
-  return db[{ classes: 'classes', skills: 'skills', heroes: 'heroes', items: 'items', maps: 'maps' }[t]];
+  return tables()[t];
 }
 
 function nextId(list, prefix) {
@@ -31,6 +48,42 @@ function nextId(list, prefix) {
     if (m) max = Math.max(max, Number(m[1]));
   }
   return `${prefix}${pad(max + 1)}`;
+}
+
+/** 某张战局里某一边摆着的人：{ref,x,y}[] */
+function spawnsOf(m, side) {
+  if (!m.spawns || typeof m.spawns !== 'object') m.spawns = { shu: [], wei: [] };
+  if (!Array.isArray(m.spawns[side])) m.spawns[side] = [];
+  return m.spawns[side];
+}
+
+/** 某张战局里某一边的出生点区域（0/1 字符行，尺寸跟地形对齐） */
+function deployOf(m, side) {
+  if (!m.deploy || typeof m.deploy !== 'object') m.deploy = { shu: [], wei: [] };
+  const w = m.rows[0].length;
+  const h = m.rows.length;
+  const src = Array.isArray(m.deploy[side]) ? m.deploy[side] : [];
+  const out = [];
+  for (let y = 0; y < h; y++) {
+    const line = String(src[y] ?? '');
+    let s = '';
+    for (let x = 0; x < w; x++) s += line[x] === '1' ? '1' : '0';
+    out.push(s);
+  }
+  m.deploy[side] = out;
+  return out;
+}
+
+function zoneCount(m, side) {
+  return deployOf(m, side).reduce((n, r) => n + [...r].filter((c) => c === '1').length, 0);
+}
+
+function unitTableOf(side) {
+  return side === 'shu' ? db.heroes : tables().enemies;
+}
+
+function unitName(side, ref) {
+  return unitTableOf(side).find((u) => u.id === ref)?.name || ref;
 }
 
 function classOptions(selected) {
@@ -73,9 +126,6 @@ function chips(label, path, values, options, hint = '') {
     </div>${hint ? `<em class="hint">${hint}</em>` : ''}</div>`;
 }
 
-function getPath(obj, path) {
-  return path.split('.').reduce((o, k) => (o == null ? o : o[k]), obj);
-}
 function setPath(obj, path, val) {
   const parts = path.split('.');
   let cur = obj;
@@ -119,14 +169,16 @@ function renderList() {
   );
   box.innerHTML = rows.map((it) => {
     const sub = tab === 'heroes'
-      ? `${it.faction === 'shu' ? '我方' : '敌方'} · ${it.cls} · Lv${it.lv}`
-      : tab === 'skills'
-        ? `${ELEMENTS[it.element]?.name || it.element} · ${TIER_NAME[it.tier] || '辅助'} · MP${it.mp}`
-        : tab === 'classes'
-          ? `T${it.tier} · ${it.weapon} · ${it.pattern}`
-          : tab === 'items'
-            ? `${it.kind === 'equip' ? '装备' : '道具'} ${it.slot || ''}`
-            : `${it.maxTurns} 回合 · ${it.rows?.length}×${it.rows?.[0]?.length || 0}`;
+      ? `${it.cls} · Lv${it.lv}${it.leader ? ' · 主将' : ''}`
+      : tab === 'enemies'
+        ? `敌方 · ${it.cls} · Lv${it.lv}`
+        : tab === 'skills'
+          ? `${ELEMENTS[it.element]?.name || it.element} · ${TIER_NAME[it.tier] || '辅助'} · MP${it.mp}`
+          : tab === 'classes'
+            ? `T${it.tier} · ${it.weapon} · ${it.pattern}`
+            : tab === 'items'
+              ? `${it.kind === 'equip' ? '装备' : '道具'} ${it.slot || ''}`
+              : `${it.rows?.length}×${it.rows?.[0]?.length || 0} · 己方 ${it.spawns?.shu?.length || 0} / 敌方 ${it.spawns?.wei?.length || 0}`;
     return `<div class="db-item ${sel[tab] === it.id ? 'on' : ''}" data-id="${it.id}">
       <div><span class="idtag">${it.id}</span><b>${esc(it.name)}</b></div>
       <small>${esc(it.key)} · ${esc(sub)}</small>
@@ -139,6 +191,19 @@ function renderList() {
       renderAll();
     });
   });
+
+  // 道具表分「装备 / 道具」两种 kind，直接给两个按钮，别用弹窗问
+  const extra = $('newExtra');
+  const isItems = tab === 'items';
+  $('btnNew').style.display = isItems ? 'none' : '';
+  if (extra) {
+    extra.innerHTML = isItems
+      ? '<button class="btn small" data-new="equip">＋ 装备</button><button class="btn small" data-new="item">＋ 道具</button>'
+      : '';
+    extra.querySelectorAll('[data-new]').forEach((b) => {
+      b.addEventListener('click', () => newItemRecord(b.dataset.new));
+    });
+  }
 }
 
 // ---------- 表单 ----------
@@ -163,6 +228,7 @@ function renderPane() {
     classes: classForm,
     skills: skillForm,
     heroes: heroForm,
+    enemies: enemyForm,
     items: itemForm,
   }[tab](item);
 
@@ -179,12 +245,19 @@ function renderPane() {
     if (!confirm(`确认删除 ${item.id} ${item.name}？（保存后才写回服务器）`)) return;
     const i = list.indexOf(item);
     list.splice(i, 1);
+    // 顺手把各战局里指向他的出生点也清掉
+    if (tab === 'heroes' || tab === 'enemies') {
+      const side = tab === 'heroes' ? 'shu' : 'wei';
+      for (const m of db.maps) {
+        if (m.spawns?.[side]) m.spawns[side] = m.spawns[side].filter((s) => s.ref !== item.id);
+      }
+    }
     sel[tab] = list[Math.max(0, i - 1)]?.id || null;
     renderAll();
   });
   $('btnDup').addEventListener('click', () => {
     const copy = JSON.parse(JSON.stringify(item));
-    copy.id = nextId(list, prefixOf(tab));
+    copy.id = nextId(list, prefixOf(tab, item));
     copy.key = `${copy.key}_copy`;
     copy.name = `${copy.name}（副本）`;
     list.push(copy);
@@ -193,8 +266,9 @@ function renderPane() {
   });
 }
 
-function prefixOf(t) {
-  return { classes: 'bz', skills: 'jn', heroes: 'wj', items: '', maps: 'zj' }[t];
+function prefixOf(t, item) {
+  if (t === 'items') return item?.kind === 'item' ? 'dj' : 'zb';
+  return { classes: 'bz', skills: 'jn', heroes: 'wj', enemies: 'dj', maps: 'zj' }[t];
 }
 
 // ---------- 兵种 ----------
@@ -310,28 +384,27 @@ function skillForm(s) {
   </div>`;
 }
 
-// ---------- 武将 ----------
+// ---------- 武将 / 敌将 ----------
+const STATS = [['wu', '武力'], ['zhi', '智力'], ['ti', '体质'], ['min', '敏捷'], ['xing', '幸运'], ['le', '乐观']];
+
 function heroForm(h) {
-  const stats = [['wu', '武力'], ['zhi', '智力'], ['ti', '体质'], ['min', '敏捷'], ['xing', '幸运'], ['le', '乐观']];
   return `
   <div class="db-sec"><h3>基础</h3>
     <div class="grid">
       ${field('ID', 'id', h.id, { disabled: true })}
       ${field('key', 'key', h.key)}
       ${field('姓名', 'name', h.name)}
-      ${selectField('阵营', 'faction', h.faction, [{ value: 'shu', label: '我方（蜀）' }, { value: 'wei', label: '敌方（魏）' }])}
       ${selectField('兵种', 'cls', h.cls, db.classes.map((c) => ({ value: c.key, label: `${c.name}（${c.key}）` })))}
       ${field('等级', 'lv', h.lv, { type: 'number', step: '1' })}
-      ${field('出生 X', 'x', h.x, { type: 'number', step: '1' })}
-      ${field('出生 Y', 'y', h.y, { type: 'number', step: '1' })}
-      ${selectField('主将', 'leader', h.leader ? '1' : '0', [{ value: '0', label: '否' }, { value: '1', label: '是' }])}
+      ${selectField('主将', 'leader', h.leader ? '1' : '0', [{ value: '0', label: '否' }, { value: '1', label: '是' }], '主角由引擎单独补 leader，这里只影响名录里标星')}
     </div>
     ${field('列传', 'bio', h.bio, { type: 'textarea' })}
+    <p class="hint">出生位置不在这里填——去「战局 zj」页，按每张战局单独摆。</p>
   </div>
 
   <div class="db-sec"><h3>六维</h3>
     <div class="grid">
-      ${stats.map(([k, l]) => field(l, `stat.${k}`, h.stat?.[k], { type: 'number', step: '1' })).join('')}
+      ${STATS.map(([k, l]) => field(l, `stat.${k}`, h.stat?.[k], { type: 'number', step: '1' })).join('')}
     </div>
     <p class="hint">乐观是隐藏属性，只影响信心上限。初始兵种 + Lv20 才能转职，实际转职门槛在 config.js。</p>
   </div>
@@ -340,6 +413,41 @@ function heroForm(h) {
     ${chips('技能', 'skills', h.skills, db.skills.map((s) => ({ value: s.id, label: `${s.name}` })), '再加上兵种的「每级解锁」，就是实战会的全部技能')}
   </div>
 
+  ${bagSection(h)}
+  `;
+}
+
+function enemyForm(e) {
+  return `
+  <div class="db-sec"><h3>基础</h3>
+    <div class="grid">
+      ${field('ID', 'id', e.id, { disabled: true })}
+      ${field('key', 'key', e.key)}
+      ${field('名称', 'name', e.name)}
+      ${selectField('兵种', 'cls', e.cls, db.classes.map((c) => ({ value: c.key, label: `${c.name}（${c.key}）` })))}
+      ${field('等级', 'lv', e.lv, { type: 'number', step: '1' })}
+      ${selectField('主将', 'leader', e.leader ? '1' : '0', [{ value: '0', label: '否' }, { value: '1', label: '是' }], '敌方主将被击破即胜，可以给 BOSS 打开')}
+    </div>
+    ${field('简介', 'bio', e.bio, { type: 'textarea' })}
+    <p class="hint">敌将 ID 从 dj101 起（dj001-0xx 是道具，避开不混）。摆到哪张战局，去「战局 zj」页的敌方出生点工具。</p>
+  </div>
+
+  <div class="db-sec"><h3>六维</h3>
+    <div class="grid">
+      ${STATS.map(([k, l]) => field(l, `stat.${k}`, e.stat?.[k], { type: 'number', step: '1' })).join('')}
+    </div>
+  </div>
+
+  <div class="db-sec"><h3>自带技能</h3>
+    ${chips('技能', 'skills', e.skills, db.skills.map((s) => ({ value: s.id, label: `${s.name}` })), '和兵种的「每级解锁」合并')}
+  </div>
+
+  ${bagSection(e)}
+  `;
+}
+
+function bagSection(h) {
+  return `
   <div class="db-sec"><h3>道具栏</h3>
     <div class="rows" id="bagRows">
       ${(h.bag || []).map((b, i) => `
@@ -378,19 +486,76 @@ function itemForm(it) {
 }
 
 // ---------- 战局编辑器 ----------
+const SIDE_NAME = { shu: '己方', wei: '敌方' };
+
+/** 山门通道 ↔ 文本（x,y,名称[,目标 key] 一行一条） */
+const channelsText = (m) =>
+  (m.channels || []).map((c) => `${c.x},${c.y},${c.name}${c.to ? `,${c.to}` : ''}`).join('\n');
+
+/** 章节敌将构成 ↔ 文本（名称 | 兵种 | 数量 | 主将0/1 | x,y x,y … 一行一队） */
+const forcesText = (m) => (m.forces || []).map((f) => [
+  f.name, f.cls, f.count ?? 1, f.leader ? 1 : 0,
+  (f.place || []).map((p) => `${p.x},${p.y}`).join(' '),
+].join(' | ')).join('\n');
+
+function parseForces(text) {
+  return String(text || '')
+    .split('\n')
+    .map((line) => line.trim())
+    .filter(Boolean)
+    .map((line) => {
+      const parts = line.split('|').map((s) => s.trim());
+      if (!parts[0] || !parts[1]) return null;
+      const place = (parts[4] || '').split(/[\s;；]+/).map((p) => {
+        const [x, y] = p.split(/[,，]/).map(Number);
+        return Number.isFinite(x) && Number.isFinite(y) ? { x, y } : null;
+      }).filter(Boolean);
+      return {
+        name: parts[0],
+        cls: parts[1],
+        count: Math.max(1, Number(parts[2]) || 1),
+        leader: String(parts[3] || '') === '1',
+        place,
+      };
+    })
+    .filter(Boolean);
+}
+
+function parseChannels(text) {  return String(text || '')
+    .split('\n')
+    .map((line) => line.trim())
+    .filter(Boolean)
+    .map((line) => {
+      const parts = line.split(/[,，]/).map((s) => s.trim());
+      const x = Number(parts[0]);
+      const y = Number(parts[1]);
+      if (!Number.isFinite(x) || !Number.isFinite(y) || !parts[2]) return null;
+      return { x, y, name: parts[2], to: parts[3] || '' };
+    })
+    .filter(Boolean);
+}
+
 function renderMapEditor(m) {
   const chars = Object.keys(TERRAIN);
   const pane = $('dbPane');
+  const w = m.rows[0].length;
+  const h = m.rows.length;
+  deployOf(m, 'shu');
+  deployOf(m, 'wei');
+
   pane.innerHTML = `
     <h2>${esc(m.name)} <span class="pill">${m.id}</span></h2>
     <div class="db-sec"><h3>战局属性</h3>
       <div class="grid">
         ${field('ID', 'id', m.id, { disabled: true })}
-        ${field('key', 'key', m.key)}
+        ${field('key', 'key', m.key, { hint: '引擎用：灵山是 lingshan' })}
         ${field('战局名', 'name', m.name)}
         ${field('回合上限', 'maxTurns', m.maxTurns, { type: 'number', step: '1' })}
-        ${field('宽（列）', 'colsCount', m.rows[0].length, { type: 'number', step: '1' })}
-        ${field('高（行）', 'rowCount', m.rows.length, { type: 'number', step: '1' })}
+        ${field('宽（列）', 'colsCount', w, { type: 'number', step: '1' })}
+        ${field('高（行）', 'rowCount', h, { type: 'number', step: '1' })}
+        ${field('章节 key', 'chapter', m.chapter, { hint: '第一章填 ch1；普通战局空着' })}
+        ${field('节 key', 'section', m.section, { hint: 'ch1s1…ch1s6；河图按这个进' })}
+        ${field('副标题', 'subtitle', m.subtitle)}
       </div>
       ${field('简介', 'intro', m.intro, { type: 'textarea' })}
     </div>
@@ -399,23 +564,43 @@ function renderMapEditor(m) {
       <div class="palette" id="palette">
         ${chars.map((ch) => {
           const t = TERRAIN[ch];
-          return `<button class="pal-btn ${mapBrush === ch ? 'on' : ''}" data-ch="${ch}">
+          return `<button class="pal-btn ${mapTool.kind === 'terrain' && mapBrush === ch ? 'on' : ''}" data-ch="${ch}">
             <span class="pal-sw" style="background:${t.color}"></span>${esc(t.name)} <code>${ch}</code>
           </button>`;
         }).join('')}
       </div>
-      <p class="hint">左键落笔，按住拖动可连续刷；右键擦成平地。</p>
-      <div class="map-wrap" style="margin-top:8px">
+      <p class="hint">左键落笔，按住拖动连续刷；右键擦成平地。</p>
+    </div>
+
+    <div class="db-sec"><h3>出生点工具</h3>
+      <div class="map-wrap">
         <canvas id="mapCanvas"></canvas>
-        <div>
-          <div class="field" style="margin-bottom:8px">
-            <span>出生点工具</span>
-            <select id="spawnHero">${['<option value="">（关闭）</option>', ...db.heroes.map((h) => `<option value="${h.id}">${esc(h.name)}（${h.id}）</option>`)].join('')}</select>
-          </div>
-          <p class="hint">选一个武将，再点格子 = 改他的出生点。</p>
+        <div class="map-side">
+          ${spawnToolBox(m, 'shu')}
+          ${spawnToolBox(m, 'wei')}
           <p class="hint mono" id="mapInfo"></p>
         </div>
       </div>
+    </div>
+
+    <div class="db-sec"><h3>山道与妖兽</h3>
+      <label class="field"><span>山道通道（每行 x,y,名称[,目标战局 key]）</span>
+        <textarea id="chText" class="mono" rows="6">${esc(channelsText(m))}</textarea>
+        <em class="hint">踩上去换图的写目标 key（如 lingshan_foot）；不写就是封着的山口。格子地形要刷成「山道 p」。</em>
+      </label>
+      <div class="grid">
+        <label class="field"><span>妖兽池（逗号分隔）</span><input id="beastPool" type="text" value="${esc((m.beasts?.pool || []).join('，'))}" /></label>
+        <label class="field"><span>每名出战者的妖兽数</span><input id="beastPer" type="number" step="0.5" value="${esc(m.beasts?.perParty ?? '')}" /></label>
+        <label class="field"><span>妖兽等级系数</span><input id="beastLv" type="number" step="0.1" value="${esc(m.beasts?.lvScale ?? '')}" /></label>
+      </div>
+      <em class="hint">填了妖兽池的战局，敌方在开战时按队伍等级 / 出战人数现场生成，不用预先摆 spawns。</em>
+    </div>
+
+    <div class="db-sec"><h3>敌将构成（章节战役）</h3>
+      <label class="field"><span>每行：名称 | 兵种 | 数量 | 主将(0/1) | 出场格 x,y</span>
+        <textarea id="foeText" class="mono" rows="8">${esc(forcesText(m))}</textarea>
+        <em class="hint">主将死=胜利，必须有一队标 1。出场格留空就从敌方出生区顺排；兵种写 classes 的 key（infantry / archer / spy …）。</em>
+      </label>
     </div>
 
     <div class="db-sec"><h3>原始字符行（可直接改）</h3>
@@ -430,19 +615,90 @@ function renderMapEditor(m) {
     </div>`;
 
   bindPane(m);
-  $('spawnHero').addEventListener('change', (e) => { spawnHeroId = e.target.value; drawMap(m); });
   pane.querySelectorAll('[data-row]').forEach((input) => {
     input.addEventListener('change', () => {
       m.rows[Number(input.dataset.row)] = input.value;
+      renderAll();
+    });
+  });
+  // 山道通道与妖兽配置：直接写回战局记录（保存时会一起进 db.json）
+  const chText = $('chText');
+  chText?.addEventListener('change', () => {
+    m.channels = parseChannels(chText.value);
+    mapMsg = `通道 ${m.channels.length} 处`;
+    refreshToolUI(m);
+    drawMap(m);
+    renderList();
+  });
+  const foeText = $('foeText');
+  foeText?.addEventListener('change', () => {
+    m.forces = parseForces(foeText.value);
+    mapMsg = `敌将 ${m.forces.reduce((s, f) => s + f.count, 0)} 人`;
+  });
+  const ensureBeasts = () => {    if (!m.beasts) m.beasts = { pool: [], perParty: 2, lvScale: 1, cls: 'beast', skills: ['weibi'] };
+    return m.beasts;
+  };
+  $('beastPool')?.addEventListener('change', () => {
+    const pool = $('beastPool').value.split(/[,，、\s]+/).map((s) => s.trim()).filter(Boolean);
+    if (!pool.length) { m.beasts = null; return; }
+    ensureBeasts().pool = pool;
+  });
+  $('beastPer')?.addEventListener('change', () => {
+    const v = Number($('beastPer').value);
+    ensureBeasts().perParty = Number.isFinite(v) && v > 0 ? v : 2;
+  });
+  $('beastLv')?.addEventListener('change', () => {
+    const v = Number($('beastLv').value);
+    ensureBeasts().lvScale = Number.isFinite(v) && v > 0 ? v : 1;
+  });
+  pane.querySelectorAll('.pal-btn[data-ch]').forEach((b) => {
+    b.addEventListener('click', () => {
+      mapBrush = b.dataset.ch;
+      mapTool = { kind: 'terrain', side: mapTool.side, mode: 'paint' };
+      refreshToolUI(m);
       drawMap(m);
     });
   });
-  pane.querySelectorAll('.pal-btn').forEach((b) => {
+  // 出生点工具：刷区域 / 擦区域 / 铺满 / 清空
+  pane.querySelectorAll('[data-zone]').forEach((b) => {
     b.addEventListener('click', () => {
-      mapBrush = b.dataset.ch;
-      pane.querySelectorAll('.pal-btn').forEach((x) => x.classList.toggle('on', x === b));
+      const side = b.dataset.zone;
+      const act = b.dataset.act;
+      const grid = deployOf(m, side);
+      if (act === 'paint' || act === 'erase') {
+        mapTool = { kind: 'deploy', side, mode: act };
+        refreshToolUI(m);
+        return;
+      }
+      const fill = act === 'fill' ? '1' : '0';
+      m.deploy[side] = grid.map((row) => row.replace(/[01]/g, fill));
+      mapTool = { kind: 'deploy', side, mode: act === 'fill' ? 'erase' : 'paint' };
+      refreshToolUI(m);
+      drawMap(m);
+      renderList();
     });
   });
+  // 选人：选了谁，再去画布点格子
+  pane.querySelectorAll('[data-pick]').forEach((row) => {
+    row.addEventListener('click', () => {
+      const side = row.dataset.side;
+      spawnSel[side] = row.dataset.pick;
+      mapTool = { kind: 'unit', side, mode: 'place' };
+      refreshToolUI(m);
+      drawMap(m);
+    });
+  });
+  // 列表上的 ×：撤走这个人
+  pane.querySelectorAll('[data-unplace]').forEach((b) => {
+    b.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const side = b.dataset.side;
+      m.spawns[side] = spawnsOf(m, side).filter((s) => s.ref !== b.dataset.unplace);
+      mapMsg = `撤走 ${unitName(side, b.dataset.unplace)}`;
+      renderAll();
+    });
+  });
+
   $('btnDel').addEventListener('click', () => {
     if (!confirm(`确认删除战局 ${m.id} ${m.name}？`)) return;
     const list = db.maps;
@@ -462,19 +718,73 @@ function renderMapEditor(m) {
 
   // 宽高变化时补齐 / 裁剪
   pane.querySelector('[data-path="colsCount"]').addEventListener('change', (e) => {
-    const w = Math.max(4, Math.min(40, Number(e.target.value) || 16));
-    m.rows = m.rows.map((r) => (r.length < w ? r + '.'.repeat(w - r.length) : r.slice(0, w)));
+    const nw = Math.max(4, Math.min(40, Number(e.target.value) || 16));
+    m.rows = m.rows.map((r) => (r.length < nw ? r + '.'.repeat(nw - r.length) : r.slice(0, nw)));
+    trimSpawns(m);
     renderAll();
   });
   pane.querySelector('[data-path="rowCount"]').addEventListener('change', (e) => {
-    const h = Math.max(4, Math.min(40, Number(e.target.value) || 12));
-    const w = m.rows[0].length;
-    while (m.rows.length < h) m.rows.push('.'.repeat(w));
-    if (m.rows.length > h) m.rows.length = h;
+    const nh = Math.max(4, Math.min(40, Number(e.target.value) || 12));
+    const nw = m.rows[0].length;
+    while (m.rows.length < nh) m.rows.push('.'.repeat(nw));
+    if (m.rows.length > nh) m.rows.length = nh;
+    trimSpawns(m);
     renderAll();
   });
 
   drawMap(m);
+}
+
+function trimSpawns(m) {
+  const w = m.rows[0].length;
+  const h = m.rows.length;
+  for (const side of ['shu', 'wei']) {
+    m.spawns[side] = spawnsOf(m, side).filter((s) => s.x >= 0 && s.y >= 0 && s.x < w && s.y < h);
+    deployOf(m, side);
+  }
+}
+
+function spawnToolBox(m, side) {
+  const units = unitTableOf(side);
+  const placed = spawnsOf(m, side);
+  const zone = zoneCount(m, side);
+  const onZone = mapTool.kind === 'deploy' && mapTool.side === side;
+  const rows = units.map((u) => {
+    const at = placed.find((s) => s.ref === u.id);
+    const on = mapTool.kind === 'unit' && mapTool.side === side && spawnSel[side] === u.id;
+    return `<div class="unit-row${on ? ' on' : ''}${at ? ' at' : ''}" data-pick="${u.id}" data-side="${side}">
+      <span class="idtag">${u.id}</span><b>${esc(u.name)}</b>
+      <small>${esc(u.cls)} · Lv${u.lv}</small>
+      <span class="pos">${at ? `(${at.x},${at.y})` : '未放置'}</span>
+      ${at ? `<button class="row-del" data-unplace="${u.id}" data-side="${side}" title="撤走">×</button>` : ''}
+    </div>`;
+  }).join('');
+  return `<div class="tool-box">
+    <h4>${SIDE_NAME[side]}出生点 <span class="hint">区域 ${zone} 格</span></h4>
+    <div class="palette">
+      <button class="pal-btn ${onZone && mapTool.mode === 'paint' ? 'on' : ''}" data-zone="${side}" data-act="paint"><span class="pal-sw" style="background:${side === 'shu' ? '#4aa0c8' : '#b45a4a'}"></span>刷区域</button>
+      <button class="pal-btn ${onZone && mapTool.mode === 'erase' ? 'on' : ''}" data-zone="${side}" data-act="erase"><span class="pal-sw" style="background:#2b303a"></span>擦区域</button>
+      <button class="pal-btn" data-zone="${side}" data-act="fill">铺满全图</button>
+      <button class="pal-btn" data-zone="${side}" data-act="clear">清空</button>
+    </div>
+    <p class="hint">区域只是浮在地形上的一层，不改地形。先刷区域，再点下面的名字，最后点地图格子放默认出场位置；再点同一格就撤走。</p>
+    <div class="unit-list">${rows}</div>
+  </div>`;
+}
+
+/** 只更新工具的选中态，不整页重绘（拖动刷地形时不打断） */
+function refreshToolUI(m) {
+  const pane = $('dbPane');
+  pane.querySelectorAll('.pal-btn[data-ch]').forEach((b) => {
+    b.classList.toggle('on', mapTool.kind === 'terrain' && b.dataset.ch === mapBrush);
+  });
+  pane.querySelectorAll('[data-zone]').forEach((b) => {
+    const on = mapTool.kind === 'deploy' && mapTool.side === b.dataset.zone && b.dataset.act === mapTool.mode;
+    b.classList.toggle('on', on);
+  });
+  pane.querySelectorAll('[data-pick]').forEach((row) => {
+    row.classList.toggle('on', mapTool.kind === 'unit' && row.dataset.side === mapTool.side && row.dataset.pick === spawnSel[row.dataset.side]);
+  });
 }
 
 function drawMap(m) {
@@ -487,13 +797,20 @@ function drawMap(m) {
   cv.height = rows * CELL;
   const ctx = cv.getContext('2d');
 
-  const paint = (x, y) => {
-    if (y < 0 || y >= rows || x < 0 || x >= cols) return;
-    m.rows[y] = m.rows[y].slice(0, x) + mapBrush + m.rows[y].slice(x + 1);
+  const inMap = (x, y) => y >= 0 && y < rows && x >= 0 && x < cols;
+  const setTerrain = (x, y, ch) => {
+    if (!inMap(x, y)) return;
+    m.rows[y] = m.rows[y].slice(0, x) + ch + m.rows[y].slice(x + 1);
+  };
+  const setZone = (side, x, y, on) => {
+    if (!inMap(x, y)) return;
+    const grid = deployOf(m, side);
+    grid[y] = grid[y].slice(0, x) + (on ? '1' : '0') + grid[y].slice(x + 1);
   };
   let drawing = false;
 
   const redraw = () => {
+    // 地形
     for (let y = 0; y < rows; y++) {
       for (let x = 0; x < cols; x++) {
         const t = TERRAIN[m.rows[y][x]] || TERRAIN['.'];
@@ -503,21 +820,57 @@ function drawMap(m) {
         ctx.strokeRect(x * CELL + 0.5, y * CELL + 0.5, CELL, CELL);
       }
     }
-    // 出生点
-    for (const h of db.heroes) {
-      if (!Number.isFinite(h.x) || !Number.isFinite(h.y)) continue;
-      ctx.fillStyle = h.faction === 'shu' ? '#c2452f' : '#3f7fd6';
-      ctx.beginPath();
-      ctx.arc(h.x * CELL + CELL / 2, h.y * CELL + CELL / 2, CELL * 0.32, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = '#fff';
-      ctx.font = '10px sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(h.name.slice(0, 1), h.x * CELL + CELL / 2, h.y * CELL + CELL / 2);
+    // 出生点区域：浮在地形上的一层，不改地形字符
+    const zones = { shu: deployOf(m, 'shu'), wei: deployOf(m, 'wei') };
+    for (const side of ['shu', 'wei']) {
+      const fill = side === 'shu' ? 'rgba(90,190,235,0.28)' : 'rgba(220,110,80,0.28)';
+      const line = side === 'shu' ? 'rgba(150,226,255,0.55)' : 'rgba(255,175,150,0.55)';
+      for (let y = 0; y < rows; y++) {
+        for (let x = 0; x < cols; x++) {
+          if (zones[side][y]?.[x] !== '1') continue;
+          ctx.fillStyle = fill;
+          ctx.fillRect(x * CELL, y * CELL, CELL, CELL);
+          ctx.strokeStyle = line;
+          ctx.strokeRect(x * CELL + 1.5, y * CELL + 1.5, CELL - 3, CELL - 3);
+        }
+      }
+    }
+    // 已摆好的人
+    for (const side of ['shu', 'wei']) {
+      for (const s of spawnsOf(m, side)) {
+        const picked = mapTool.kind === 'unit' && mapTool.side === side && spawnSel[side] === s.ref;
+        ctx.fillStyle = side === 'shu' ? '#c2452f' : '#3f7fd6';
+        ctx.beginPath();
+        ctx.arc(s.x * CELL + CELL / 2, s.y * CELL + CELL / 2, CELL * 0.34, 0, Math.PI * 2);
+        ctx.fill();
+        if (picked) {
+          ctx.strokeStyle = '#ffe9a8';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          ctx.lineWidth = 1;
+        }
+        ctx.fillStyle = '#fff';
+        ctx.font = '10px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText((unitName(side, s.ref) || '?').slice(0, 1), s.x * CELL + CELL / 2, s.y * CELL + CELL / 2);
+      }
     }
     const info = $('mapInfo');
-    if (info) info.textContent = `画布 ${cols}×${rows} · 笔刷 ${TERRAIN[mapBrush]?.name || mapBrush}（${mapBrush}）`;
+    if (info) {
+      const tool = mapTool.kind === 'terrain'
+        ? `地形 ${TERRAIN[mapBrush]?.name || mapBrush}（${mapBrush}）`
+        : mapTool.kind === 'deploy'
+          ? `${SIDE_NAME[mapTool.side]}区域 · ${mapTool.mode === 'erase' ? '擦除' : '落笔'}`
+          : `摆人 · ${SIDE_NAME[mapTool.side]} ${unitName(mapTool.side, spawnSel[mapTool.side]) || '（先点列表选人）'}`;
+      info.textContent = [
+        `画布 ${cols}×${rows}`,
+        tool,
+        `区域 己${zoneCount(m, 'shu')}/敌${zoneCount(m, 'wei')}`,
+        `摆放 己${spawnsOf(m, 'shu').length}/敌${spawnsOf(m, 'wei').length}`,
+        mapMsg,
+      ].filter(Boolean).join(' · ');
+    }
   };
 
   const toCell = (e) => {
@@ -527,33 +880,73 @@ function drawMap(m) {
     return { x, y };
   };
 
+  const clickUnit = (x, y) => {
+    const side = mapTool.side;
+    const ref = spawnSel[side];
+    const spawns = spawnsOf(m, side);
+    if (!ref) {
+      mapMsg = '先在右边列表里点一个名字';
+      return;
+    }
+    const hit = spawns.find((s) => s.x === x && s.y === y);
+    if (hit && hit.ref === ref) {
+      m.spawns[side] = spawns.filter((s) => s !== hit);
+      mapMsg = `撤走 ${unitName(side, ref)}`;
+      renderAll();
+      return;
+    }
+    const unit = unitTableOf(side).find((u) => u.id === ref);
+    if (!canEnterTerrain(unit?.cls, TERRAIN[m.rows[y]?.[x]])) {
+      mapMsg = `${unit?.name || ref} 进不了 ${TERRAIN[m.rows[y]?.[x]]?.name || '这格'}地形`;
+      redraw();
+      return;
+    }
+    // 同一格只站一个人：先清掉占着这格的人
+    m.spawns[side] = spawns.filter((s) => s.ref !== ref && !(s.x === x && s.y === y));
+    m.spawns[side].push({ ref, x, y });
+    const zoneGrid = deployOf(m, side);
+    const outside = zoneCount(m, side) > 0 && zoneGrid[y]?.[x] !== '1';
+    mapMsg = `${unitName(side, ref)} → (${x},${y})${outside ? '（不在出生点区域里，开战会吸附到区域内）' : ''}`;
+    renderAll();
+  };
+
   cv.onmousedown = (e) => {
+    if (e.button !== 0) return;
     e.preventDefault();
     const { x, y } = toCell(e);
-    if (spawnHeroId) {
-      const h = db.heroes.find((k) => k.id === spawnHeroId);
-      if (h) { h.x = x; h.y = y; }
-    } else {
+    if (!inMap(x, y)) return;
+    if (mapTool.kind === 'terrain') {
       drawing = true;
-      paint(x, y);
+      setTerrain(x, y, mapBrush);
+    } else if (mapTool.kind === 'deploy') {
+      drawing = true;
+      setZone(mapTool.side, x, y, mapTool.mode !== 'erase');
+    } else {
+      clickUnit(x, y);
+      return;
     }
     redraw();
   };
   cv.onmousemove = (e) => {
-    if (drawing) {
-      const { x, y } = toCell(e);
-      paint(x, y);
-      redraw();
-    }
+    if (!drawing) return;
+    const { x, y } = toCell(e);
+    if (!inMap(x, y)) return;
+    if (mapTool.kind === 'terrain') setTerrain(x, y, mapBrush);
+    else if (mapTool.kind === 'deploy') setZone(mapTool.side, x, y, mapTool.mode !== 'erase');
+    redraw();
   };
-  window.onmouseup = () => { drawing = false; };
+  window.onmouseup = () => {
+    if (!drawing) return;
+    drawing = false;
+    renderAll(); // 松手后再刷列表，拖动期间不动 DOM
+  };
   cv.oncontextmenu = (e) => {
     e.preventDefault();
     const { x, y } = toCell(e);
-    if (y >= 0 && y < rows && x >= 0 && x < cols) {
-      m.rows[y] = m.rows[y].slice(0, x) + '.' + m.rows[y].slice(x + 1);
-      redraw();
-    }
+    if (!inMap(x, y)) return;
+    if (mapTool.kind === 'deploy') setZone(mapTool.side, x, y, false);
+    else setTerrain(x, y, '.');
+    redraw();
   };
   redraw();
 }
@@ -569,9 +962,11 @@ function renderCheck() {
     for (const it of arr) keys.set(it.key, (keys.get(it.key) || 0) + 1);
     for (const [k, n] of keys) if (n > 1) issues.push([`${label} key 重复：${k} ×${n}`, 'bad']);
   };
+  const dj = tables().enemies;
   dup(db.classes, '兵种');
   dup(db.skills, '技能');
   dup(db.heroes, '武将');
+  dup(dj, '敌将');
   dup(db.items, '装备道具');
   dup(db.maps, '战局');
 
@@ -580,6 +975,8 @@ function renderCheck() {
   const itemIds = new Set(db.items.map((i) => i.id));
   const weaponKeys = new Set(Object.keys(WEAPONS));
   const statusKeys = new Set(Object.keys(STATUS));
+  const heroIds = new Set(db.heroes.map((h) => h.id));
+  const enemyIds = new Set(dj.map((h) => h.id));
 
   for (const c of db.classes) {
     for (const p of c.promote || []) if (!classKeys.has(p)) issues.push([`兵种 ${c.id} 的转职目标不存在：${p}`, 'bad']);
@@ -595,31 +992,103 @@ function renderCheck() {
       for (const k of s.classes) if (!classKeys.has(k)) issues.push([`技能 ${s.id} 绑定了不存在的兵种：${k}`, 'warn']);
     }
   }
-  for (const h of db.heroes) {
-    if (!classKeys.has(h.cls)) issues.push([`武将 ${h.id} 的兵种不存在：${h.cls}`, 'bad']);
-    for (const sid of h.skills || []) if (!skillIds.has(sid)) issues.push([`武将 ${h.id} 的技能不存在：${sid}`, 'bad']);
-    for (const b of h.bag || []) if (!itemIds.has(b.itemId)) issues.push([`武将 ${h.id} 的道具不存在：${b.itemId}`, 'bad']);
+  for (const [label, list] of [['武将', db.heroes], ['敌将', dj]]) {
+    for (const h of list) {
+      if (!classKeys.has(h.cls)) issues.push([`${label} ${h.id} 的兵种不存在：${h.cls}`, 'bad']);
+      for (const sid of h.skills || []) if (!skillIds.has(sid)) issues.push([`${label} ${h.id} 的技能不存在：${sid}`, 'bad']);
+      for (const b of h.bag || []) if (!itemIds.has(b.itemId)) issues.push([`${label} ${h.id} 的道具不存在：${b.itemId}`, 'bad']);
+    }
   }
   for (const m of db.maps) {
     const w = m.rows[0]?.length || 0;
+    const h = m.rows.length || 0;
     m.rows.forEach((r, i) => {
       if (r.length !== w) issues.push([`战局 ${m.id} 第 ${i + 1} 行长度 ${r.length} ≠ ${w}`, 'bad']);
       for (const ch of r) if (!TERRAIN[ch]) issues.push([`战局 ${m.id} 第 ${i + 1} 行有未知地形字符「${ch}」`, 'bad']);
     });
-    for (const h of db.heroes) {
-      if (h.x >= w || h.y >= m.rows.length || h.x < 0 || h.y < 0) {
-        issues.push([`武将 ${h.id} 的出生点 (${h.x},${h.y}) 超出战局 ${m.id} 范围`, 'warn']);
+
+    for (const side of ['shu', 'wei']) {
+      const label = `${m.id} ${SIDE_NAME[side]}`;
+      const list = m.spawns?.[side] || [];
+      const seen = new Set();
+      for (const s of list) {
+        const ids = side === 'shu' ? heroIds : enemyIds;
+        if (!ids.has(s.ref)) issues.push([`战局 ${label} 的出生点指向不存在的${side === 'shu' ? '武将' : '敌将'}：${s.ref}`, 'bad']);
+        if (s.x < 0 || s.y < 0 || s.x >= w || s.y >= h) {
+          issues.push([`战局 ${label} 的 ${s.ref} 出生点 (${s.x},${s.y}) 出界`, 'bad']);
+          continue;
+        }
+        const k = `${s.x},${s.y}`;
+        if (seen.has(k)) issues.push([`战局 ${label} 有两个人摆在 (${s.x},${s.y})`, 'bad']);
+        seen.add(k);
+        const unit = (side === 'shu' ? db.heroes : dj).find((u) => u.id === s.ref);
+        const t = TERRAIN[m.rows[s.y][s.x]];
+        if (unit && t && !canEnterTerrain(unit.cls, t)) {
+          issues.push([`战局 ${label} 的 ${unit.name} 站在 ${t.name} 上，开战就挪不动`, 'warn']);
+        }
+      }
+
+      const zone = m.deploy?.[side];
+      if (Array.isArray(zone) && zone.length) {
+        if (zone.length !== h) issues.push([`战局 ${label} 出生点区域 ${zone.length} 行，地形 ${h} 行`, 'bad']);
+        zone.forEach((r, i) => {
+          if (r.length !== w) issues.push([`战局 ${label} 出生点区域第 ${i + 1} 行长度 ${r.length} ≠ ${w}`, 'bad']);
+          for (let x = 0; x < r.length; x++) {
+            if (r[x] !== '1') continue;
+            const t = TERRAIN[m.rows[i]?.[x]];
+            if (t?.key === 'peak') issues.push([`战局 ${label} 区域包含高山 (${x},${i})，没人进得去`, 'warn']);
+          }
+        });
+      }
+    }
+
+    // 山门通道：不能出界、要踩在山道上、目标战局要存在
+    const mapKeys = new Set(db.maps.map((x) => x.key));
+    for (const c of m.channels || []) {
+      if (c.x < 0 || c.y < 0 || c.x >= w || c.y >= h) {
+        issues.push([`战局 ${m.id} 的「${c.name}」标在 (${c.x},${c.y})，出界了`, 'bad']);
+        continue;
+      }
+      const t = TERRAIN[m.rows[c.y][c.x]];
+      if (t?.key !== 'trail') issues.push([`战局 ${m.id} 的「${c.name}」站在${t?.name || '未知地形'}上，应该是山道 p`, 'warn']);
+      if (c.to && !mapKeys.has(c.to)) issues.push([`战局 ${m.id} 的「${c.name}」指向不存在的战局 ${c.to}`, 'bad']);
+    }
+    // 妖兽配置
+    if (m.beasts) {
+      if (!Array.isArray(m.beasts.pool) || !m.beasts.pool.length) issues.push([`战局 ${m.id} 开了妖兽配置却没有妖兽池`, 'bad']);
+      if (!(Number(m.beasts.perParty) > 0)) issues.push([`战局 ${m.id} 的妖兽倍数不是正数`, 'warn']);
+      if (!(Number(m.beasts.lvScale) > 0)) issues.push([`战局 ${m.id} 的妖兽等级系数不是正数`, 'warn']);
+    }
+
+    // 章节战役：敌将构成
+    if (m.section) {
+      const clsKeys = new Set(db.classes.map((c) => c.key));
+      const fo = Array.isArray(m.forces) ? m.forces : [];
+      if (!fo.length) issues.push([`章节战局 ${m.id}（${m.section}）没有敌将构成`, 'bad']);
+      if (fo.length && !fo.some((f) => f.leader)) issues.push([`章节战局 ${m.id} 没有标主将（leader=1），击破主将没法判胜`, 'bad']);
+      let total = 0;
+      for (const f of fo) {
+        total += Number(f.count) || 1;
+        if (!clsKeys.has(f.cls)) issues.push([`章节战局 ${m.id} 的「${f.name}」兵种 ${f.cls} 不存在`, 'bad']);
+        for (const p of f.place || []) {
+          if (p.x < 0 || p.y < 0 || p.x >= w || p.y >= h) issues.push([`章节战局 ${m.id} 的「${f.name}」出场格 (${p.x},${p.y}) 出界`, 'bad']);
+        }
+      }
+      const zoneCount = (m.deploy?.wei || []).join('').split('1').length - 1;
+      const placed = fo.every((f) => (f.place || []).length >= (f.count || 1));
+      if (total && !placed && total > zoneCount) {
+        issues.push([`章节战局 ${m.id} 的敌将 ${total} 人，敌方出生区只有 ${zoneCount} 格`, 'warn']);
       }
     }
   }
-  const shu = db.heroes.filter((h) => h.faction === 'shu').length;
-  const wei = db.heroes.filter((h) => h.faction === 'wei').length;
-  if (!db.heroes.some((h) => h.faction === 'shu' && h.leader)) issues.push(['我方没有设置主将（leader）', 'warn']);
-  if (!db.heroes.some((h) => h.faction === 'wei' && h.leader)) issues.push(['敌方没有设置主将（leader）', 'warn']);
+  const shu = db.heroes.length;
+  const wei = dj.length;
+  if (!db.heroes.some((h) => h.leader)) issues.push(['我方没有设置主将（leader）', 'warn']);
+  if (!dj.some((h) => h.leader)) issues.push(['敌将里没有主将（leader），击破主将这类胜负判定用不上', 'warn']);
 
   $('dbPane').innerHTML = `
     <h2>数据校验</h2>
-    <p class="hint">我方 ${shu} 人 / 敌方 ${wei} 人 · 兵种 ${db.classes.length} · 技能 ${db.skills.length} · 装备道具 ${db.items.length} · 战局 ${db.maps.length}</p>
+    <p class="hint">我方 ${shu} 人 / 敌将 ${wei} 个 · 兵种 ${db.classes.length} · 技能 ${db.skills.length} · 装备道具 ${db.items.length} · 战局 ${db.maps.length}</p>
     <div class="check-list">
       ${issues.length
         ? issues.map(([t, k]) => `<div class="check-item ${k}">${esc(t)}</div>`).join('')
@@ -628,23 +1097,24 @@ function renderCheck() {
 }
 
 // ---------- 新建 ----------
+function newItemRecord(kind) {
+  const list = tableOf('items');
+  const isEquip = kind === 'equip';
+  const id = nextId(list, isEquip ? 'zb' : 'dj');
+  const rec = {
+    id, key: id, name: isEquip ? '新装备' : '新道具',
+    kind: isEquip ? 'equip' : 'item', slot: isEquip ? 'weapon' : '',
+    weapon: '', atk: 0, def: 0, mov: 0, count: 1, desc: '',
+  };
+  list.push(rec);
+  sel.items = id;
+  renderAll();
+}
+
 function newRecord() {
   if (tab === 'check') return;
   const list = tableOf(tab);
-  if (tab === 'items') {
-    const isEquip = confirm('新建装备（确定）还是道具（取消）？');
-    const prefix = isEquip ? 'zb' : 'dj';
-    const id = nextId(list, prefix);
-    const rec = {
-      id, key: id, name: isEquip ? '新装备' : '新道具',
-      kind: isEquip ? 'equip' : 'item', slot: isEquip ? 'weapon' : '',
-      weapon: '', atk: 0, def: 0, mov: 0, count: 1, desc: '',
-    };
-    list.push(rec);
-    sel.items = id;
-    renderAll();
-    return;
-  }
+  if (tab === 'items') return newItemRecord('item');
   const prefix = prefixOf(tab);
   const id = nextId(list, prefix);
   let rec;
@@ -653,12 +1123,22 @@ function newRecord() {
   } else if (tab === 'skills') {
     rec = { id, key: id, name: '新技能', element: 'gen', kind: 'damage', tier: 1, lv: 3, classes: 'any', mp: 5, power: 0.9, chance: 0, turns: 2, reach: 2, radius: 0, drain: 0, status: '', statuses: [], target: 'enemy', note: '' };
   } else if (tab === 'heroes') {
-    rec = { id, key: id, name: '新武将', faction: 'shu', cls: db.classes[0]?.key || 'infantry', lv: 1, leader: false, x: 1, y: 1, stat: { wu: 10, zhi: 10, ti: 10, min: 10, xing: 10, le: 10 }, bio: '', skills: [], bag: [] };
+    rec = { id, key: id, name: '新武将', cls: db.classes[0]?.key || 'infantry', lv: 1, leader: false, stat: { wu: 10, zhi: 10, ti: 10, min: 10, xing: 10, le: 10 }, bio: '', skills: [], bag: [] };
+  } else if (tab === 'enemies') {
+    rec = { id, key: id, name: '新敌将', cls: db.classes[0]?.key || 'scout', lv: 1, leader: false, stat: { wu: 12, zhi: 8, ti: 12, min: 10, xing: 10, le: 10 }, bio: '', skills: [], bag: [] };
   } else if (tab === 'maps') {
     const src = db.maps[0];
     const w = src?.rows[0]?.length || 16;
     const h = src?.rows.length || 12;
-    rec = { id, key: id, name: '新战局', intro: '', maxTurns: 60, rows: Array.from({ length: h }, () => '.'.repeat(w)) };
+    rec = {
+      id, key: id, name: '新战局', intro: '', maxTurns: 60,
+      rows: Array.from({ length: h }, () => '.'.repeat(w)),
+      // 新战局不带任何人：要谁自己摆
+      deploy: { shu: [], wei: [] },
+      spawns: { shu: [], wei: [] },
+    };
+    mapTool = { kind: 'terrain', side: 'shu', mode: 'paint' };
+    mapMsg = '';
   }
   list.push(rec);
   sel[tab] = id;
@@ -674,7 +1154,8 @@ async function save() {
     const res = await fetch('/api/db', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(db) });
     const json = await res.json();
     if (!res.ok || json.error) throw new Error(json.error || res.status);
-    status.textContent = `已保存 · 兵种 ${json.counts.classes} / 技能 ${json.counts.skills} / 武将 ${json.counts.heroes} / 装备道具 ${json.counts.items} / 战局 ${json.counts.maps}`;
+    const c = json.counts;
+    status.textContent = `已保存 · 兵种 ${c.classes} / 技能 ${c.skills} / 武将 ${c.heroes} / 敌将 ${c.dj ?? '-'} / 装备道具 ${c.items} / 战局 ${c.maps}`;
     status.className = 'db-status ok';
   } catch (e) {
     status.textContent = `保存失败：${e.message}（用 python tools/serve.py 启动才带接口）`;
@@ -688,7 +1169,8 @@ async function load() {
     const res = await fetch('/api/db', { cache: 'no-store' });
     if (!res.ok) throw new Error(res.status);
     db = await res.json();
-    status.textContent = `已载入 · 兵种 ${db.classes.length} / 技能 ${db.skills.length} / 武将 ${db.heroes.length} / 装备道具 ${db.items.length} / 战局 ${db.maps.length}`;
+    if (!Array.isArray(db.dj)) db.dj = [];
+    status.textContent = `已载入 · 兵种 ${db.classes.length} / 技能 ${db.skills.length} / 武将 ${db.heroes.length} / 敌将 ${db.dj.length} / 装备道具 ${db.items.length} / 战局 ${db.maps.length}`;
     status.className = 'db-status ok';
     renderAll();
   } catch (e) {
@@ -702,6 +1184,7 @@ $('dbTabs').addEventListener('click', (e) => {
   const b = e.target.closest('button[data-tab]');
   if (!b) return;
   tab = b.dataset.tab;
+  mapMsg = '';
   [...$('dbTabs').children].forEach((x) => x.classList.toggle('on', x === b));
   renderAll();
 });
@@ -732,6 +1215,7 @@ $('fileInput').addEventListener('change', async (e) => {
     const json = JSON.parse(await f.text());
     if (!json.classes || !json.skills) throw new Error('缺少 classes / skills');
     db = json;
+    if (!Array.isArray(db.dj)) db.dj = [];
     renderAll();
     $('dbStatus').textContent = '已导入到内存，记得点保存';
   } catch (err) {
@@ -782,7 +1266,7 @@ $('dbPane').addEventListener('change', (e) => {
     const i = Number(t.dataset.i);
     item.bag[i][t.dataset.bag] = t.dataset.bag === 'count' ? Number(t.value) : t.value;
   }
-  // 武将主将用字符串编辑，写回布尔
+  // 主将用字符串编辑，写回布尔
   if (t.dataset.path === 'leader') item.leader = t.value === '1';
 });
 
@@ -800,9 +1284,3 @@ window.addEventListener('keydown', (e) => {
     save();
   }
 });
-
-
-
-
-
-

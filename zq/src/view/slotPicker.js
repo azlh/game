@@ -1,8 +1,8 @@
 // 存档槽界面：4 格，读 / 存 / 删。首页的「继续游戏」和游戏内菜单共用
-import { listSlots, readSlot, writeSlot, deleteSlot, buildSaveData, applySaveData, fmtTime } from '../engine/save.js?v=35';
-import { play } from '../engine/audio.js?v=35';
-import { keymap } from './keymap.js?v=35';
-import { ask, toast } from './ui.js?v=35';
+import { listSlots, readSlot, writeSlot, deleteSlot, buildSaveData, applySaveData, fmtTime } from '../engine/save.js?v=52';
+import { play } from '../engine/audio.js?v=52';
+import { keymap } from './keymap.js?v=52';
+import { ask, toast } from './ui.js?v=52';
 
 export async function openSlots(opts) {
   const { mode = 'load', game, onLoaded, onSaved, onClose, scene, estate } = opts;

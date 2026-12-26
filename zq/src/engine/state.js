@@ -1,27 +1,28 @@
-import { parseMap } from './map.js?v=35';
-import { createUnit, recalc } from './unit.js?v=35';
+import { parseMap } from './map.js?v=52';
+import { createUnit, recalc } from './unit.js?v=52';
 import {
   calcDamage, stratDamage, effectiveness, hitChance, critChance,
   riposteChance, comboChance, stratChance,
-} from './combat.js?v=35';
-import { tileCanHit } from './grid.js?v=35';
-import { SKILLS, inRangeOf } from '../data/skills.js?v=35';
-import { CLASSES } from '../data/classes.js?v=35';
+} from './combat.js?v=52';
+import { tileCanHit } from './grid.js?v=52';
+import { SKILLS, inRangeOf } from '../data/skills.js?v=52';
+import { CLASSES } from '../data/classes.js?v=52';
 import {
   addStatus, removeStatus, clearAllStatus, hasStatus, tickStatuses, turnBlocked, statusList, STATUS,
-} from './status.js?v=35';
+} from './status.js?v=52';
 import {
   FACTIONS, MUL, COMBAT, PLAYER, ENEMY, MAX_TURNS, LEADER_DEFEAT_ENDS,
   WEATHERS, WEATHER_CHANGE, EXP, PROMOTE_LV,
-} from '../config.js?v=35';
+} from '../config.js?v=52';
 import {
   envMod, WEATHER_HAZARD, nearMountain, isNightTurn, dayInCycle,
   NIGHT_VISION, DAY_TURNS, NIGHT_TURNS, terrainRule,
-} from './terrain.js?v=35';
+} from './terrain.js?v=52';
+import { expNeedOf } from '../data/balance.js?v=52';
 
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-/** 升到下一级所需经验 */
-export const expNeed = (lv) => 24 + lv * 12;
+/** 升到下一级所需经验（曲线在 data/balance.js） */
+export const expNeed = expNeedOf;
 
 /**
  * 战斗状态机（不碰 DOM，可被 node 直接跑测试）
@@ -139,6 +140,8 @@ export class Game {
 
   addExp(unit, amount) {
     if (!unit || unit.hp <= 0 || amount <= 0) return;
+    // 经验只算玩家侧：敌人 / 妖兽挨打不该跟着升级变强（否则长局会越打越难）
+    if (unit.faction !== PLAYER) return;
     unit.exp += amount;
     while (unit.exp >= expNeed(unit.lv)) {
       unit.exp -= expNeed(unit.lv);
@@ -270,7 +273,7 @@ export class Game {
     if (this.over) return;
     this.phase = this.phase === PLAYER ? ENEMY : PLAYER;
     if (this.phase === PLAYER) this.turn++;
-    if (this.turn > (this.mapDef.maxTurns ?? MAX_TURNS)) {
+    if (!this.mapDef?.holdOnClear && this.turn > (this.mapDef.maxTurns ?? MAX_TURNS)) {
       this.over = 'draw';
       this.pushLog('回合数耗尽，战平', 'turn');
       this.emit('over', this.over);
@@ -588,13 +591,19 @@ export class Game {
     if (this.over) return;
     const playerAlive = this.aliveUnits(PLAYER);
     const enemyAlive = this.aliveUnits(ENEMY);
+    // 灵山这种「清完也不结束」的图：妖兽死光了还留在场上，采材料、走山道
+    const hold = !!this.mapDef?.holdOnClear;
     let result = null;
 
-    if (enemyAlive.length === 0) result = 'win';
-    else if (playerAlive.length === 0) result = 'lose';
-    else if (LEADER_DEFEAT_ENDS) {
-      if (!this.leaderOf(PLAYER)) result = 'lose';
-      else if (!this.leaderOf(ENEMY)) result = 'win';
+    if (playerAlive.length === 0) result = 'lose';
+    else if (!hold) {
+      if (enemyAlive.length === 0) result = 'win';
+      else if (LEADER_DEFEAT_ENDS) {
+        // 只有敌方真的排了主将，才认「主将阵亡即胜」；妖兽没有主将
+        const hasEnemyLeader = this.units.some((u) => u.faction === ENEMY && u.leader);
+        if (!this.leaderOf(PLAYER)) result = 'lose';
+        else if (hasEnemyLeader && !this.leaderOf(ENEMY)) result = 'win';
+      }
     }
 
     if (result) {

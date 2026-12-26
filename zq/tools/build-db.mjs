@@ -118,24 +118,23 @@ for (const d of DEFAULT_ITEMS) {
 // ---------- 武将 ----------
 const skillKeyToId = new Map(skills.map((s) => [s.key, s.id]));
 const itemKeyToId = new Map(items.map((i) => [i.key, i.id]));
-const heroes = [];
-[...SHU_UNITS, ...WEI_UNITS].forEach((u, i) => {
-  heroes.push({
-    id: `wj${pad(i + 1)}`,
-    key: u.id,
-    name: u.name,
-    faction: u.faction || (SHU_UNITS.includes(u) ? 'shu' : 'wei'),
-    cls: u.cls,
-    lv: u.lv,
-    leader: !!u.leader,
-    x: u.x,
-    y: u.y,
-    stat: { ...u.stat },
-    bio: u.bio || '',
-    skills: u.skills === 'ALL' ? skills.map((s) => s.id) : (u.skills || []).map((k) => skillKeyToId.get(k)).filter(Boolean),
-    bag: (u.items || []).map((it) => ({ itemId: itemKeyToId.get(it.key), count: it.count })),
-  });
+const toRecord = (u) => ({
+  name: u.name,
+  cls: u.cls,
+  lv: u.lv,
+  leader: !!u.leader,
+  stat: { ...u.stat },
+  bio: u.bio || '',
+  skills: u.skills === 'ALL' ? skills.map((s) => s.id) : (u.skills || []).map((k) => skillKeyToId.get(k)).filter(Boolean),
+  bag: (u.items || []).map((it) => ({ itemId: itemKeyToId.get(it.key), count: it.count })),
 });
+
+const heroes = SHU_UNITS.map((u, i) => ({ id: `wj${pad(i + 1)}`, key: u.id, ...toRecord(u) }));
+
+// 敌将：默认收编灵山那张图的敌方
+const lingshan = MAPS.find((m) => m.id === 'lingshan');
+const enemyUnits = lingshan?.sides.find((s) => s.faction === 'wei')?.units || [];
+const enemies = enemyUnits.map((u, i) => ({ id: `dj${101 + i}`, key: u.id, ...toRecord(u) }));
 
 // ---------- 战局 ----------
 const maps = MAPS.map((m, i) => ({
@@ -143,18 +142,29 @@ const maps = MAPS.map((m, i) => ({
   key: m.id,
   name: m.name,
   intro: m.intro || '',
-  maxTurns: 60,
+  maxTurns: m.maxTurns || 60,
+  ...(m.goals ? { goals: m.goals.slice() } : {}),
   rows: m.rows.slice(),
+  deploy: {
+    shu: (m.deploy?.shu || []).slice(),
+    wei: (m.deploy?.wei || []).slice(),
+  },
+  spawns: { shu: [], wei: [] },
 }));
 
 const db = {
-  version: 1,
+  version: 2,
   updatedAt: new Date().toISOString(),
-  meta: { note: 'ID 规则：bz 兵种 / jn 技能 / zb 装备 / dj 道具 / wj 武将 / zj 战局' },
+  meta: {
+    note: 'ID 规则：bz 兵种 / jn 技能 / zb 装备 / dj 道具 / wj 武将 / zj 战局 / dj1xx 敌将',
+    spawns: "战局.spawns.{shu,wei} = [{ref:'wj001'|'dj101', x, y}]，默认出场位置",
+    deploy: '战局.deploy.{shu,wei} = 与地形同尺寸的 0/1 行，1 = 开战前可以把人摆在这一格',
+  },
   classes,
   skills,
   items,
   heroes,
+  dj: enemies,
   maps,
 };
 
@@ -163,5 +173,5 @@ fs.mkdirSync(out, { recursive: true });
 fs.writeFileSync(path.join(out, 'db.json'), JSON.stringify(db, null, 2), 'utf8');
 fs.writeFileSync(path.join(out, 'db.orig.json'), JSON.stringify(db, null, 2), 'utf8');
 console.log(
-  `db.json 写出：兵种 ${classes.length} / 技能 ${skills.length} / 装备道具 ${items.length} / 武将 ${heroes.length} / 战局 ${maps.length}`
+  `db.json 写出：兵种 ${classes.length} / 技能 ${skills.length} / 装备道具 ${items.length} / 武将 ${heroes.length} / 敌将 ${enemies.length} / 战局 ${maps.length}`
 );

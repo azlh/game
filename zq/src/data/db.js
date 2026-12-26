@@ -1,10 +1,10 @@
 // 运行时数据库：启动时从 /api/db 读 data/db.json，写进现有的数据注册表
 // 使用「就地修改」而不是重新导入，这样 engine 里已经拿到的 CLASSES / SKILLS 引用都会同步更新
 // 读不到（file:// 打开、node 自测）就沿用 src/data 里的默认数据
-import { CLASSES } from './classes.js?v=35';
-import { SKILLS } from './skills.js?v=35';
-import { SHU_UNITS, WEI_UNITS } from './roster.js?v=35';
-import { MAPS } from './maps.js?v=35';
+import { CLASSES } from './classes.js?v=52';
+import { SKILLS } from './skills.js?v=52';
+import { SHU_UNITS, WEI_UNITS } from './roster.js?v=52';
+import { applyMapDb } from './maps.js?v=52';
 
 export let DB = null;
 
@@ -13,35 +13,42 @@ function replaceObject(target, source) {
   Object.assign(target, source);
 }
 
-function heroFromDb(h, db) {
-  const byId = new Map(db.skills.map((s) => [s.id, s]));
-  const cls = CLASSES[h.cls] || {};
-  const unlock = (cls.unlock || [])
-    .filter((u) => (u.lv ?? 0) <= h.lv)
-    .map((u) => u.skillId);
-  const skillIds = [...(h.skills || []), ...unlock];
-  const skills = [...new Set(skillIds.map((id) => byId.get(id)?.key).filter(Boolean))];
-
+/** db 记录（武将 wj / 敌将 dj 通用）→ 战场单位定义 */
+function unitBuilder(db) {
+  const skillById = new Map(db.skills.map((s) => [s.id, s]));
   const itemById = new Map(db.items.map((i) => [i.id, i]));
-  const items = (h.bag || [])
-    .map((b) => {
-      const it = itemById.get(b.itemId);
-      return it ? { key: it.key, name: it.name, count: b.count ?? 1, desc: it.desc || '' } : null;
-    })
-    .filter(Boolean);
+  return (h) => {
+    const cls = CLASSES[h.cls] || {};
+    const unlock = (cls.unlock || [])
+      .filter((u) => (u.lv ?? 0) <= h.lv)
+      .map((u) => u.skillId);
+    const skillIds = [...(h.skills || []), ...unlock];
+    const skills = [...new Set(skillIds.map((id) => skillById.get(id)?.key).filter(Boolean))];
 
-  return {
-    id: h.key,
-    name: h.name,
-    cls: h.cls,
-    lv: h.lv,
-    leader: !!h.leader,
-    x: h.x,
-    y: h.y,
-    stat: { ...h.stat },
-    bio: h.bio || '',
-    skills,
-    items,
+    const items = (h.bag || [])
+      .map((b) => {
+        const it = itemById.get(b.itemId);
+        return it ? { key: it.key, name: it.name, count: b.count ?? 1, desc: it.desc || '' } : null;
+      })
+      .filter(Boolean);
+
+    const unit = {
+      id: h.key,
+      name: h.name,
+      cls: h.cls,
+      lv: h.lv,
+      leader: !!h.leader,
+      stat: { ...h.stat },
+      bio: h.bio || '',
+      skills,
+      items,
+    };
+    // 老档案里武将自带坐标的，兼容一下；新档案按战局的 spawns 摆位
+    if (Number.isFinite(h.x) && Number.isFinite(h.y)) {
+      unit.x = h.x;
+      unit.y = h.y;
+    }
+    return unit;
   };
 }
 
@@ -96,31 +103,22 @@ export function applyDb(db) {
   }
   replaceObject(SKILLS, skills);
 
-  // ---- 武将 ----
-  const shu = db.heroes.filter((h) => h.faction === 'shu').map((h) => heroFromDb(h, db));
-  const wei = db.heroes.filter((h) => h.faction === 'wei').map((h) => heroFromDb(h, db));
+  // ---- 武将 wj（我方）/ 敌将 dj（敌方）----
+  const build = unitBuilder(db);
+  const shuById = new Map();
+  for (const h of db.heroes) shuById.set(h.id, build(h));
   SHU_UNITS.length = 0;
-  SHU_UNITS.push(...shu);
-  WEI_UNITS.length = 0;
-  WEI_UNITS.push(...wei);
+  SHU_UNITS.push(...shuById.values());
 
-  // ---- 战局 ----
-  const m = db.maps[0];
-  if (m) {
-    const def = {
-      id: m.key,
-      name: m.name,
-      intro: m.intro || '',
-      maxTurns: m.maxTurns || 60,
-      rows: m.rows.slice(),
-      sides: [
-        { faction: 'shu', units: SHU_UNITS },
-        { faction: 'wei', units: WEI_UNITS },
-      ],
-    };
-    MAPS.length = 0;
-    MAPS.push(def);
-  }
+  // 兼容旧档案：没有 dj 表时，敌方还是从 heroes 里按 faction 挑
+  const enemyRecs = Array.isArray(db.dj) ? db.dj : db.heroes.filter((h) => h.faction === 'wei');
+  const weiById = new Map();
+  for (const h of enemyRecs) weiById.set(h.id, build(h));
+  WEI_UNITS.length = 0;
+  WEI_UNITS.push(...weiById.values());
+
+  // ---- 战局：所有 db.maps 都进 MAPS（灵山也在里面，引用原地更新）----
+  applyMapDb(db.maps, { shu: shuById, wei: weiById });
 
   DB = db;
   return db;
@@ -138,9 +136,3 @@ export async function loadDb() {
     return null;
   }
 }
-
-
-
-
-
-

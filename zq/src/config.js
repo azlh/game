@@ -1,7 +1,9 @@
 // ============================================================
 // 全局配置：格子尺寸、阵营、地形表、数值系数、天气
 // 想改平衡，优先改这里和数据表（data/），尽量不动引擎代码
+// 成长与经验曲线统一在 data/balance.js
 // ============================================================
+import { LEVEL } from './data/balance.js?v=52';
 
 export const TILE = 48;          // 每格像素
 export const MAX_TURNS = 60;     // 回合上限（超过判定平局）
@@ -20,6 +22,8 @@ export const ENEMY = 'wei';
 export const TERRAIN = {
   '.': { key: 'plain',   name: '平地',  cost: 1, def: 0,  color: '#4f6f3e' },
   ',': { key: 'road',    name: '道路',  cost: 1, def: 0,  color: '#8a7a5c' },
+  // 山道：灵山各战场里连接山门通道的人工石径，参数与道路一致
+  'p': { key: 'trail',   name: '山道',  cost: 1, def: 0,  color: '#7b6f5e' },
   'f': { key: 'forest',  name: '树林',  cost: 2, def: 15, color: '#2f4a2b' },
   '^': { key: 'hill',    name: '山丘',  cost: 2, def: 30, color: '#6f6250' },
   's': { key: 'sand',    name: '沙漠',  cost: 1, def: 0,  color: '#c2a86b' },
@@ -53,7 +57,7 @@ export const STAT = {
   atkPerWu: 1.0,                   // 物攻 = 武力×1.0×兵种系数
   stratPerZhi: 0.9,                // 策攻 = 智力×0.9×兵种系数
   defPerTi: 0.75,                  // 防御 = 体质×0.75×兵种系数
-  lvGrowth: 0.01,                  // 每级 +1% 属性
+  lvGrowth: LEVEL.growth,          // 每级 +4% 属性（等级差在攻防/活力上都看得出来）
 };
 
 // 战斗概率与信心机制
@@ -88,7 +92,8 @@ export const WEATHERS = [
 ];
 
 // 经验 / 转职门槛
-export const EXP = { perDamage: 1.2, perKill: 26, perHurt: 0.6, perTurn: 2 };
+// 经验来源与等级曲线统一放在 src/data/balance.js（一套数值，改一处全站生效）
+export { LEVEL, EXP_GAIN as EXP } from './data/balance.js?v=52';
 export const PROMOTE_LV = { 1: 20, 2: 40 };  // 初级 20 级、中级 40 级可转职
 
 // 是否“主将阵亡即败”

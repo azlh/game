@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>逆转英杰传</title>
   <link rel="icon" href="assets/icon.png" />
-  <link rel="stylesheet" href="style.css?v=35" />
+  <link rel="stylesheet" href="style.css?v=52" />
 </head>
 <body>
   <div id="home" class="home hidden"></div>
@@ -16,7 +16,7 @@
       <a class="brand" href="#" title="逆转英杰传">
         <img class="logo" src="assets/icon.png" alt="逆转英杰传" />
         <span class="title">逆转英杰传</span>
-        <span class="ver" id="verTag" title="顶栏版本号：看不到 v35 说明浏览器吃的是旧缓存，按 Ctrl+F5 硬刷新">v35</span>
+        <span class="ver" id="verTag" title="顶栏版本号：看不到 v52 说明浏览器吃的是旧缓存，按 Ctrl+F5 硬刷新">v52</span>
       </a>
       <div class="spacer"></div>
       <div class="menu-wrap">
@@ -55,6 +55,18 @@
   <!-- 旧缓存自检：新版一定会创建武将详情窗；等 10 秒还没有就说明浏览器吃的是旧 JS -->
   <script>
     (function () {
+      // file:// 打开时浏览器会拦截 ES module，页面只会剩下一副空骨架。
+      if (location.protocol === 'file:') {
+        var tip = document.createElement('div');
+        tip.style.cssText =
+          'position:fixed;left:0;right:0;top:0;padding:10px 14px;background:#8a2f1f;color:#fff;' +
+          'font:14px/1.8 system-ui,sans-serif;z-index:9999;text-align:center;letter-spacing:.5px';
+        tip.textContent =
+          '请不要直接双击 index.html：浏览器会拦截 ES 模块加载。请双击同目录下的 start.bat，' +
+          '用 http://127.0.0.1:8000 打开游戏。';
+        document.body.appendChild(tip);
+        return;
+      }
       var tries = 0;
       var bar = null;
       function check() {
@@ -78,7 +90,7 @@
     })();
   </script>
 
-  <script type="module" src="src/main.js?v=35"></script>
+  <script type="module" src="src/main.js?v=52"></script>
 </body>
 </html>
 
