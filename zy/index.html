@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>桌游大厅 · 三国棋与棋牌桌游</title>
+<title>桌游大厅 · 一站式棋牌桌游</title>
 <!-- 完全离线：不引用外部字体，--fun / --num 字体栈自动回退系统字体 -->
 <style>
   :root{
@@ -242,15 +242,14 @@
   /* 国际象棋：存放区（被吃子归吃方） */
   .poolbar{display:flex; align-items:center; gap:5px; flex-wrap:wrap; min-height:38px;
     padding:4px 8px; margin:0 0 9px; border-radius:9px;
-    background:linear-gradient(180deg, rgba(18,12,7,.42), rgba(18,12,7,.24));
     box-shadow:inset 0 0 0 1px rgba(255,235,200,.14)}
   .poolbar:last-child{margin:9px 0 0}
-  .poolbar .plab{font-size:11px; letter-spacing:1px; color:#d9c39b; opacity:.85; margin-right:2px}
-  .poolbar .pnone{font-size:11.5px; color:#9d8b70}
+  .poolbar .plab{font-size:11px; letter-spacing:1px; opacity:.85; margin-right:2px}
+  .poolbar .pnone{font-size:11.5px;}
   .poolbar .pp{width:26px; height:26px; display:grid; place-items:center; font-size:21px; line-height:1;
-    border-radius:6px; background:rgba(245,232,205,.14); color:#f6ead2;
+    border-radius:6px;
     font-family:"Segoe UI Symbol","Noto Sans Symbols 2","Apple Symbols",Cambria,serif}
-  .poolbar .pp.usable{cursor:pointer; background:rgba(245,232,205,.24); color:#fff8e6;
+  .poolbar .pp.usable{cursor:pointer;
     box-shadow:0 0 0 2px #c9a25c, 0 0 10px rgba(201,162,92,.5); animation:pulseGold 1.4s infinite}
   @keyframes pulseGold{0%,100%{box-shadow:0 0 0 2px #c9a25c, 0 0 8px rgba(201,162,92,.35)}
     50%{box-shadow:0 0 0 2px #e8c98a, 0 0 16px rgba(232,201,138,.75)}}
@@ -362,9 +361,7 @@
   [data-g="junqi"] .jqc.cp .pc{border-radius:4px; width:90%; height:90%;
     box-shadow:0 1px 2px rgba(0,0,0,.22), inset 0 0 0 1.4px rgba(176,141,85,.55)}
   [data-g="junqi"] .jqc.cp .pc.back{box-shadow:inset 0 0 0 2px #3d2d1c, inset 0 0 0 4px rgba(255,255,255,.1)}
-  [data-g="junqi"] .pc.back{color:transparent; font-size:0;
-    background:repeating-linear-gradient(45deg,#6b543a,#6b543a 4px,#7d6446 4px,#7d6446 8px);
-    box-shadow:inset 0 0 0 2px #3d2d1c, inset 0 0 0 4px rgba(255,255,255,.1)}
+  [data-g="junqi"] .pc.back{color:transparent; font-size:0;}
   /* 斗兽棋：小河 / 兽穴 / 陷阱（Q 版美化） */
   [data-g="jungle"] .gc{z-index:1}
   [data-g="jungle"] .jriver{position:absolute; z-index:0; border-radius:14px;
@@ -375,10 +372,6 @@
     text-shadow:0 2px 4px rgba(15,70,100,.6); pointer-events:none;
     font-family:"ZCOOL KuaiLe","Baloo 2","Yuanti SC","YouYuan","Microsoft YaHei",sans-serif}
   [data-g="jungle"] .gc.jw{background:transparent; border:0; box-shadow:none}
-  [data-g="jungle"] .gc.jd{
-    background:radial-gradient(circle at 50% 42%, #7a5a34, #4a3419 72%);
-    border-radius:12px;
-    box-shadow:inset 0 0 16px rgba(0,0,0,.55), inset 0 0 0 2.5px rgba(231,197,138,.6)}
   [data-g="jungle"] .gc.jt{background:linear-gradient(160deg,#f0dcae,#d8bd85); border-radius:12px}
   [data-g="jungle"] .gc.jtr{box-shadow:inset 0 0 0 2.5px rgba(216,70,48,.6)}
   [data-g="jungle"] .gc.jtb{box-shadow:inset 0 0 0 2.5px rgba(47,111,181,.6)}
@@ -395,8 +388,7 @@
 
   /* 飞行棋 */
   .ldWrap{display:flex; justify-content:center; align-items:center; padding:4px}
-  .ldBoard{position:relative; border-radius:14px;
-    box-shadow:0 14px 34px rgba(0,0,0,.55), 0 0 0 2px #26261f, 0 0 0 4px rgba(255,255,255,.05)}
+  .ldBoard{position:relative; border-radius:14px;}
   .ldBoard svg{display:block; border-radius:14px}
   .ldTokLayer{position:absolute; inset:0; pointer-events:none}
   .ldTok{position:absolute; display:grid; place-items:center; border-radius:50%;
@@ -409,9 +401,6 @@
     0%,100%{box-shadow:0 0 0 2px rgba(255,255,255,.95), 0 0 0 3px rgba(40,26,8,.8), 0 3px 6px rgba(0,0,0,.45)}
     50%{box-shadow:0 0 0 3px #fff, 0 0 0 9px rgba(255,255,255,.22), 0 3px 8px rgba(0,0,0,.5)}}
   .ldDice{position:absolute; display:grid; place-items:center; border-radius:13px; cursor:pointer; z-index:8;
-    background:radial-gradient(circle at 34% 24%, #fffdf3, #f7ecd4 58%, #e2cda6);
-    box-shadow:0 0 0 3px #3d2708, 0 0 0 5px rgba(255,246,220,.55), 0 5px 12px rgba(0,0,0,.55),
-      inset 0 -3px 7px rgba(130,96,44,.28);
     transition:transform .12s ease, box-shadow .12s}
   .ldDice:hover{transform:scale(1.06)}
   .ldDice:active{transform:scale(.95)}
@@ -427,7 +416,6 @@
     box-shadow:inset 0 1.4px 1px rgba(255,255,255,.45), 0 1px 1px rgba(0,0,0,.25)}
 
   /* 孔明棋：33 孔十字 */
-  [data-g="peg"] .gb{background:radial-gradient(130% 130% at 28% 18%, #cfc79a, #b5ab7c 58%, #9a8f63 100%)}
   [data-g="peg"] .gc.off{background:none; border:0}
   [data-g="peg"] .gc.pegcell{border:0; background:rgba(255,247,226,.42);
     box-shadow:inset 0 0 0 1.6px rgba(52,40,20,.62)}
@@ -477,34 +465,28 @@
   .oginfo b{color:#b47a1f}
 
   /* ===== 牌类：扑克 ===== */
-  .cpFrame{display:flex; justify-content:center; padding:16px 14px; width:100%; background:
-    radial-gradient(120% 120% at 50% 0%, #2c5a3e, #1d3d2a 60%, #142a1d 100%);
-    border-radius:12px; box-shadow:inset 0 0 0 1px rgba(255,235,200,.14), 0 14px 30px rgba(0,0,0,.35)}
+  /* 牌面通用质感：奶油纸底 + 白内圈 + 木色细描边 + 落影；各牌只定义尺寸 / 圆角 / 字色 */
+  .cpC,.mjT,.yzC,.nmC{background:linear-gradient(160deg,#fffdf7,#f3e9d6 68%,#ddcfb0)}
+  .cpC,.mjT,.unC,.yzC,.nmC{user-select:none; box-shadow:0 3px 6px rgba(0,0,0,.4),
+    inset 0 0 0 1px rgba(255,255,255,.88), inset 0 0 0 2px rgba(120,90,50,.18)}
+  .cpFrame{display:flex; justify-content:center; padding:16px 14px; width:100%;}
   .cpTable{display:flex; flex-direction:column; gap:10px; align-items:center; width:100%; max-width:820px}
   .cpOps{display:flex; gap:16px; justify-content:center; flex-wrap:wrap}
   .cpOp{display:flex; flex-direction:column; align-items:center; gap:6px; padding:8px 12px 6px;
-    border-radius:12px; min-width:118px; background:rgba(12,26,18,.5);
-    box-shadow:inset 0 0 0 1px rgba(255,235,200,.12); transition:.16s}
-  .cpOp.on{box-shadow:inset 0 0 0 2px #c9a25c, 0 0 16px rgba(201,162,92,.35)}
-  .cpOp.lord{background:rgba(90,40,26,.55)}
-  .cpNm{font-size:12.5px; letter-spacing:1.5px; color:#e6d4ae}
-  .cpCn{font-size:11px; color:#9fb8a6}
+    border-radius:12px; min-width:118px; transition:.16s}
+  .cpNm{font-size:12.5px; letter-spacing:1.5px;}
+  .cpCn{font-size:11px;}
   .cpRow{display:flex; gap:3px; flex-wrap:wrap; justify-content:center; align-items:flex-end; min-height:10px}
   .cpLab{font-size:11px; letter-spacing:2px; color:#9fb8a6}
   .cpMid{min-height:78px; display:flex; flex-direction:column; align-items:center; gap:6px;
-    padding:8px 14px; border-radius:12px; background:rgba(255,245,225,.06); min-width:260px}
+    padding:8px 14px; border-radius:12px; min-width:260px}
   .cpBtns{display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-top:4px}
-  .cbtn{border:1px solid #6b5836; background:linear-gradient(#3d3122,#2a2116); color:#e8d5ab;
-    font-size:12.5px; padding:6px 14px; border-radius:8px; cursor:pointer; letter-spacing:1px;
-    font-family:inherit; transition:.14s}
-  .cbtn:hover{border-color:#c9a25c; color:#fff0cf}
-  .cbtn.on{border-color:#c9a25c; background:linear-gradient(#6c5327,#463319); color:#ffeec4}
+  .cbtn{
+    font-size:12.5px; padding:6px 14px; cursor:pointer; letter-spacing:1px; transition:.14s}
+  .cbtn.on{border-color:#c9a25c;}
   .cpC{width:44px; height:62px; border-radius:7px; flex:0 0 auto; position:relative;
     display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
-    font-family:Cambria,"Songti SC",serif; color:#1b1916; user-select:none;
-    background:linear-gradient(160deg,#fffdf7,#f3e9d6 68%,#ddcfb0);
-    box-shadow:0 3px 7px rgba(0,0,0,.42), inset 0 0 0 1px rgba(255,255,255,.85),
-      inset 0 0 0 2px rgba(120,90,50,.18)}
+    font-family:Cambria,"Songti SC",serif; color:#1b1916}
   .cpC.red{color:#bd3225}
   .cpC .cpR{font-size:15px; font-weight:700; line-height:1}
   .cpC .cpS{font-size:16px; line-height:1}
@@ -520,8 +502,7 @@
     background:rgba(255,255,255,.6); box-shadow:inset 0 0 0 1.5px rgba(75,58,47,.25)}
   .nmRl{font-size:11px; color:#7d9a85; width:30px; flex:0 0 auto; letter-spacing:1px}
   .nmC{width:42px; height:60px; border-radius:7px; flex:0 0 auto; display:flex; flex-direction:column;
-    align-items:center; justify-content:center; gap:1px; background:linear-gradient(160deg,#fffef8,#f1e6cf);
-    box-shadow:0 2px 4px rgba(75,58,47,.28), inset 0 0 0 1.5px rgba(120,90,50,.3); user-select:none}
+    align-items:center; justify-content:center; gap:1px}
   .nmC .nmN{font-size:17px; font-weight:800; color:#3a2c1e; line-height:1}
   .nmC .nmB{font-size:9.5px; line-height:1; letter-spacing:0; max-width:40px; text-align:center;
     font-weight:700; color:#9c5a2e}
@@ -620,10 +601,7 @@
   .yzTip{font-size:11.5px; color:#e8d3aa; letter-spacing:.5px; min-height:14px; text-align:center}
   .yzC{width:46px; height:64px; border-radius:7px; flex:0 0 auto; position:relative;
     display:flex; align-items:center; justify-content:center;
-    font-family:"KaiTi","STKaiti","Kaiti SC","Songti SC",serif; color:#2b1d12; user-select:none;
-    background:linear-gradient(160deg,#fffdf4,#f4e8ca 68%,#ddc99c);
-    box-shadow:0 3px 6px rgba(0,0,0,.38), inset 0 0 0 1.5px rgba(255,255,255,.85),
-      inset 0 0 0 3px rgba(120,90,50,.16)}
+    font-family:"KaiTi","STKaiti","Kaiti SC","Songti SC",serif; color:#2b1d12}
   .yzC.red{color:#b0281b}
   .yzC.wild{background:linear-gradient(160deg,#ffeaa8,#ffcf5c 56%,#dfa02a); color:#7a4a06}
   .yzC .yzN{font-size:25px; font-weight:700; line-height:1}
@@ -644,79 +622,66 @@
   .yzC.hand{cursor:pointer; transition:transform .12s}
   .yzC.hand:hover{transform:translateY(-6px)}
   .yzC.sel{transform:translateY(-9px); box-shadow:0 0 0 2.5px #ffd166, 0 8px 16px rgba(0,0,0,.5)}
-  .cpC.back{background:
-    repeating-linear-gradient(45deg, rgba(255,255,255,.09) 0 3px, rgba(255,255,255,0) 3px 6px),
-    linear-gradient(160deg,#3f5f8e,#25406b 70%,#16294a);
+  .cpC.back{
     box-shadow:0 3px 7px rgba(0,0,0,.5), inset 0 0 0 2px rgba(255,255,255,.22)}
   .cpC.sm{width:30px; height:44px; border-radius:5px}
   .cpC.sm .cpR{font-size:11px}
   .cpC.sm .cpS{font-size:12px}
   .cpC.hand{cursor:pointer; transition:transform .12s, box-shadow .12s}
   .cpC.hand:hover{transform:translateY(-7px)}
-  .cpC.sel{transform:translateY(-14px); box-shadow:0 10px 18px rgba(0,0,0,.55), inset 0 0 0 2px #e0b65f}
+  .cpC.sel{transform:translateY(-14px);}
   .cpC.pick{cursor:pointer; outline:2px dashed rgba(255,220,150,.6); outline-offset:2px}
   .cpC.pick:hover{transform:translateY(-5px)}
 
   /* ===== 牌类：麻将 ===== */
-  .mjFrame{display:flex; justify-content:center; padding:14px;
-    background:radial-gradient(120% 120% at 50% 0%, #1f4a34, #143024 70%, #0d2018 100%);
-    border-radius:12px; box-shadow:inset 0 0 0 1px rgba(255,235,200,.14), 0 14px 30px rgba(0,0,0,.35)}
+  .mjFrame{display:flex; justify-content:center; padding:14px;}
   .mjTable{display:flex; flex-direction:column; gap:8px; align-items:center; width:100%; max-width:760px}
   .mjSeat{display:flex; flex-direction:column; align-items:center; gap:4px; padding:6px 10px;
-    border-radius:10px; background:rgba(10,24,16,.45); box-shadow:inset 0 0 0 1px rgba(255,235,200,.1)}
-  .mjSeat.on{box-shadow:inset 0 0 0 2px #c9a25c}
-  .mjNm{font-size:11.5px; color:#cddccf; letter-spacing:1px}
+    border-radius:10px; box-shadow:inset 0 0 0 1px rgba(255,235,200,.1)}
+  .mjNm{font-size:11.5px; letter-spacing:1px}
   .mjRow{display:flex; gap:2px; flex-wrap:wrap; justify-content:center; align-items:flex-end}
   .mjRow.meld{gap:6px; margin:2px 0}
-  .mjRow.hand{gap:3px; margin:4px 0 2px; padding:8px 10px; border-radius:10px;
-    background:rgba(255,245,225,.06)}
+  .mjRow.hand{gap:3px; margin:4px 0 2px; padding:8px 10px; border-radius:10px;}
   .mjGap{width:10px}
-  .mjLab{font-size:11px; letter-spacing:2px; color:#9fb8a6; align-self:center}
+  .mjLab{font-size:11px; letter-spacing:2px; align-self:center}
   .mjRiver{display:flex; flex-direction:column; align-items:center; gap:4px;
-    padding:6px 10px; border-radius:10px; background:rgba(255,245,225,.05); min-height:52px}
+    padding:6px 10px; border-radius:10px; min-height:52px}
   .mjT{width:42px; height:54px; border-radius:5px; display:grid; place-items:center;
-    font-size:32px; line-height:1; user-select:none; cursor:pointer; color:#256b45;
+    font-size:32px; line-height:1; cursor:pointer; color:#256b45;
     font-family:"Segoe UI Symbol","Apple Symbols","Noto Sans Symbols 2",serif;
-    background:linear-gradient(160deg,#fffef8,#f4ebd6 68%,#ddcfae);
-    box-shadow:0 3px 6px rgba(0,0,0,.42), inset 0 0 0 1px rgba(255,255,255,.9),
-      inset 0 0 0 2px rgba(120,90,50,.2); transition:transform .12s, box-shadow .12s}
+    transition:transform .12s, box-shadow .12s}
   .mjT.m{color:#b3281b}
   .mjT.s{color:#22673f}
   .mjT.p{color:#1b4f8f}
   .mjT.z{color:#2b2b2b}
   .mjT.sm{width:30px; height:39px; font-size:23px; border-radius:4px}
   .mjT:hover{transform:translateY(-5px); box-shadow:0 8px 12px rgba(0,0,0,.5), inset 0 0 0 1px rgba(255,255,255,.9)}
-  .mjT.back{background:linear-gradient(160deg,#2f6f4f,#1d4b34); color:transparent;
+  .mjT.back{ color:transparent;
     box-shadow:0 3px 6px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.22)}
   /* 四方桌布局：牌河居中，各家副露在本家排列上方 */
   .mjTable2{display:grid; grid-template-columns:auto 1fr auto; grid-template-rows:auto 1fr auto;
     grid-template-areas:"top top top" "left center right" "bot bot bot";
     gap:6px; width:100%; max-width:640px; align-items:center; justify-items:center}
   .mjSide{display:flex; flex-direction:column; align-items:center; gap:3px; padding:5px 7px;
-    border-radius:10px; background:rgba(10,24,16,.4); box-shadow:inset 0 0 0 1px rgba(255,235,200,.1)}
-  .mjSide.on{box-shadow:inset 0 0 0 2px #c9a25c}
+    border-radius:10px;}
   .mjSide.top{grid-area:top} .mjSide.left{grid-area:left} .mjSide.right{grid-area:right}
-  .mjSide.bot{grid-area:bot; background:transparent; box-shadow:none; padding:0; width:100%}
+  .mjSide.bot{grid-area:bot; box-shadow:none; padding:0; width:100%}
   .mjMelds{display:flex; gap:3px; flex-wrap:wrap; justify-content:center; align-items:center}
   .mjMelds .mjGap{width:5px}
   .mjVert{display:flex; flex-direction:column; align-items:center}
   .mjVert .mjT.back{margin-top:-19px}
   .mjVert .mjT.back:first-child{margin-top:0}
   .mjCenter{grid-area:center; display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr;
-    gap:3px; padding:6px; border-radius:10px; background:rgba(255,245,225,.06);
-    box-shadow:inset 0 0 0 1px rgba(255,235,200,.12); min-width:158px; min-height:128px; width:100%}
+    gap:3px; padding:6px; border-radius:10px; min-width:158px; min-height:128px; width:100%}
   .mjPool{display:flex; flex-wrap:wrap; gap:1px; align-content:flex-start; justify-content:center;
-    padding:2px; border-radius:6px; background:rgba(0,0,0,.14)}
+    padding:2px; border-radius:6px;}
   .mjPool .mjLab{font-size:9px; width:100%; text-align:center; letter-spacing:1px; align-self:auto}
   .mjT.xs{width:20px; height:26px; font-size:15px; border-radius:3px}
-  .mjT.last{box-shadow:0 0 0 2px #ffd76a, 0 3px 6px rgba(0,0,0,.4)}
 
   /* ===== 牌类：UNO ===== */
   .unC{width:50px; height:74px; border-radius:9px; display:grid; place-items:center; position:relative;
-    color:#fff; user-select:none; transition:transform .12s, box-shadow .12s;
-    font-family:"Segoe UI Symbol","Segoe UI Emoji",sans-serif;
-    box-shadow:0 3px 7px rgba(0,0,0,.45), inset 0 0 0 3px rgba(255,255,255,.92),
-      inset 0 0 22px rgba(0,0,0,.22)}
+    color:#fff; transition:transform .12s, box-shadow .12s;
+    font-family:"Segoe UI Symbol","Segoe UI Emoji",sans-serif}
   .unC .unBig{font-size:21px; font-weight:800; text-shadow:0 1px 2px rgba(0,0,0,.4)}
   .unC .unBig.sym{font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji","Segoe UI Symbol",sans-serif;
     font-size:23px; font-weight:400; line-height:1; padding:5px 6px; min-width:32px; text-align:center;
@@ -735,46 +700,31 @@
   .unC.hand{cursor:pointer}
   .unC.hand:hover{transform:translateY(-7px)}
   .unC.ok{outline:2px solid rgba(255,236,170,.85); outline-offset:2px}
-  .unC.back{background:
-    repeating-linear-gradient(45deg, rgba(255,255,255,.1) 0 4px, rgba(255,255,255,0) 4px 8px),
-    linear-gradient(160deg,#2c2c33,#17171c)}
   .unC.back .unBig{display:none}
   [data-g="uno"] .cpTable{max-width:560px}
   [data-g="mahjong"] .mjTable{max-width:800px}
 
   /* ===== 塔罗牌 ===== */
-  .twFrame{width:100%; padding:14px; border-radius:12px; display:flex; flex-direction:column; gap:12px;
-    background:radial-gradient(120% 120% at 50% 0%, #2a2350, #1b1738 62%, #120f26 100%);
-    box-shadow:inset 0 0 0 1px rgba(220,205,255,.14), 0 14px 30px rgba(0,0,0,.4)}
+  .twFrame{width:100%; padding:14px; display:flex; flex-direction:column; gap:12px;}
   .twBar{display:flex; gap:8px; flex-wrap:wrap; justify-content:center}
   .twBoard{display:flex; gap:18px; align-items:flex-start; justify-content:center; flex-wrap:wrap}
   .twDeck{position:relative; width:104px; height:168px; margin:8px 4px 0; cursor:pointer; flex:0 0 auto}
-  .twDeckCard{position:absolute; inset:0; border-radius:9px; display:grid; place-items:center;
-    background:
-      repeating-linear-gradient(45deg, rgba(226,205,255,.08) 0 4px, rgba(0,0,0,0) 4px 8px),
-      linear-gradient(160deg,#3b3170,#241d4c 72%,#171230);
-    box-shadow:0 4px 10px rgba(0,0,0,.5), inset 0 0 0 1px rgba(226,205,255,.35),
-      inset 0 0 0 3px rgba(20,14,42,.9), inset 0 0 0 4px rgba(214,183,110,.5)}
-  .twDeckG{font-size:40px; color:#e6cd8f; font-family:"Segoe UI Symbol","Noto Sans Symbols 2",serif;
+  .twDeckCard{position:absolute; inset:0; border-radius:9px; display:grid; place-items:center;}
+  .twDeckG{font-size:40px; font-family:"Segoe UI Symbol","Noto Sans Symbols 2",serif;
     text-shadow:0 1px 4px rgba(0,0,0,.6)}
   .twDeckN{position:absolute; left:0; right:0; bottom:-22px; text-align:center; font-size:11px;
-    letter-spacing:1px; color:#b9aee0}
+    letter-spacing:1px;}
   .twDeck:hover .twDeckCard{box-shadow:0 8px 16px rgba(0,0,0,.55), inset 0 0 0 1px rgba(226,205,255,.5),
     inset 0 0 0 3px rgba(20,14,42,.9), inset 0 0 0 4px rgba(214,183,110,.8)}
   .twStageWrap{flex:1 1 520px; min-width:320px}
   .twStage{position:relative; width:100%; max-width:720px; margin:0 auto}
   .twSlot{position:absolute; transform:translate(-50%,-50%); display:flex; flex-direction:column;
     align-items:center; gap:5px}
-  .twLab{font-size:10.5px; letter-spacing:1px; color:#b6aada; text-align:center; max-width:120px}
+  .twLab{font-size:10.5px; letter-spacing:1px; text-align:center; max-width:120px}
   .twCard{width:96px; height:156px; border-radius:8px; position:relative; perspective:700px; cursor:pointer}
   .twInner{width:100%; height:100%; transition:transform .16s ease-in-out; transform-style:preserve-3d}
   .twBack{width:100%; height:100%; border-radius:8px; display:grid; place-items:center; font-size:26px;
-    color:#e6cd8f; font-family:"Segoe UI Symbol","Noto Sans Symbols 2",serif;
-    background:
-      repeating-linear-gradient(45deg, rgba(226,205,255,.08) 0 4px, rgba(0,0,0,0) 4px 8px),
-      linear-gradient(160deg,#3b3170,#241d4c 72%,#171230);
-    box-shadow:0 4px 10px rgba(0,0,0,.5), inset 0 0 0 1px rgba(226,205,255,.35),
-      inset 0 0 0 3px rgba(20,14,42,.9), inset 0 0 0 4px rgba(214,183,110,.5)}
+    color:#e6cd8f; font-family:"Segoe UI Symbol","Noto Sans Symbols 2",serif;}
   .twFace{width:100%; height:100%; border-radius:8px; display:grid; place-items:center;
     background:linear-gradient(160deg,#fdf8ec,#f1e6cf 70%,#ded0b2);
     box-shadow:0 5px 12px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.85),
@@ -796,24 +746,20 @@
   .twCard.sm .twNum{font-size:8px}
   .twCard.sm .twFace .twBody{padding:5px 4px}
   .twList{max-width:820px; margin:14px auto 0; display:flex; flex-direction:column; gap:8px}
-  .twItem{padding:10px 12px; border-radius:10px; background:rgba(255,250,240,.05);
+  .twItem{padding:10px 12px; border-radius:10px;
     box-shadow:inset 0 0 0 1px rgba(220,205,255,.14)}
   .twItemH{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:4px}
   .twIdx{font-size:11.5px; color:#c9bdea; letter-spacing:1px}
-  .twCardName{font-size:13.5px; font-weight:700; color:#f2e6c8}
-  .twPos{font-size:10.5px; padding:1px 7px; border-radius:999px; background:#2f4d3a; color:#bfe3c9}
-  .twPos.rev{background:#5a2f38; color:#f0c3cb}
-  .twText{font-size:12.5px; line-height:1.7; color:#d8cfbe}
-  .twSum{padding:12px 14px; border-radius:10px; background:rgba(214,183,110,.1);
+  .twCardName{font-size:13.5px; font-weight:700;}
+  .twPos{font-size:10.5px; padding:1px 7px; border-radius:999px;}
+  .twText{font-size:12.5px; line-height:1.7;}
+  .twSum{padding:12px 14px; border-radius:10px;
     box-shadow:inset 0 0 0 1px rgba(214,183,110,.35)}
-  .twSumH{font-size:13px; font-weight:700; color:#f0d9a8; margin-bottom:5px; letter-spacing:2px}
+  .twSumH{font-size:13px; font-weight:700; margin-bottom:5px; letter-spacing:2px}
 
   /* ===== 中国跳棋 ===== */
-  .cncFrame{display:flex; justify-content:center; padding:8px; border-radius:16px;
-    background:radial-gradient(120% 120% at 50% 0%, #3a3021, #241d14 70%, #17120c 100%);
-    box-shadow:inset 0 0 0 1px rgba(255,235,200,.14), 0 14px 30px rgba(0,0,0,.4)}
-  .cncSvg{height:min(68vh, 620px); width:auto; max-width:100%; display:block;
-    filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
+  .cncFrame{display:flex; justify-content:center; padding:8px}
+  .cncSvg{height:min(68vh, 620px); width:auto; max-width:100%; display:block;}
 
   /* ===== 九井棋 ===== */
   [data-g="jj"] .gb{box-shadow:inset 0 0 28px rgba(120,80,30,.3), inset 0 0 0 2px rgba(92,62,24,.5)}
@@ -831,9 +777,7 @@
 
   /* ===== 播棋（卡拉哈）===== */
   .manWrap{display:flex; flex-direction:column; align-items:center; margin:0 auto; width:max-content;
-    padding:18px 20px; border-radius:16px;
-    background:linear-gradient(158deg,#7d5f3e 0%,#5b432b 48%,#3b2a19 100%);
-    box-shadow:0 24px 48px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.16)}
+    padding:18px 20px}
   .manBoard{display:flex; align-items:center; gap:14px}
   .manMid{display:flex; flex-direction:column; gap:12px}
   .manRow{display:grid; grid-template-columns:repeat(6, 70px); gap:10px}
@@ -852,24 +796,23 @@
       0 0 20px rgba(255,215,106,.6)}
   .manPit.dis{cursor:default; opacity:.9}
   .manPit .seed{position:absolute; width:13px; height:13px; margin:-6.5px 0 0 -6.5px; border-radius:50%;
-    background:radial-gradient(circle at 34% 30%, #fff8e6, #e2c496 44%, #9c7440 100%);
     box-shadow:0 1px 3px rgba(0,0,0,.6), inset 0 -1px 2px rgba(120,80,30,.6)}
   .manPit .cnt{position:absolute; right:-2px; bottom:-2px; min-width:20px; height:20px; padding:0 4px;
     border-radius:10px; display:grid; place-items:center; font-size:12px; font-weight:800;
     color:#2a1a0c; background:linear-gradient(180deg,#f0dcaa,#cba965);
     box-shadow:0 1px 3px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.55)}
   .manStore{width:80px; height:164px; border-radius:40px; display:grid; place-items:center;
-    background:radial-gradient(circle at 36% 24%, #2b2114, #17110a 78%);
     box-shadow:inset 0 10px 22px rgba(0,0,0,.75), inset 0 -6px 14px rgba(120,86,40,.28),
       0 0 0 2px rgba(255,240,214,.14); transition:box-shadow .15s}
   .manStore.act{box-shadow:inset 0 10px 22px rgba(0,0,0,.7), 0 0 0 3px rgba(226,182,88,.85),
       0 0 18px rgba(226,182,88,.35)}
-  .manStore .mcnt{font-size:30px; font-weight:800; color:#f2dfb4;
-    text-shadow:0 2px 6px rgba(0,0,0,.75); font-family:Cambria,'Songti SC',serif}
+  .manStore .mcnt{font-size:30px; font-weight:800; font-family:Cambria,'Songti SC',serif}
 
   /* ===== 童趣风覆盖：牌桌 / 棋桌框架 / 牌背 ===== */
-  .cpFrame{background:linear-gradient(160deg,#eafbe6,#d6f0d4); border:3px solid var(--ink); border-radius:22px;
+  /* 牌桌外壳统一：同一套描边 / 圆角 / 落影，各游戏只换自己的底色 */
+  .cpFrame,.mjFrame,.twFrame,.cncFrame,.manWrap{border:3px solid var(--ink); border-radius:22px;
     box-shadow:0 6px 0 var(--ink), 0 14px 26px rgba(75,58,47,.14)}
+  .cpFrame{background:linear-gradient(160deg,#eafbe6,#d6f0d4)}
   .cpOp{background:#fff; border:2px solid var(--ink); box-shadow:0 3px 0 rgba(75,58,47,.18)}
   .cpOp.on{box-shadow:0 0 0 2px var(--ink), 0 4px 10px rgba(75,58,47,.16)}
   .cpOp.lord{background:var(--orange-2)}
@@ -882,8 +825,7 @@
   .cpC.back{background:linear-gradient(160deg,#b9d8f5,#8fc2ec)}
   .cpC.sel{box-shadow:0 10px 18px rgba(75,58,47,.25), inset 0 0 0 2px #e0a93a}
 
-  .mjFrame{background:linear-gradient(160deg,#e7fae6,#d3f0d1); border:3px solid var(--ink); border-radius:22px;
-    box-shadow:0 6px 0 var(--ink), 0 14px 26px rgba(75,58,47,.14)}
+  .mjFrame{background:linear-gradient(160deg,#e7fae6,#d3f0d1)}
   .mjSeat{background:#fff; border:2px solid var(--ink)}
   .mjSeat.on{box-shadow:0 0 0 2px var(--ink)}
   .mjNm{color:#4b3a2f}
@@ -898,8 +840,7 @@
   .mjPool{background:rgba(120,150,120,.12)}
   .mjT.last{box-shadow:0 0 0 2px #e0a93a, 0 3px 6px rgba(75,58,47,.3)}
 
-  .twFrame{background:linear-gradient(160deg,#f0eaff,#e2d7ff); border:3px solid var(--ink); border-radius:22px;
-    box-shadow:0 6px 0 var(--ink), 0 14px 26px rgba(75,58,47,.14)}
+  .twFrame{background:linear-gradient(160deg,#f0eaff,#e2d7ff)}
   .twDeckCard, .twBack{background:linear-gradient(160deg,#d9cfff,#bfaaf0); border:2px solid var(--ink);
     box-shadow:0 4px 10px rgba(75,58,47,.22)}
   .twDeckG{color:#4b3a2f} .twDeckN{color:#6b5445}
@@ -912,12 +853,10 @@
   .twSum{background:var(--yellow-2); border:2px solid var(--ink)}
   .twSumH{color:#8a6a1f}
 
-  .cncFrame{background:linear-gradient(160deg,#ffe9c9,#ffdca8); border:3px solid var(--ink);
-    box-shadow:0 7px 0 var(--ink)}
+  .cncFrame{background:linear-gradient(160deg,#ffe9c9,#ffdca8)}
   .cncSvg{filter:drop-shadow(0 8px 14px rgba(75,58,47,.22))}
 
-  .manWrap{background:linear-gradient(158deg,#ffe9c9,#ffdca8); border:3px solid var(--ink);
-    box-shadow:0 7px 0 var(--ink)}
+  .manWrap{background:linear-gradient(158deg,#ffe9c9,#ffdca8)}
   .manPit{background:radial-gradient(circle at 50% 26%, #fff, #f1ddb8 52%, #d9b984);
     border:2px solid rgba(75,58,47,.5); box-shadow:inset 0 5px 10px rgba(150,105,50,.18), 0 2px 6px rgba(75,58,47,.18)}
   .manPit.a{border-color:rgba(200,64,44,.55)}
@@ -1014,7 +953,7 @@
 <main class="wrap home" id="view-home">
   <section class="homeBox">
     <h1 class="homeTitle">桌 游 大 厅</h1>
-    <p class="homeSub">棋类 · 牌类 · 特色类 · 共 27 款，点卡片直接进入</p>
+    <p class="homeSub">棋类 · 牌类 · 特色类 · 共 28 款，点卡片直接进入</p>
     <div id="homeGrid"></div>
   </section>
 </main>
@@ -2788,6 +2727,23 @@ if (typeof document !== "undefined") (function () {
       });
     },
     /* 棋子网格克隆（象棋 / 国象 / 将棋克隆 t,s，跳棋克隆 s,k） */
+    dup: function (b) { return b.map(function (r) { return r.slice(); }); },   /* 二维数组浅拷贝（棋盘 / 小格） */
+    shuf: function (a) {                                                       /* 洗牌（Fisher–Yates，就地） */
+      for (var i = a.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t;
+      }
+      return a;
+    },
+    in8: function (x, y) { return x >= 0 && x < 8 && y >= 0 && y < 8; },        /* 8×8 棋盘边界 */
+    step: function (bb, ss, oo, inF) {                                         /* 通用落点收集：同色己子挡住，返回能否继续滑行 */
+      return function (nx, ny) {
+        if (!inF(nx, ny)) return false;
+        var q = bb[ny][nx];
+        if (q && q.s === ss) return false;
+        oo.push({ x: nx, y: ny });
+        return !q;
+      };
+    },
     cloneBoard: function (b, f1, f2) {
       return b.map(function (r) {
         return r.map(function (q) {
@@ -2970,14 +2926,15 @@ if (typeof document !== "undefined") (function () {
     backgammon: { t: "🎲", bg: "linear-gradient(150deg,#ffe9c9,#e8b877)", fg: "#7a4a16" },
     baghchal: { t: "🐅", bg: "linear-gradient(150deg,#fff0e0,#ffc59e)", fg: "#b4621f" },
     nimmt:   { t: "🐂", bg: "linear-gradient(150deg,#e7fae6,#a9e6ac)", fg: "#2f6b3a" },
-    yezixi:  { t: "🍃", bg: "linear-gradient(150deg,#fff4d6,#ffe08a)", fg: "#8a6a1f" }
+    yezixi:  { t: "🍃", bg: "linear-gradient(150deg,#fff4d6,#ffe08a)", fg: "#8a6a1f" },
+    spherego: { t: "🌐", bg: "linear-gradient(150deg,#e9fff8,#95dfcb)", fg: "#1c6f5e" }
   };
 
   var CATS = [
     { key: "board", name: "棋 类", order: ["xiangqi", "chess", "cnchk", "draughts", "jungle", "shogi", "hive", "junqi",
       "go", "othello", "gomoku", "jj", "ludo", "mancala", "peg", "backgammon", "baghchal"] },
     { key: "card", name: "牌 类", order: ["ddz", "pdk", "w50k", "turtle", "mahjong", "uno", "tarot", "nimmt", "yezixi"] },
-    { key: "special", name: "特色类", order: ["sanguo"] }
+    { key: "special", name: "特色类", order: ["spherego", "sanguo"] }
   ];
 
   function buildHome() {
@@ -3015,7 +2972,7 @@ if (typeof document !== "undefined") (function () {
     listEl.innerHTML = "";
     var h = E("div", "gitem" + (viewId === "home" ? " on" : ""));
     h.appendChild(E("b", null, "桌游大厅"));
-    h.appendChild(E("span", null, "全部 27 款棋牌桌游"));
+    h.appendChild(E("span", null, "全部 28 款棋牌桌游"));
     h.onclick = function () { menu.classList.remove("show"); show("home"); };
     listEl.appendChild(h);
     CATS.forEach(function (cat) {
@@ -3200,13 +3157,7 @@ if (typeof document !== "undefined") (function () {
       function gen(b, x, y) {
         var p = b[y][x]; if (!p) return [];
         var s = p.s, t = p.t, out = [];
-        function add(nx, ny) {
-          if (!inB(nx, ny)) return false;
-          var q = b[ny][nx];
-          if (q && q.s === s) return false;
-          out.push({ x: nx, y: ny });
-          return !q;
-        }
+        var add = BG.step(b, s, out, inB);
         if (t === "車" || t === "砲" || t === "炮") {
           for (var d = 0; d < 4; d++) {
             var nx = x + D4[d][0], ny = y + D4[d][1];
@@ -3591,19 +3542,13 @@ if (typeof document !== "undefined") (function () {
         afterMove(q, pd.cap, pd.castle, pd.fx, pd.fy, pd.x, pd.y, " 升变为" + PN[type]);
       }
 
-      function inB(x, y) { return x >= 0 && x < 8 && y >= 0 && y < 8; }
+      var inB = BG.in8;
       function cloneB(b) { return BG.cloneBoard(b, "t", "s"); }
 
       function gen(b, x, y, mv, epv) {
         var p = b[y][x]; if (!p) return [];
         var s = p.s, t = p.t, out = [];
-        function add(nx, ny) {
-          if (!inB(nx, ny)) return false;
-          var q = b[ny][nx];
-          if (q && q.s === s) return false;
-          out.push({ x: nx, y: ny });
-          return !q;
-        }
+        var add = BG.step(b, s, out, inB);
         var D = [[1, 0], [-1, 0], [0, 1], [0, -1]];
         var DG = [[1, 1], [1, -1], [-1, 1], [-1, -1]];
         var N = [[1, 2], [2, 1], [-1, 2], [-2, 1], [1, -2], [2, -1], [-1, -2], [-2, -1]];
@@ -3942,7 +3887,7 @@ if (typeof document !== "undefined") (function () {
         render();
         BG.touch();
       }
-      function inB(x, y) { return x >= 0 && x < 8 && y >= 0 && y < 8; }
+      var inB = BG.in8;
       var DG = [[1, 1], [1, -1], [-1, 1], [-1, -1]];
 
       function capsFrom(b, x, y) {
@@ -4398,8 +4343,8 @@ if (typeof document !== "undefined") (function () {
       var B, turn, over, last, anim;
       var free = false, fsel = null, mvN = 0;
       var DG = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]];
-      function inB(x, y) { return x >= 0 && x < 8 && y >= 0 && y < 8; }
-      function copyB(b) { return b.map(function (r) { return r.slice(); }); }
+      var inB = BG.in8;
+      var copyB = BG.dup;
       var hist = BG.hist(
         function () { return { b: copyB(B), turn: turn, over: over, last: last, mvN: mvN, ln: BG.logCount() }; },
         function (s) { B = s.b; turn = s.turn; over = s.over; last = s.last; mvN = s.mvN; anim = null; BG.logTrim(s.ln); render(); }
@@ -4590,7 +4535,7 @@ if (typeof document !== "undefined") (function () {
   });
 
   /* ============================================================
-   *  6. 五子棋（15×15 / 14×14 可选）
+   *  6. 五子棋（五子 15×15 / 六子 19×19 可选）
    * ============================================================ */
   BG.reg({
     id: "gomoku", name: "五子棋", desc: "五子 15×15 / 六子 19×19",
@@ -4606,7 +4551,7 @@ if (typeof document !== "undefined") (function () {
       }), cells = nd.cells;
       var B, turn, over, last;
       var free = false, fsel = null, mvN = 0;
-      function copyB(b) { return b.map(function (r) { return r.slice(); }); }
+      var copyB = BG.dup;
       var hist = BG.hist(
         function () { return { b: copyB(B), turn: turn, over: over, last: last, mvN: mvN, ln: BG.logCount() }; },
         function (s) { B = s.b; turn = s.turn; over = s.over; last = s.last; mvN = s.mvN; BG.logTrim(s.ln); render(); }
@@ -4889,7 +4834,7 @@ if (typeof document !== "undefined") (function () {
         }
         return { stones: stones, libs: libs };
       }
-      function cloneB(b) { return b.map(function (r) { return r.slice(); }); }
+      var cloneB = BG.dup;
       function tryPlay(x, y, s) {
         var nb2 = cloneB(B);
         nb2[y][x] = s;
@@ -5233,13 +5178,7 @@ if (typeof document !== "undefined") (function () {
       function gen(b, x, y) {
         var p = b[y][x]; if (!p) return [];
         var s = p.s, t = p.t, out = [], f = s === "s" ? -1 : 1;
-        function add(nx, ny) {
-          if (!inB(nx, ny)) return false;
-          var q = b[ny][nx];
-          if (q && q.s === s) return false;
-          out.push({ x: nx, y: ny });
-          return !q;
-        }
+        var add = BG.step(b, s, out, inB);
         function slide(dx, dy) {
           var nx = x + dx, ny = y + dy;
           while (add(nx, ny)) { nx += dx; ny += dy; }
@@ -6980,12 +6919,7 @@ if (typeof document !== "undefined") (function () {
       var ARMY = [["司令", 1], ["军长", 1], ["师长", 2], ["旅长", 2], ["团长", 2], ["营长", 2],
                   ["连长", 3], ["排长", 3], ["工兵", 3], ["炸弹", 2], ["地雷", 3], ["军旗", 1]];
 
-      function shuffle(a) {
-        for (var i = a.length - 1; i > 0; i--) {
-          var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t;
-        }
-        return a;
-      }
+      var shuffle = BG.shuf;
       function dealSide(s) {
         /* 本方 25 个非行营站点 */
         var slots = [], y0 = s === "s" ? 0 : 6, y1 = s === "s" ? 5 : 11;
@@ -7305,12 +7239,7 @@ if (typeof document !== "undefined") (function () {
     }
     return out;
   }
-  function cpShuf(a) {
-    for (var i = a.length - 1; i > 0; i--) {
-      var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t;
-    }
-    return a;
-  }
+  var cpShuf = BG.shuf;
   function cpSort(h) { h.sort(function (a, b) { return b.v - a.v || (a.s > b.s ? 1 : -1); }); return h; }
 
   function cpCardEl(c, cls) {
@@ -9369,8 +9298,8 @@ if (typeof document !== "undefined") (function () {
       var freeMode = BG.pref("freeMode", false);    /* 自由落子：不限制后手必须去哪个大格 */
       var freePlace = false, mvN = 0, fsel = null;
       function aiP() { return firstP === 1 ? 2 : 1; }
-      function copyB(b) { return b.map(function (r) { return r.slice(); }); }
-      function copyM(m) { return m.map(function (r) { return r.slice(); }); }
+      var copyB = BG.dup;
+      var copyM = BG.dup;
       var hist = BG.hist(
         function () { return { b: copyB(B), m: copyM(M), turn: turn, over: over, forced: forced ? forced.slice() : null, mvN: mvN, ln: BG.logCount() }; },
         function (s) { B = s.b; M = s.m; turn = s.turn; over = s.over; forced = s.forced; mvN = s.mvN; fsel = null; BG.logTrim(s.ln); render(); }
@@ -11273,6 +11202,664 @@ if (typeof document !== "undefined") (function () {
         if (!over && turn !== 0) BG.delay(aiAct, 700);
       };
       reset();
+    }
+  });
+
+  /* ============================================================
+   *  28. 球面围棋（3D 球体表面 · 与标准围棋同规则）
+   * ============================================================ */
+  BG.reg({
+    id: "spherego", name: "球面围棋", desc: "3D 球体表面 · 19 经 × 10 纬（可切 19×19）· 规则同围棋",
+    help: "<p>棋盘是一颗<b>球</b>：<b>19 条经线</b>，纬线<b>10 条</b>，共 <b>190 个交叉点</b>；右侧可切到 <b>19 条纬线</b>（<b>361 点</b>，标准 19 路的分量）。棋子落在经纬交点上，经线绕球一周首尾相接（<b>最左一列与最右一列是同一处</b>），一颗球<b>四面都通</b>，没有棋盘边界。</p>" +
+      "<p><b>南北两极不设交叉点</b>：那里 19 条经线收成了一点，一个点会同时贴着整圈 19 个子，围棋的「气 / 提子 / 眼 / 劫」全都建立在「每点最多四邻」上，会直接失真。所以棋盘到最北、最南一条纬线为止，<b>收向两极的那几段经线也不再画出来</b>，球顶球底只是一层光面。</p>" +
+      "<p>规则与围棋完全一致：<b>黑先</b>，轮流落子；落子后对方棋块若<b>没有气</b>就被提掉；<b>不可自杀</b>（能提子时除外）；<b>不可立即提回</b>（简单劫争）。双方都「停一手」后结算：<b>棋子数 ＋ 只被单方围住的地盘</b>，多者胜。</p>" +
+      "<p>操作：<b>按住球体拖动旋转</b>看另一面（电脑走子也会跟着转），点交叉点落子。想看清全盘就点右侧「视角：展开图」——把球面摊平成一张经纬地图，<b>左右两边是同一条经线</b>，贴边的棋子会在两侧各画一枚淡影。切换盘面（19×10 ／ 19×19）会重开一局。</p>",
+    build: function () {
+      var el = SvgEl;
+      var RAD = Math.PI / 180;
+      var SZ = BG.pref("sz", "19x10") === "19x19" ? "19x19" : "19x10";
+      var M = 19, ROWS = SZ === "19x19" ? 19 : 10, NP = M * ROWS;  /* 19 经 × 10 纬 = 190 点；可切 19 × 19 = 361 点 */
+      var LAT0 = 81, DLAT = 2 * LAT0 / (ROWS - 1);  /* 最北 81°、最南 -81°（两极这两个点不设交叉点），中间均分 */
+      var LON = Math.PI * 2 / M;
+      var R = 248, CX = 280, CY = 280, SW = 560, SH = 560;         /* 球面画布 */
+      var MPAD = 40, MSX = 34, MSY = 504 / (ROWS - 1);   /* 展开图：纬向格距按条数摊平，两张盘面的网高都是 504px */
+      var MW = MPAD * 2 + M * MSX, MH2 = 624, MOY = 40;  /* 展开图画框（726×624），图在框里居中，上头留一行提示 */
+      var GRIDC = "rgba(38,138,128,.42)", GRIDD = "rgba(23,104,97,.78)";   /* 白底灰陆上偏青的经纬网 */
+      var LANDF = "#c4c9d0", LANDS = "rgba(120,128,139,.55)";               /* 灰＝陆，白＝海 */
+
+      /* ---------- 状态 ---------- */
+      var B, turn, over, passes, cap, last, ko;
+      var free = false, fsel = null, mvN = 0, aiPass = 0, drag = null;
+      var mode = BG.pref("view", "3d") === "map" ? "map" : "3d";
+      var yaw = 0.46, pitch = 0.52, hover = -1;
+
+      /* ---------- 坐标系 ---------- */
+      function latOf(j) { return (LAT0 - DLAT * j) * RAD; }
+      function lonOf(i) { return i * LON; }
+      function p3(i, j) {
+        var la = latOf(j), lo = lonOf(i), c = Math.cos(la);
+        return { x: c * Math.sin(lo), y: Math.sin(la), z: c * Math.cos(lo) };
+      }
+      function rot(p) {
+        var cyaw = Math.cos(yaw), syaw = Math.sin(yaw);
+        var cp = Math.cos(pitch), sp = Math.sin(pitch);
+        var x1 = p.x * cyaw + p.z * syaw;
+        var z1 = p.z * cyaw - p.x * syaw;
+        return { x: x1, y: p.y * cp - z1 * sp, z: p.y * sp + z1 * cp };
+      }
+      function scr(r) { return { x: CX + R * r.x, y: CY - R * r.y, z: r.z }; }
+      function stoneR(j) {                        /* 靠极点的纬线窄，子按间距缩一点，不互相压住 */
+        return Math.min(13.2, 0.40 * R * Math.cos(latOf(j)) * LON);
+      }
+
+      /* ---------- 画布 ---------- */
+      var f = E("div", "gbf");
+      var box3 = E("div", "sgBox"), boxM = E("div", "sgBox");
+      box3.style.cssText = "width:" + SW + "px;height:" + SH + "px;border-radius:12px;overflow:hidden;" +
+        "position:relative;touch-action:none;cursor:grab;user-select:none;border:3px solid #12131c";
+      boxM.style.cssText = "width:" + MW + "px;height:" + MH2 + "px;border-radius:12px;overflow:hidden;" +
+        "position:relative;cursor:pointer;user-select:none;border:3px solid #12131c;display:none";
+      f.appendChild(box3); f.appendChild(boxM); host.appendChild(f);
+
+      function newSvg(w, h, box) {
+        var s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        s.setAttribute("width", w); s.setAttribute("height", h);
+        s.setAttribute("viewBox", "0 0 " + w + " " + h);
+        s.style.display = "block";
+        box.appendChild(s);
+        return s;
+      }
+      var svg3 = newSvg(SW, SH, box3), svgM = newSvg(MW, MH2, boxM);
+
+      /* ---------- defs：球体渐变、棋子渐变 ---------- */
+      (function () {
+        var defs = el("defs", {});
+        function rg(id, stops, attrs) {
+          var g = el("radialGradient", attrs || {});
+          g.setAttribute("id", id);
+          stops.forEach(function (s) {
+            g.appendChild(el("stop", { offset: s[0], "stop-color": s[1], "stop-opacity": s[2] == null ? 1 : s[2] }));
+          });
+          defs.appendChild(g);
+        }
+        rg("sgBall", [["0", "#ffffff"], [".52", "#fdfeff"], [".82", "#f1f4f8"], ["1", "#dfe5ee"]],
+          { cx: "34%", cy: "26%", r: "78%" });
+        rg("sgRim", [["0", "#141b28", 0], [".72", "#141b28", 0], [".9", "#141b28", ".10"], ["1", "#141b28", ".26"]],
+          { cx: "40%", cy: "34%", r: "68%" });
+        rg("sgB", [["0", "#6e7068"], [".38", "#2b2d2c"], [".78", "#111312"], ["1", "#040505"]],
+          { cx: "34%", cy: "26%", r: "76%" });
+        rg("sgW", [["0", "#ffffff"], [".5", "#fcfcfb"], [".86", "#e8e8e4"], ["1", "#cfcfca"]],
+          { cx: "34%", cy: "26%", r: "76%" });
+        rg("sgSky", [["0", "#1b2450"], [".55", "#121a3c"], ["1", "#080c20"]], { cx: "50%", cy: "42%", r: "72%" });
+        var cp = el("clipPath", {});
+        cp.setAttribute("id", "sgClipBall");
+        cp.appendChild(el("circle", { cx: CX, cy: CY, r: R }));
+        defs.appendChild(cp);
+        var cpm = el("clipPath", {});
+        cpm.setAttribute("id", "sgClipMap");
+        cpm.appendChild(el("rect", { x: MPAD, y: MPAD + MOY, width: M * MSX, height: (ROWS - 1) * MSY }));
+        defs.appendChild(cpm);
+        svg3.appendChild(defs);
+      })();
+
+      /* ---------- 球面：星空（固定不动） ---------- */
+      (function () {
+        var g = el("g", {});
+        g.appendChild(el("rect", { x: 0, y: 0, width: SW, height: SH, fill: "url(#sgSky)" }));
+        var seed = 20261227;
+        function rnd() { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
+        for (var i = 0; i < 130; i++) {
+          var x = rnd() * SW, y = rnd() * SH, rr = 0.5 + rnd() * 1.5;
+          var dx = x - CX, dy = y - CY;
+          if (dx * dx + dy * dy < (R + 12) * (R + 12)) continue;      /* 球面上不撒星 */
+          g.appendChild(el("circle", { cx: x.toFixed(1), cy: y.toFixed(1), r: rr.toFixed(2),
+            fill: "#ffffff", opacity: (0.18 + rnd() * 0.6).toFixed(2) }));
+        }
+        svg3.appendChild(g);
+      })();
+
+      var gBase = el("g", {});  svg3.appendChild(gBase);            /* 球体 + 经纬网 + 大陆 */
+      var gStone3 = el("g", {}); svg3.appendChild(gStone3);         /* 棋子 */
+      gBase.setAttribute("clip-path", "url(#sgClipBall)");
+
+      /* ---------- 海陆（Natural Earth 110m 海岸线：白为海、灰为陆） ---------- */
+      var LANDSRC = "tq,le;2,-5;a,2;t,0;m,-5;8,-4;-2,-5;-11,-8;-8,-3;r,-4;9,2;5,-7;5,3;g,2;w,-2;2,-5;16,-1;1,7;11,-1;g,-6;5,-6;-6,-4;c,-8;g,-4;a,a;g,-4;h,3;j,-4;7,3;h,-1;-8,9;e,4;2i,-6;9,-6;q,-8;14,2;k,-1;8,-4;-1,-8;c,-3;w,3;i,-2;j,1;i,-9;c,3;-8,7;5,4;v,-3;l,1;t,-5;e,-4;0,-14;-d,-5;-d,1;9,-5;6,-8;5,-3;1,-4;-3,-3;-i,2;-s,-7;-9,-1;-u,-e;-4,-4;-e,7;-q,-8;-5,4;-9,-5;-e,2;-3,-7;-c,-a;1,-4;b,-2;-1,-e;-a,-1;-4,-8;4,-4;-h,-6;-4,-b;-f,-2;-3,-b;-e,-9;-4,7;-a,11;5,e;9,6;0,4;g,3;z,m;i,8;8,f;-c,-1;-6,-9;-q,-b;-8,d;-q,-4;-p,-g;8,-7;-11,-3;0,7;-f,2;-d,-5;-u,1;-x,-3;-1z,-17;g,-1;5,-6;a,-2;6,5;b,-1;e,-b;1,-9;-8,-a;-1,-c;-4,-g;-f,-e;-4,-7;-d,-c;-k,-h;-e,-6;-6,0;-6,5;-e,-7;-1,-4;-4,1;-7,-7;0,-7;-5,-2;-6,-5;-b,-4;0,-5;-1,-1;4,-1;5,-5;9,-c;3,-6;0,-c;-4,-5;-9,-2;-8,-4;-9,-1;-1,5;2,8;-5,a;8,2;-7,8;-5,2;-4,-2;-1,2;-5,2;5,6;-1,1;3,6;-1,2;-a,3;-e,-3;-8,-4;-a,-3;5,5;-2,4;8,6;-6,5;-8,-3;-c,-7;-6,-6;-a,-1;-5,-5;6,-6;8,-2;0,-5;8,-2;b,7;9,-4;7,0;1,-6;-e,-2;-5,-6;-9,-5;-5,-7;a,-5;4,-a;d,-h;0,-8;-6,-2;2,-6;6,-3;-4,-g;-6,-1;-f,-o;-9,-c;-s,-h;-b,-1;-6,-5;-4,3;-6,-4;-e,-5;-a,-2;-4,-b;-5,0;-3,7;3,4;-e,3;-4,-1;-e,-9;-8,-9;-2,-7;7,-b;a,-d;9,-6;6,-8;4,-j;-1,-h;-8,-7;-c,-6;-8,-9;-c,-9;-4,6;3,7;-8,6;-8,1;-9,g;-9,4;-9,0;2,8;-9,0;-1,-b;-8,-n;0,-8;7,0;4,-9;2,-9;5,-5;6,-2;5,-5;3,-1;a,-c;-1,-c;2,-9;4,-3;3,-c;-7,-1;-9,8;-c,8;-1,5;-6,6;-1,9;-4,5;1,7;-2,5;-4,3;-2,5;-a,b;-2,-6;-1,6;4,f;-1,8;3,7;-4,6;1,b;-4,5;-5,p;-4,8;-i,-c;-c,3;3,d;-2,9;-8,c;2,3;-6,2;-7,8;-3,5;-3,a;-4,6;-9,0;1,-4;-3,-6;-5,2;-1,-1;-7,2;-1,-4;-j,-2;0,-8;-5,-5;-e,-7;-c,-c;-h,-d;0,-4;-5,-3;-e,-4;-3,-8;3,-l;-4,-9;0,-h;-6,-1;-4,-8;3,-3;-9,-3;-4,-6;-4,-3;-9,9;-9,o;-8,e;-5,j;-9,e;-7,w;0,c;-2,a;-e,-6;-7,1;-d,c;4,4;-e,c;-8,2;-3,8;-7,7;-j,-2;-u,-1;-15,6;-4,d;-5,1;-8,-1;-a,-5;-c,3;-a,8;-a,3;-e,m;-5,-1;-7,3;-3,-4;-6,1;2,-5;-1,-2;7,-g;5,-2;2,-4;7,-4;-1,-8;7,-b;-1,7;3,5;3,1;3,-3;0,-6;-2,-6;2,-4;2,1;0,-3;8,2;e,-1;o,n;1,-1;-2,-6;1,-8;4,-7;6,-3;d,-3;b,-b;0,-2;-5,-9;-4,-3;-4,-7;-5,1;-2,-3;-1,-5;1,-6;-1,-2;-5,0;-6,-3;-1,-5;-2,-2;-6,0;-4,-3;0,-4;-5,-2;-6,0;-6,-3;-5,0;-7,-3;-2,-8;-q,-9;-9,-7;-5,-1;-3,1;-5,-4;-7,-2;-b,-1;-2,-3;-3,0;-1,-3;-f,-1;-3,6;1,6;-4,a;-3,4;2,1;-1,4;1,6;-2,5;-3,3;0,4;-5,3;-6,9;-3,8;-7,7;-4,1;-7,a;-1,7;1,6;-6,b;-5,4;-5,2;-6,d;-3,2;-4,8;-b,f;-5,0;4,d;-1,1;-3,-4;-4,-d;-3,-2;-8,8;-7,f;-1,-1;4,-b;e,-q;7,-b;9,-b;-2,-1;0,-7;e,-b;3,-a;-2,-2;1,-a;4,-c;9,-6;9,-l;5,-5;e,-9;e,-f;5,-3;2,-3;0,-4;-6,-3;8,-4;6,-9;5,0;a,3;a,1;i,6;9,0;a,3;4,3;4,0;-1,-e;-2,-3;-2,-b;-b,-o;-9,-f;-k,-o;-a,-9;-f,-9;-a,-8;-b,-c;-4,-8;-7,-4;-3,-4;-3,-1;-2,-7;-3,-4;-2,-6;-4,-4;-5,-c;1,-6;6,-3;1,-3;-3,-6;1,-3;-1,-5;7,-g;4,-2;2,-5;-1,-a;2,-8;0,-g;2,-5;-7,-e;-6,-6;-l,-9;-b,-b;-4,-1;-7,-8;-4,-2;-1,-7;5,-8;2,-8;2,0;-2,-e;2,-2;-1,-4;-5,-4;-k,-9;-4,-3;1,-4;2,-1;-4,-l;-3,-5;-9,-6;-c,-h;-j,-h;-7,-4;-g,-5;-1,-2;-6,1;-5,-2;-b,2;-a,-1;-b,-4;-8,-1;-6,-4;-5,0;-c,8;0,-1;-2,2;1,6;-4,7;3,2;0,7;-j,v;-7,8;-4,7;-8,w;-1,i;-9,c;-6,c;-2,7;-8,9;-2,e;2,9;7,n;b,f;1,d;-3,3;-5,c;0,2;3,4;-5,h;-5,6;1,2;-4,b;-i,k;-d,j;0,3;7,i;-2,2;5,j;-4,6;-5,2;-2,5;-2,1;0,3;-a,-4;-4,1;-4,-3;-8,1;-9,d;-7,7;-g,0;-g,-4;-v,-c;-9,3;-h,2;-c,-2;-h,-7;-f,5;-9,8;-9,5;-6,7;-a,5;-5,5;-2,4;-1,7;-9,a;-5,3;-2,7;-3,1;-6,5;-4,0;-2,5;-4,4;-1,8;1,4;-4,8;-5,3;4,2;5,7;6,p;-3,f;1,5;-2,5;-6,4;1,9;4,3;3,5;0,3;3,7;6,7;3,1;3,6;0,5;4,7;6,3;7,a;5,4;9,1;d,a;8,8;-2,d;4,8;1,6;6,6;i,9;7,a;3,7;7,0;6,-5;a,1;e,-2;a,5;b,2;6,4;a,3;x,3;5,-2;a,4;a,0;4,-2;7,0;b,5;7,-2;0,-5;8,4;1,-2;-5,-5;0,-5;3,-2;-1,-9;-7,-5;2,-5;6,0;2,-5;4,-2;c,-3;4,1;l,-6;5,-9;n,-6;b,-5;5,2;5,5;-3,8;3,4;8,5;6,1;e,-2;3,-4;h,-3;3,-3;d,0;o,-7;8,3;4,3;9,1;7,-2;3,-5;2,4;8,-3;8,0;5,2;3,3;-1,1;3,5;3,a;9,f;-1,8;2,4;-3,5;4,4;-6,-1;-9,2;-7,-6;-f,-1;-8,5;-b,1;-2,-4;-7,-2;-a,6;-b,0;-6,a;-7,5;5,8;-6,5;b,9;f,1;4,7;j,-1;c,6;c,3;h,0;h,-7;e,-4;c,2;9,-1;c,5;1,5;-2,6;-6,4;-6,1;-g,c;-c,4;-8,5;7,2;8,8;-5,4;e,4;0,3;-h,-3;-6,-3;-a,-1;-8,-3;0,-6;5,-3;a,1;-2,-4;-b,-2;-d,-5;-6,2;2,4;-a,3;1,2;a,4;-3,2;-g,2;0,4;-a,-1;-3,-6;-8,-7;0,-3;-5,-2;-3,1;-2,-c;-6,-4;-3,-7;4,-a;9,-3;-2,-2;-c,-1;-c,-8;-4,4;1,2;-7,1;-h,-2;7,-6;-b,-1;-5,5;-2,-2;2,-6;6,-5;-4,-2;a,-8;0,-5;-9,2;3,-5;-6,-1;4,-9;-7,0;-8,4;-6,f;-9,a;0,3;-2,1;0,2;-6,4;-1,4;2,a;-1,2;-9,6;-p,a;-8,7;2,1;-5,4;0,4;-6,1;-3,-4;-3,3;0,4;2,1;-8,1;-8,-3;1,-5;-1,-3;3,-5;9,-5;5,-8;b,-8;8,0;3,-3;-3,-2;g,-6;9,-5;1,-2;-2,-4;-6,5;-8,1;-5,-6;8,-4;-1,-5;-5,-1;-5,-8;-4,-1;2,9;2,2;-7,a;-4,2;-3,4;-6,2;-5,4;-7,1;-8,4;-g,c;-3,a;-5,1;-8,4;-5,-2;-5,-4;-5,-1;-9,-6;-j,3;-f,-3;-1,-c;-9,-7;-d,-2;-1,-3;-6,-6;-4,-8;4,-6;-6,-4;-2,-7;-7,-2;-7,-7;-n,0;-a,-8;-5,1;-6,9;-a,2;-4,-3;-5,2;-5,-1;2,8;-1,6;-5,1;-2,3;1,7;4,4;2,e;-2,3;0,b;-4,4;e,7;q,-1;b,-2;8,1;g,-1;5,6;2,k;-a,b;-8,5;-f,4;-1,7;d,2;h,-3;-3,c;9,-5;n,8;3,8;h,4;5,3;9,f;e,4;8,0;2,2;8,0;2,-2;7,5;-3,a;-4,5;0,a;4,6;9,1;c,5;-1,-5;-2,-3;1,-3;5,-1;-2,-4;-3,1;-7,-7;2,-5;0,-4;b,-2;-1,-4;b,2;5,3;g,-7;z,b;a,-2;1,-3;a,0;2,5;e,3;-2,8;0,8;5,6;9,4;8,-8;8,0;3,e;-3,-1;-7,3;-1,6;d,3;d,1;a,-2;b,1;b,5;-a,5;-i,-1;-y,-6;-6,6;-a,3;2,a;-4,9;4,6;9,6;n,b;7,2;-1,4;-e,5;-h,-3;-a,-7;2,-6;-10,-h;-7,-e;7,-7;a,-5;-9,-b;-b,-3;-4,-h;-5,-9;-c,1;-6,-8;-c,0;-3,9;-8,b;-8,f;-6,6;-k,-c;-e,-2;-d,5;-4,b;-3,n;9,6;r,9;j,a;17,x;g,8;s,c;m,5;g,-1;f,8;j,0;i,2;v,-7;-d,-3;b,-6;a,3;h,-6;r,-2;12,-c;8,-4;0,-7;-b,-5;-g,-3;-19,8;-7,-2;g,-7;1,-f;l,-6;1,5;-6,5;7,3;o,-6;8,3;-6,7;n,a;9,-1;9,-3;6,7;-8,6;5,6;-7,6;s,-3;5,-6;-c,-1;0,-6;7,-3;g,2;2,6;1k,e;8,-1;-a,-6;c,-1;7,3;j,1;f,4;b,-6;c,6;-b,6;6,4;17,-7;10,-b;7,5;-a,5;-1,3;-c,1;4,4;-6,8;0,3;i,9;7,9;7,2;r,-2;2,-6;-a,-8;7,-3;3,-7;-2,-e;b,-6;-5,-7;-j,-e;b,-1;4,3;b,3;3,5;9,5;-6,5;4,7;-b,1;-2,5;8,a;-d,8;i,7;-2,7;5,1;5,-6;-4,-a;b,-1;-5,7;h,4;l,0;i,-5;-9,8;-1,a;i,3;o,-1;l,1;-8,6;c,6;b,0;k,5;q,2;3,2;r,1;8,-2;m,5;j,0;2,5;a,4;o,4;h,-3;-e,-3|-p5,jb;-1,-a;e,8;c,-7;-3,-7;9,-7;b,7;7,9;1,b;t,-2;d,-5;1,-5;-8,-6;7,-5;-1,-5;-j,-7;-e,-1;-b,3;-3,-5;-c,-d;-c,-7;-e,-1;-8,-4;-1,-6;-b,-2;-d,-8;-a,-b;-4,-8;-1,-c;f,-1;4,-a;5,-7;e,2;j,-4;a,-4;7,-5;n,-7;r,-2;-1,-8;3,-a;7,-b;f,-a;8,3;5,b;-5,f;-7,6;g,4;b,7;6,7;-1,7;-7,9;-c,7;c,b;-5,9;-3,f;7,3;r,-4;9,2;l,-9;3,-4;i,0;0,-9;3,-c;9,-2;8,-6;e,6;a,b;6,4;w,-x;-4,-7;d,-5;9,-6;g,-3;7,-3;4,-8;7,-2;4,-3;1,-c;-e,-7;-h,-3;-c,-9;-h,-1;-m,2;-p,-1;-8,-7;-d,-4;-q,-n;8,2;g,d;l,8;f,1;9,-5;-9,-6;6,-j;d,-5;h,2;a,b;1,-7;6,-4;-c,-6;-n,-6;-9,-4;-c,-8;-7,1;-1,9;i,8;-g,0;-b,-2;1,-3;-a,-5;-l,-6;-7,-8;0,-6;3,-5;4,0;-1,3;3,-2;-1,-3;-t,-4;-8,-3;f,2;3,-2;-e,-3;-7,0;0,2;-3,-3;3,-1;-2,-7;-7,-8;-1,3;-2,0;-3,3;4,-7;0,-4;-8,-c;-1,1;3,6;-5,4;-1,9;-2,-5;2,-6;-7,1;7,-3;0,-9;3,-1;3,-d;-7,-8;-a,-3;-7,-6;-5,0;-5,-4;-1,-3;-h,-c;-4,-6;-2,-7;5,-f;5,-7;0,-5;4,-b;0,-b;-3,-6;-3,-1;-5,1;-1,4;-4,3;-c,k;2,7;-2,5;-8,8;-4,2;-a,-5;-7,6;-6,2;-s,-1;-4,-1;2,-3;0,-4;2,-2;-2,-1;-4,1;-4,-2;-7,0;-7,6;-9,-1;-7,2;-f,-3;-9,-8;-a,-4;-8,-9;0,-7;1,-5;2,-3;-6,-g;-2,-j;5,-a;2,-8;7,-7;2,-6;4,-5;b,-2;4,-5;u,8;6,4;3,6;0,8;2,3;7,3;b,2;e,0;3,-2;0,-5;-6,-5;-2,-7;2,-1;-4,-c;-5,2;2,-2;-2,-7;1,-1;-1,-4;1,-1;-2,-5;-5,-6;3,-2;1,2;4,-2;2,2;f,-1;4,2;6,-1;4,1;5,-1;7,-5;4,-1;3,-3;-2,-3;1,-4;-2,-3;-2,-9;1,-7;-2,-8;-2,-2;5,-a;9,-8;3,-4;0,-2;5,0;3,-2;f,5;3,3;6,0;-1,-1;6,-1;b,-7;6,-1;7,7;4,1;2,c;6,5;6,0;1,2;8,-1;8,5;8,7;4,0;3,-3;-3,-6;-5,-1;3,-4;0,-6;-5,-5;4,-8;4,0;3,8;-4,3;0,8;c,4;-1,4;4,4;3,-7;7,-1;7,-5;0,-3;9,-1;b,1;5,-4;8,-1;6,3;0,2;o,1;-8,-3;3,-5;8,0;8,-5;1,-8;5,0;b,-6;6,-7;0,-5;4,0;a,-8;c,-2;1,2;8,0;a,-2;b,-4;b,-8;1,-4;4,0;8,-n;5,-2;1,-7;-8,-8;3,-3;i,-1;0,-a;8,6;c,-3;h,-7;5,-5;-2,-6;c,3;j,-5;f,0;f,-8;d,-b;7,-3;9,0;4,-4;5,-i;-4,-h;-j,-k;-7,-c;-7,-8;-3,-1;-3,-7;1,-j;-4,-m;-3,-4;-2,-d;-a,-d;-1,-a;-9,-5;-2,-6;-b,0;-f,-4;-8,-4;-b,-3;-b,-8;-9,-a;-1,-7;1,-6;-4,-f;-7,-5;-b,-i;-9,-8;-7,-4;-4,-a;-7,-6;-4,-6;-b,-6;-8,2;-5,-1;-9,5;-7,-1;-6,6;-1,-5;d,-9;-2,-7;7,-4;-1,-5;-9,-d;-f,-5;-k,-2;-b,1;2,-6;-2,-8;2,-5;-6,-3;-b,-2;-9,4;-4,-3;1,-a;7,-3;5,4;3,-6;-9,-3;-8,-6;-1,-a;-3,-5;-9,0;-8,-6;-3,-7;a,-7;a,-2;-4,-9;-c,-6;-6,-c;-9,-4;-4,-4;3,-b;6,-5;-d,0;-d,-6;-2,-9;-4,-1;-c,4;-b,7;-c,5;-4,7;3,6;-5,6;-1,h;4,a;b,8;-f,3;9,8;3,h;c,-4;5,l;-7,3;-3,-d;-6,2;6,x;5,6;-3,a;-1,b;4,1;i,1b;-3,f;3,8;-1,c;6,d;8,1q;-1,g;-2,f;-a,5;-1,4;-11,l;-8,7;-4,8;1,3;-i,v;-9,k;-8,c;-7,7;-7,4;3,4;-5,a;3,7;8,6;5,7;-2,5;-4,-5;-6,5;2,2;-1,9;3,2;6,d;-1,4;6,2;6,4;-1,3;4,1;-1,5;3,3;5,1;8,b;-4,3;2,6;-2,9;2,2;-2,9;-7,8;-2,6;2,2;-9,7;-5,-1;-2,-3;-4,-3;-2,0;-1,-2;5,-6;-9,-3;-2,6;-1,-2;-3,1;-2,4;-7,2;-4,0;-1,-2;-6,3;-2,3;1,4;-a,5;-1,3;-3,2;1,-3;-2,-2;-2,2;-4,1;-1,2;1,7;-2,1;2,2;-k,i;1,2;2,-2;1,1;-2,3;-3,1;-1,-3;-6,1;-8,3;-5,0;-8,4;-6,0;-5,2;-h,f;-d,6;-j,-5;-e,4;-9,5;-8,1;-k,9;-2,3;-g,4;-4,4;-b,6;-5,6;-2,5;3,1;-1,3;2,3;0,3;-7,e;-9,a;-a,7;-5,7;-9,4;-1,2;1,6;-b,8;-2,7;-6,0;-6,6;-4,5;-a,i;1,4;-8,4;-3,-1;-6,3;-1,-4;2,-c;e,-e;3,-4;2,-6;c,-b;3,-a;6,-9;0,-5;5,0;8,-9;0,-2;-6,-4;-3,6;-6,6;-d,7;1,8;-2,5;-c,8;-1,-2;-2,3;-7,2;-6,6;1,1;4,-1;4,4;0,5;-7,7;-6,3;-8,c;-a,m;-6,6;-5,1;-1,3;-6,1;-3,2;-a,1;-2,2;-1,6;-a,a;-8,e;0,2;-5,3;-7,9;-2,8;-5,5;2,8;0,9;-3,8;4,9;2,i;-2,e;-6,d;1,2;f,-4;5,-9;3,3;-5,g;-2,0;-q,e;-i,4;-6,9;1,6;-c,5;-2,8;-c,7;0,5;-6,4;-9,3;-2,9;-d,8;-6,9;-p,1;-c,3;-l,a;-r,6;-e,-1;-v,9;-b,-2;2,-7;-11,-8;-2,5;5,a;b,3;-3,3;-d,-6;-7,-6;-e,-7;7,-5;-9,-8;-l,-7;-3,-4;-f,-5;-3,-5;-c,-4;-7,0;-9,-2;-j,-7;-h,-3;-1,2;k,7;b,6;c,1;5,4;e,6;a,6;1,7;6,6;-c,-3;-3,2;-6,-4;-6,5;-3,-3;-4,5;-a,-4;-6,0;-1,6;2,3;-6,4;-d,-2;-f,7;-1,6;-7,4;4,6;8,5;3,5;8,1;7,-1;8,4;8,0;7,3;-2,4;-5,2;7,4;-h,-2;-3,-3;-7,3;-f,-2;-e,3;-4,4;-d,6;10,9;8,0;-1,-5;l,0;-8,6;-c,4;-7,5;-o,8;6,5;i,0;c,5;3,5;a,4;a,1;j,5;9,-1;f,6;f,-3;8,-4;4,2;h,-1;-1,-2;g,-2;a,1;l,-3;r,-2;d,2;q,-5;j,-2;g,-5;a,-1;9,4;c,3;f,-1;v,7;7,-4;7,2;3,5;7,-1;g,-9;e,7;1,-8;c,2;4,3;c,-1;g,-4;11,-6;a,1;d,-5;-e,-5;i,-2;r,1;9,2;a,-6;b,5;-a,4;6,4;k,1;9,-2;a,-6;b,1;h,-5;g,2;f,0;-2,6;9,2;g,-4;0,-9;6,8;8,0;5,a;-b,6;-c,4;1,b;c,7;d,-1;a,-5;e,-b;-9,-5|-ga,-hu;-4,-2;-8,2;-8,-1;-e,-5;-5,-3;-1,-4;0,-4;5,-3;-g,-3;-i,-b;-2,-4;9,-7;g,-5;4,-4;5,-8;5,-3;3,-4;1,-9;7,-c;-1,-5;-c,-7;-d,-2;-b,-7;-1i,-9;-8,-4;-1u,-1;3,-4;f,-2;b,-3;6,-3;-b,-3;-h,1;-e,-3;-1,-8;c,-3;2,-4;c,-4;m,-1;1e,-9;1d,-4;10,-7;a,-4;5,-4;s,6;1k,9;1e,-1;k,-3;6,4;e,3;q,1;1n,5;m,2;g,3;-8,3;-4,4;0,3;-1n,-2;-3,4;1,8;5,2;v,4;o,6;9,4;y,4;u,2;p,4;p,6;i,6;3,4;-b,2;4,4;7,4;a,1;l,6;8,4;5,5;7,2;c,0;5,-4;c,0;0,4;5,4;b,-1;3,-4;c,-1;d,2;n,1;5,-4;l,5;m,2;b,3;b,1;e,6;8,-2;a,1;d,-8;c,2;4,4;a,2;d,0;4,-4;8,4;b,1;n,0;m,-2;b,-6;b,2;y,0;l,3;8,3;k,2;8,3;5,6;6,3;a,-2;4,-3;9,-2;a,0;e,-6;b,3;3,4;k,5;l,3;o,7;9,-1;g,6;9,0;9,2;1,4;9,3;r,4;j,-2;8,-2;1,-5;e,-6;c,-1;f,-6;a,0;h,6;s,-5;k,0;8,-b;-1,-7;-a,-2;-8,-4;1,-4;c,0;-2,-4;-a,-8;8,-3;c,-1;b,2;6,4;3,4;c,6;8,8;11,4;8,8;7,4;i,4;6,4;d,3;a,-1;j,2;b,-1;7,3;5,7;8,-8;9,-2;j,1;j,-1;7,1;g,-3;9,2;k,1;a,-1;v,g;7,-1;r,-c;a,-1;9,0;l,3;f,6;c,0;7,2;8,-2;c,-6;b,0;j,-5;c,-1;b,1;e,6;9,1;k,-2;i,1;i,-2;k,4;l,0;j,2;3,9;6,-3;9,-c;9,-2;x,2;1b,-1;7,-3;-2,-4;6,-3;m,-5;11,-5;b,0;7,3;9,-2;g,-6;o,-2;5,-4;b,-2;8,-4;x,-2;o,0;w,-6;7,-3;-1,-4;-5,-3;-d,-d;-d,-1;-6,-4;-d,-2;-5,-4;-e,-7;-6,-7;-1,-9;6,-4;6,-7;j,-1;4,-5;-1g,-4;-9,-5;-2,-5;-9,-7;d,-4;5,-4;9,-4;15,-9;n,-3;5,-5;t,-2;9,-4;s,2;14,-5;0,-1h;-2s0,0;0,1h;9,6;i,-4;b,4;4,0;e,-4;d,4;v,2;u,-7;2h,-8;t,3;17,-2;o,-3;1i,6;2,4;-20,3;-8,4;-r,2;2,5;7,7;-2,5;-g,2;-8,4;-f,3;o,-1;n,2;f,-3;y,6;8,4;-4,4;-r,5;-1m,3;-7,4;-d,3;-8,4;-3,b;e,-4;x,2;8,-4;g,1;11,8;f,1;0,4;-4,4;3,3;d,2;6,-3;r,4;r,1;11,7;8,-1;l,1;e,-2;d,0;e,2;s,-2;1l,0;m,5;d,-2;c,1;b,4;g,-a;a,3;c,-4;e,-1;b,-3;r,3;17,-4;5,4;-c,7;-c,1;-6,4;-6,b;8,-2;12,-1;a,-3;4,-4;e,0;13,4;a,-2;d,1;9,7;8,-4;b,-2;d,1;8,-4;p,-1;c,-3;8,4;4,4;a,-4;e,1;a,-2;7,-4;d,1;l,5;13,4;9,2;6,3;3,5;-e,j;0,4;1,4;4,3;6,9;-3,8;4,4;c,7;f,6;4,4;c,6;a,0;6,3;f,3;d,6;8,1;6,-2;-4,-4|-7j,n7;1r,-8;-j,-4;-2k,-1;5,-2;z,1;v,-3;j,3;8,-4;-b,-5;22,7;u,-2;6,-4;-15,-7;-5,-2;-w,-2;n,-1;-k,-d;0,-c;c,-6;-f,-1;-h,-3;j,-5;2,-9;-b,0;d,-9;-m,-1;c,-4;-4,-3;-e,-2;-e,0;d,-7;0,-4;-k,4;-5,-3;e,-2;d,-6;3,-8;-h,-2;-k,9;3,-6;-c,-6;15,-1;-1i,-g;-u,-4;-b,0;-a,-4;-e,-a;-m,-7;-y,-5;-9,-7;0,-7;-5,-6;-g,-8;4,-8;-a,-i;-e,-1;-f,9;-k,0;-9,5;-7,a;-h,c;-5,7;-2,9;-e,9;4,7;-7,4;a,c;f,3;4,4;2,8;-h,-5;-9,-1;-c,3;-1,7;4,5;u,-2;-q,9;-a,-1;-8,3;b,9;-e,a;-c,b;-d,4;0,4;-r,6;-l,1;-1f,-1;-t,9;1a,4;-16,2;-n,4;1,4;23,a;4,4;-r,3;8,4;z,7;f,1;-5,5;1j,4;v,0;b,-3;q,5;1n,-7;-o,5;1,4;y,6;z,0;d,3;z,1|13w,-3u;3,-7;7,3;8,-8;-1,-4;3,-e;3,-1;3,-9;-1,-5;3,-7;b,-5;d,-9;-1,-2;6,-7;4,-a;4,2;4,-5;2,2;2,-b;k,-i;3,-d;-1,-7;5,-8;-1,-9;-4,-e;0,-5;-6,-h;-8,-4;-7,-d;-3,-9;-4,-5;-4,-e;1,-3;-6,-4;-b,0;-9,-4;-b,-8;-e,6;1,5;-5,-2;-9,-7;-u,8;-6,6;-4,d;-5,4;-a,1;3,5;-2,7;-5,-7;-9,-2;6,6;1,6;4,5;-1,7;-8,-9;-6,-3;-4,-8;-8,4;0,6;-b,b;2,2;-d,6;-7,0;-a,5;-i,-1;-o,-7;-a,1;-j,-8;-5,-9;-f,-1;-9,2;-e,-2;-6,-5;-8,-2;-5,-4;-e,1;-a,6;-6,2;0,6;5,1;2,2;1,b;-1,6;-5,a;-2,6;0,5;-4,7;0,3;-4,4;-2,8;-7,c;5,-4;-4,9;5,-3;3,-4;0,5;-8,e;1,6;2,2;1,5;-1,6;4,7;1,-7;4,7;9,3;4,4;8,4;5,1;2,-1;e,4;2,3;8,0;b,3;d,f;1,9;7,9;4,-9;5,2;-4,5;3,5;5,-2;1,7;8,9;5,2;0,3;4,-1;0,2;a,3;d,-b;c,-1;-2,6;5,8;4,2;-1,3;4,6;6,3;5,-1;9,2;0,5;-8,3;6,2;c,-7;8,-2;3,1;6,-3;c,3;5,-5;-7,-9;-3,0;1,-4;-7,-a;1,-3;8,-6;d,-6;7,-6;3,0;5,-3;2,-3;9,-3;7,3;4,a;4,e;-2,d;3,a;-1,3;4,b;0,3;4,3;3,-5;1,-6;2,-1;4,-9;1,-6|-o2,kc;8,-7;9,8;q,5;h,-b;-1,-6;j,3;a,3;10,-9;1,-5;j,3;a,-7;o,-4;9,-4;9,-9;-i,-5;13,-9;f,-9;f,0;-3,-7;-h,-c;-c,4;-g,a;-d,-1;-1,-6;a,-6;i,-7;6,-a;-3,-7;-d,2;-p,8;p,-e;1,-4;-r,4;-l,6;-c,5;3,3;-t,a;0,-3;-t,-2;-9,4;7,7;j,0;k,2;-3,3;4,5;c,a;-2,4;-4,4;-f,5;-l,3;7,2;-b,7;-9,0;-8,4;-5,-3;-i,-2;-10,3;-12,4;-8,4;a,4;-e,0;-3,a;8,9;a,4;q,3|-j1,n3;1c,-2;j,-3;-1,-2;-o,-5;-p,-2;-9,-2;m,0;-n,-6;-h,-3;-h,-8;-k,-2;-7,-2;-u,-1;e,-1;-7,-2;8,-5;-9,-3;-g,-3;-5,-4;-e,-3;2,-2;h,0;0,-2;-r,-6;-q,3;-t,-2;-y,2;-1,5;i,2;-5,7;7,1;q,-5;-d,7;-h,2;8,4;i,2;3,3;-e,4;-4,6;z,-2;g,4;-n,1;-z,-1;-i,4;-8,4;-c,3;-2,3;1a,4;f,4;c,-1;b,-3;8,6;d,1;1d,2;5,-1;1e,1|119,-c;3,-g;b,-6;8,b;b,6;9,0;g,-7;b,-2;h,-7;j,-6;c,-a;2,-6;g,-6;3,-5;-9,-1;2,-7;9,-6;6,-b;6,0;0,-4;7,-2;-3,-2;b,-4;-1,-3;-7,-1;-2,3;-j,3;-8,6;-b,e;-d,5;-e,-6;1,-8;-8,-3;-g,2;-9,8;-a,2;-2,-3;-d,0;4,8;7,3;-3,b;-5,8;-j,9;-8,0;-f,a;-3,-5;-4,-1;-2,4;0,4;-8,5;b,3;7,0;-1,3;-f,0;-4,6;-9,2;-4,5;e,2;5,3;g,-4|136,ab;-4,-8;2,-5;-5,-7;-d,-4;-i,-1;-e,-b;-7,3;0,8;-i,-2;-b,-5;-c,0;a,-8;-7,-g;-6,-5;-5,4;2,9;-6,3;-4,7;a,3;5,6;a,5;7,7;k,3;b,-2;a,i;7,-5;k,e;7,c;-2,c;4,6;b,2;5,-e;0,-8;-9,-a|te,-1n;-b,0;-8,9;-d,8;-4,6;-8,8;-d,l;-8,9;-7,g;-9,7;-5,8;-8,6;-a,b;-1,5;m,-3;g,-g;6,-4;9,-b;b,0;8,-7;6,-8;7,-5;-4,-8;6,-4;4,0;1,-7;4,-5;7,-1;5,-7;-2,-c|wr,i;b,-9;-c,-1;-3,-7;0,-9;-9,-7;-1,-a;-4,-f;-1,3;-b,-4;-4,6;-7,1;-5,3;-c,-4;-4,5;-f,1;-1,d;-5,3;-5,8;-1,9;1,9;6,7;7,-3;8,2;2,8;4,2;c,2;g,i;9,5;7,7;5,8;4,0;5,-5;1,-4;f,-6;-1,-4;-7,0;2,-5;-7,-4;-6,-9;7,-9|fz,jn;-6,-1;-w,2;-3,4;-i,3;-1,5;a,2;-1,6;k,8;-9,1;o,9;-3,5;1k,c;x,1;h,4;k,1;7,-4;-7,-3;-1u,-9;-v,-a;-v,-j;2,-9|dx,-3s;1,-c;3,-4;-1,-5;-2,-3;-3,6;-2,-3;2,-8;-1,-4;-3,-2;-1,-9;-n,-1x;-h,-7;-e,6;-2,5;-1,9;-4,8;0,7;1,8;5,1;0,4;5,7;1,7;-3,4;-2,7;0,9;3,5;1,7;5,0;a,4;4,0;e,c;3,5;-1,4;4,-1;5,7;1,6;3,5;6,-9|-vq,kb;-5,-4;n,3;d,-5;c,5;9,-4;8,-9;5,4;-7,a;9,1;a,-1;b,-4;9,-h;z,-a;-1,-4;-g,-1;6,-4;-3,-3;-i,1;-i,3;-u,-4;-17,-3;-6,5;-d,3;-9,-1;-c,8;10,2;d,2;-j,2;-10,-1;-5,4;n,4;-g,0;-h,3;8,7;7,4;r,6|-u,ga;-b,-a;l,1;-2,-8;-9,-9;a,-1;a,-d;7,-1;9,-g;c,-2;-1,-6;-5,-3;3,-5;-8,-5;-e,0;-h,-3;-5,2;-6,-5;-9,1;-7,-3;-6,2;f,a;9,2;-g,2;-3,4;b,3;-6,5;2,7;f,-1;2,6;-7,6;-c,2;-3,3;4,4;-3,3;-6,-5;0,a;-5,5;3,a;8,8;8,0|-qb,lf;b,-3;k,0;9,-4;-3,-3;i,-5;s,-1;10,3;h,-1;a,-4;3,-4;-l,-5;-d,2;-t,-2;-l,0;-16,4;-4,6;-1,5;-a,4;-l,1;-b,4;4,4|-1cm,ii;7,-3;-3,8;r,-2;k,-9;-a,-5;-g,-1;-1,-9;-4,-2;-9,0;-l,6;-2,5;-a,1;-c,-1;-5,3;2,4;-c,-2;5,-5;-6,-4;0,14;1f,-i|1c2,-bd;2,-4;8,4;2,-4;0,-5;-a,-c;-5,-4;4,-5;-8,0;-8,-3;-9,-h;-d,-7;-9,0;-6,3;-b,1;-2,3;5,8;d,a;e,5;8,6;6,5;8,a;2,5;7,5|ys,e;-8,-a;-7,-2;-a,2;-g,0;-9,-2;-2,-7;9,-9;6,4;i,4;0,-5;-5,2;-4,-6;-9,-4;a,-d;-2,-3;9,-c;0,-6;-6,-3;-4,3;5,8;-a,-4;-2,3;1,4;-7,6;1,a;-7,-3;1,-q;-6,-2;-4,3;3,9;-2,a;-4,0;-3,7;4,7;1,7;7,k;9,7;8,-3;o,-1;a,7|1ci,-a2;7,-a;1,7;4,-3;2,-8;e,-4;6,4;5,-1;-2,-9;-3,-6;-8,1;-3,-3;1,-5;-1,-2;-9,-c;-8,-4;-1,3;-4,1;5,8;-3,6;-b,4;1,4;7,3;1,e;-4,7;0,2;-5,4;-c,g;4,0;6,-5;7,-3|-xh,ju;-q,-5;-5,4;-n,6;b,b;9,7;-a,6;y,1;e,-2;p,0;l,-7;-11,-a;-d,-7|53,m5;w,-7;-p,-4;-5,-8;-9,-2;-5,-8;-c,0;-l,6;9,3;-f,3;-k,9;-8,8;s,3;5,-3;e,0;4,3;f,1|-m5,6c;4,-4;a,1;i,-d;9,-2;-1,-3;8,0;7,-4;-1,-2;-7,-2;-d,1;-f,-1;7,5;-4,3;-6,0;-4,3;-2,6;-f,2;-3,2;-d,2;-4,2;4,2;-a,1;-7,-5;-4,0;-2,-3;-4,-1;-5,1;6,3;2,4;9,4;a,2;h,-1|-ck,-lo;d,-5;4,-6;2,-9;-w,-6;-14,-4;-o,0;-d,4;2,4;l,3;9,3;n,g;k,2|-fl,e3;-7,-9;7,4;6,-3;-3,-3;9,-3;4,3;a,-4;-3,-7;7,2;1,-5;4,-7;-5,-8;-4,-1;-7,2;2,8;-2,2;-c,-9;-6,0;7,5;-a,2;-u,0;-1,3;6,4;-4,2;8,6;a,g;7,6;8,3;5,0;-2,-3|-o6,m5;c,-4;-e,-3;-i,-7;-i,-1;-l,1;-b,5;1,3;8,3;-j,0;-b,3;-6,5;e,7;a,1;-4,2;n,1;d,-6;x,-4|-41,ih;-2,-7;b,-7;-d,-7;-12,-9;-15,5;a,4;-m,5;i,2;0,3;-l,2;6,7;g,1;f,-7;f,6;d,-3;g,5|-it,-ey;d,-6;e,-3;-5,-5;-9,0;-6,3;-3,-4;-8,-3;-b,1;-8,3;-a,1;-d,6;-a,5;-e,c;9,-2;e,-7;d,-4;5,5;3,7;a,4;7,-1;4,-5|u6,-1w;j,-1;3,4;i,-4;4,-7;f,-2;c,-6;-b,-4;-b,5;-9,-1;-b,1;-s,7;-4,-2;-i,4;-2,5;-9,0;7,a;c,-1;c,-4|-u2,l6;4,-4;9,2;a,0;2,-5;-6,-5;-y,-1;-p,-5;-f,0;-2,3;l,5;-19,-2;-e,2;e,a;9,3;s,-4;i,-6;h,0;-e,9;9,4;b,-1|13w,e3;b,-h;-f,3;-6,-e;9,-b;0,-7;-8,6;-6,-7;-2,8;1,a;-1,b;2,7;1,e;-6,9;1,e;9,5;-4,4;5,2;6,-h;-1,-9|xp,55;6,-3;3,3;1,-3;-1,-4;3,-7;-2,-8;-6,-4;-2,-8;2,-8;6,-1;4,1;d,-5;-1,-6;3,-2;-1,-5;-8,5;-4,6;-2,-4;-7,6;-9,-2;-5,3;1,4;3,2;-3,3;-1,-4;-5,6;-2,4;0,a;4,-4;1,g;3,9|-j1,-jq;2,-4;-5,-8;-n,-3;-d,0;5,4;-n,-3;-8,3;0,4;b,4;i,1;4,9;0,8;5,5;9,1;6,-4;a,-c|13z,ca;7,-2;7,4;2,-b;-e,-3;-9,-a;-g,7;-5,-b;-b,0;-2,a;5,7;b,1;6,m;b,-b|rr,lx;-l,-1;-s,2;-h,4;-8,7;-d,2;q,7;l,3;k,-6;n,-9|z4,2c;1,-c;-3,-9;-4,a;-4,-5;3,-8;-3,-4;-c,6;-3,7;3,5;-6,4;-3,-4;-5,1;-7,-6;-2,3;4,8;c,7;3,-5;8,3;2,5;7,0;-1,8;8,-5;1,-5|-no,i9;2,-5;5,2;6,-3;n,-6;0,-5;8,1;7,-4;-9,-3;-f,3;-6,4;-o,-a;-4,5;-d,-1;8,5;5,h|-rw,ki;c,-2;i,2;3,-3;-a,-5;g,-4;-2,-9;-h,-4;-9,1;-w,b;0,3;l,-1;-b,7|-1w,ej;-i,-6;-e,1;8,b;-5,a;l,c;9,1;a,-6;-5,-7;2,-7|-k6,5j;9,-2;1,2;8,0;8,-3;2,-3;6,0;-1,-3;5,0;5,-4;-4,-4;-5,2;-8,0;-1,-2;-4,0;-2,2;-3,-1;-4,-7;-3,2;0,2;-7,2;-4,-1;-7,1;-4,-2;-6,3;1,4;h,-3;4,3;-5,4;0,4;-6,1;2,3|72,mc;k,-3;-f,-6;-t,-1;-t,2;-2,2;-e,1;-b,4;v,3;e,-2;a,3|14b,l0;-8,-8;-11,0;-g,-2;-k,7;5,6;d,2;r,0|-yb,dh;-5,-1;-h,4;-3,4;-9,3;-1,3;-b,2;-3,5;0,3;q,-5;9,-8;a,-4|-pw,k8;-b,-8;-b,1;-6,8;0,5;5,5;a,2;l,0;j,-2;-f,-9|-wa,lk;-1,-7;-8,-4;-9,0;-z,-6;-e,2;h,8;l,6;f,0|14e,-bc;a,-3;d,3;6,-1;1,-c;-4,-3;-1,-8;-3,3;-7,-7;-9,1;-6,8;-1,7;-6,8;0,5|-gk,-m8;-6,-a;-17,1;-c,3;0,1;-6,2;18,-1;d,8|-rd,lb;8,-4;0,-6;-5,-7;-g,-1;-b,2;0,5;-g,0;-1,7;b,0;f,3;e,0|168,-1j;-5,-1;-7,-5;-6,-2;-5,0;-e,6;1,3;9,-2;5,1;2,5;1,0;1,-5;6,0;3,4;5,3;-1,6;6,1;2,-2;0,-6|t7,lr;-1l,-4;j,d;f,1;q,-6|-rt,lr;4,-4;-g,1;-g,3;-n,1;a,3;-c,2;-1,4;k,-1;r,-4|yk,-2t;-8,-3;-1,2;5,9;a,4;1,2;8,3;b,1;3,-1;-3,-3;-j,-7|mk,1q;-9,-2;-4,8;-2,e;4,g;7,-5;5,-7;5,-b;-2,-a|wx,2l;-d,-9;5,7;d,d;5,a;2,-8;-7,-6|1af,-66;-4,-2;-c,7;-7,6;-8,a;5,0;l,-g|-188,-m3;-j,-1;-d,3;-d,7;6,4;j,-2;h,-6|xo,6c;-5,-8;-5,8;-1,8;6,9;8,8;5,-3;-2,-6|e7,md;-m,-2;-d,-3;-b,2;6,4;-n,0;k,2;f,0;2,-3;6,3;9,1;f,-2|-qk,j7;-7,-3;-d,3;-8,-1;-e,4;9,3;7,4;a,-2;9,-4|16j,-19;-3,-3;-4,a;-a,8;-7,3;2,2;6,-3;7,-4;8,-8|4b,am;-3,-8;1,-3;-2,-5;-8,4;-j,6;2,5;b,-1;b,1|-ri,-jz;b,-2;b,1;6,-5;-8,1;-12,-1;-a,2;-5,4;6,2;d,-2|-l7,kb;0,-3;-l,1;-b,-2;-e,6;1,4;4,1;n,-1|un,57;-8,-5;-8,3;-1,9;5,4;b,3;6,0;2,-4;-4,-4|-g9,-e7;8,-4;-3,-4;-e,-3;-4,4;-9,-5;-5,5;c,6;9,-3|-10v,f0;a,1;-3,-b;8,-8;-4,0;-6,4;-3,5;-6,3;-1,8|6v,ln;-m,-5;-i,3;7,2;-6,4;l,2;4,-4|11e,9h;2,-3;-6,-6;-4,3;-5,-2;-3,-6;-6,3;0,5;5,6;6,-2;4,5|zr,b;-1,-8;-5,1;-1,-7;4,-5;-3,-1;-4,6;-3,d;2,8;3,4;1,-6;6,-1|2k,bg;6,-7;-1,-d;-5,0;-4,-3;-4,3;0,c;-2,6;5,-1|yg,2v;-4,-3;-3,-7;-3,-3;-6,7;4,6;1,6;6,0;-2,-6;8,9|15v,kv;-b,-4;-g,1;-j,4;3,3;i,-2|yv,3e;3,-c;-8,3;0,-3;3,-6;-5,-3;0,7;-3,1;-2,6;6,-1;0,4;-6,8;9,-1|-q0,ku;-6,-4;-q,3;5,5;e,2;9,-3|-qm,lp;-f,-2;-8,2;-5,4;0,4;i,-1;c,-4|-16i,fv;-a,-4;-5,3;-2,5;f,5;6,-1;5,-3|109,-v;3,-8;-8,5;-l,0;2,6;d,0|-xo,-kf;d,-2;c,2;-f,-6;-e,1;-a,3;2,4|17b,-1w;-3,-1;-9,a;-2,8;2,1;1,-3;7,-9;5,-3|-um,ll;-j,-3;-e,3;8,4;e,1;e,-2|9m,9x;-7,-5;1,-2;-a,-4;-5,1;-2,4;5,0;1,3;8,0|-hp,cy;8,-2;9,0;-5,-4;-4,0;-c,4;-3,3;4,3|-l3,in;-b,0;-2,5;4,5;9,2;8,-3;-1,-6|y5,-29;-1,-5;-f,-3;-e,1;0,4;8,2;6,-3;7,0|-1bp,hq;6,-2;6,1;8,-3;a,-1;-8,-3;-c,4;-9,-1;-2,1|13w,kc;-10,1;-1,1;9,4;d,1;e,-4|-h6,dn;-5,0;-d,3;-9,5;3,1;o,-7|3j,fg;-6,-8;-b,6;-1,4;f,3|wr,-29;4,-3;6,1;2,-4;-o,-3;4,5;5,1|6l,9x;5,-3;g,0;-1,-2;6,1;-1,-3;-f,-1;0,2;-c,2|-t1,ke;-9,-6;-f,7;3,1;d,0|jj,-dt;-g,-1;0,6;2,6;g,-5;1,-2|18f,-2b;0,-2;-d,7;-4,4;2,1;c,-7|-yw,-kf;g,-4;-x,4;7,3|xv,3b;6,-3;6,0;0,-4;-5,-5;-6,-3;0,a|-ld,4z;-3,-2;-6,2;-5,3;1,3;d,-1;5,-2;2,-3|-1dn,jp;-d,-1;0,7;1,1;9,0;e,-3;-1,-2|-177,5b;-2,-2;-2,2;-2,6;2,3;0,3;7,-3;4,-5;-4,-3|2o,bq;-4,-8;-4,2;-3,7;2,3;7,4|xj,-2u;-4,-1;-d,7;9,2;9,-6|18x,-2o;-2,-2;-7,9;-2,6;3,0;4,-8|-mr,hf;-c,-5;-7,0;-2,3;7,4;e,0|xr,3n;-2,-9;-5,5;-5,8;9,-1|1dk,-4t;3,-3;-1,-6;-7,-1;-5,1;-1,5;4,3;4,-1|1du,-4o;-7,-2;-1,4;8,2;6,3;0,-5|-lj,6m;-3,-1;-2,6;-4,3;2,6;3,0;4,-9|-uh,lu;-c,-2;-g,0;0,2;f,2|-1a0,gn;-6,-1;-6,1;-7,3;a,2;8,-1|-i8,52;-2,-2;-e,-1;0,5;1,1;d,-1|-gx,2t;-9,-1;-1,1;2,3;0,4;8,1|1e0,jo;-b,0;-2,3;d,4|-q2,lj;-o,1;-2,2;k,0;7,-2|-le,7e;-2,-7;-2,1;1,5;-5,5|11f,-1q;-5,-7;-1,8;4,7;2,-3|17r,-21;-2,-1;-4,2;-4,4;0,2;6,-4|zc,-z;-3,-3;-7,2;-2,4;a,1|-m1,ha;-4,-6;-4,1;-3,3;5,4;4,0|18p,-2r;-b,1;-2,2;1,4;a,-4|1af,-45;2,-8;-3,1;-2,-1;-2,3;0,8|191,-2x;3,-3;-7,0;-4,6;6,-2|-lm,7e;-b,-2;-1,4;5,1;7,-1|1am,-4l;-3,-1;-3,4;0,3|-17d,5q;-3,0;-3,3;1,1;6,-2",
+      LAND = (function () {                     /* 解压：36 进制差分 → 经纬度数组（点 ; 隔开，经纬差 , 隔开，轮廓 | 隔开） */
+        var B36 = "0123456789abcdefghijklmnopqrstuvwxyz";
+        function n36(s) {
+          var neg = s.charAt(0) === "-", v = 0, i = neg ? 1 : 0;
+          for (; i < s.length; i++) v = v * 36 + B36.indexOf(s.charAt(i));
+          return neg ? -v : v;
+        }
+        return LANDSRC.split("|").map(function (ps) {
+          var lo = 0, la = 0;
+          return ps.split(";").map(function (pt) {
+            var a = pt.split(",");
+            lo += n36(a[0]); la += n36(a[1]);
+            return [lo / 10, la / 10];
+          });
+        });
+      })();
+      function ll3(lo, la) {
+        la *= RAD; lo *= RAD;
+        return { x: Math.cos(la) * Math.sin(lo), y: Math.sin(la), z: Math.cos(la) * Math.cos(lo) };
+      }
+      function densify(arr) {                     /* 经纬多边形 → 球面单位向量（每段细分到 ≤1.2°，海岸线才顺滑） */
+        var out = [], i, a, b, s, n, dd;
+        for (i = 0; i < arr.length; i++) {
+          a = arr[i]; b = arr[(i + 1) % arr.length];
+          dd = Math.max(Math.abs(b[0] - a[0]), Math.abs(b[1] - a[1]));
+          n = Math.max(1, Math.ceil(dd / 1.2));
+          for (s = 0; s < n; s++) out.push(ll3(a[0] + (b[0] - a[0]) * s / n, a[1] + (b[1] - a[1]) * s / n));
+        }
+        return out;
+      }
+      var LAND3 = LAND.map(densify);              /* 只算一次，拖动时只做旋转 */
+      function tha(p) { return Math.atan2(p.y, p.x); }
+      function cross0(a, b) {                     /* 线段穿过 z=0（正对观察者的半球边界）的交点，落在球缘上 */
+        var t = a.z / (a.z - b.z), x = a.x + (b.x - a.x) * t, y = a.y + (b.y - a.y) * t;
+        var L = Math.sqrt(x * x + y * y) || 1;
+        return { x: x / L, y: y / L, z: 0 };
+      }
+      function curve3(fn, n) {                     /* 3D 曲线 → SVG path（自动在背面断开） */
+        var d = "", on = false, i, r, s;
+        for (i = 0; i <= n; i++) {
+          r = rot(fn(i / n));
+          if (r.z > -0.03) {
+            s = scr(r);
+            d += (on ? "L" : "M") + s.x.toFixed(1) + " " + s.y.toFixed(1);
+            on = true;
+          } else on = false;
+        }
+        return d;
+      }
+      function polyPath(poly) {                   /* 先在视空间裁到 z ≥ 0 再投影：背面绝不透出来 */
+        var n = poly.length, v = new Array(n), i, q, a, b, c, cur = null, segs = [], k = 0, d = "", p, st, en, sw, N, t;
+        for (i = 0; i < n; i++) v[i] = rot(poly[i]);
+        for (i = 0; i < n; i++) if (v[i].z < 0) { k = i; break; }   /* 从背面的点起走，跨首尾那段不会被切断 */
+        for (i = 0; i < n; i++) {
+          a = v[(k + i) % n]; b = v[(k + i + 1) % n];
+          if (!cur) {
+            if (a.z < 0 && b.z < 0) continue;
+            cur = a.z >= 0 ? { t0: null, pts: [{ x: a.x, y: a.y }] }
+                           : (c = cross0(a, b), { t0: tha(c), pts: [{ x: c.x, y: c.y }] });
+          }
+          if (b.z >= 0) cur.pts.push({ x: b.x, y: b.y });
+          else {
+            c = cross0(a, b);
+            cur.pts.push({ x: c.x, y: c.y }); cur.t1 = tha(c);
+            segs.push(cur); cur = null;
+          }
+        }
+        if (cur) { cur.t1 = null; segs.push(cur); }
+        for (i = 0; i < segs.length; i++) {
+          p = segs[i].pts;
+          if (p.length < 3) continue;
+          for (q = 0; q < p.length; q++) {
+            d += (q ? "L" : "M") + (CX + R * p[q].x).toFixed(1) + " " + (CY - R * p[q].y).toFixed(1);
+          }
+          if (segs[i].t0 != null && segs[i].t1 != null) {          /* 两端都在球缘：沿球缘走短的一侧接起来 */
+            st = segs[i].t1; en = segs[i].t0; sw = en - st;
+            while (sw > Math.PI) sw -= Math.PI * 2;
+            while (sw < -Math.PI) sw += Math.PI * 2;
+            N = Math.max(1, Math.ceil(Math.abs(sw) / 0.04));
+            for (q = 1; q <= N; q++) {
+              t = st + sw * q / N;
+              d += "L" + (CX + R * Math.cos(t)).toFixed(1) + " " + (CY - R * Math.sin(t)).toFixed(1);
+            }
+          }
+          d += "Z";
+        }
+        return d;
+      }
+
+      function drawBase3() {
+        while (gBase.firstChild) gBase.removeChild(gBase.firstChild);
+        gBase.appendChild(el("circle", { cx: CX, cy: CY, r: R, fill: "url(#sgBall)" }));
+        /* 棋盘之外的两个极冠：压一层淡冰色，读起来是极冠而不是一个洞 */
+        [1, -1].forEach(function (sgn) {
+          var ring = [], lo2;
+          for (lo2 = -180; lo2 <= 180; lo2 += 6) ring.push(ll3(lo2, sgn * LAT0));
+          ring.push({ x: 0, y: sgn, z: 0 });
+          var dc = polyPath(ring);
+          if (dc) gBase.appendChild(el("path", { d: dc, fill: "rgba(210,220,234,.62)", stroke: "none" }));
+        });
+        /* 海陆底纹：全部海岸线拼成一条 path（白＝海、灰＝陆），只在朝前的半球出现 */
+        var dLand = "", li, ld;
+        for (li = 0; li < LAND3.length; li++) { ld = polyPath(LAND3[li]); if (ld) dLand += ld; }
+        if (dLand) gBase.appendChild(el("path", { "class": "sgLand", d: dLand, fill: LANDF, stroke: LANDS,
+          "stroke-width": .5, "fill-rule": "evenodd", "stroke-linejoin": "round" }));
+        /* 经线（只画最北到最南一条纬线之间：两极收成一点、不设交叉点，那几段经线不画） */
+        for (var i = 0; i < M; i++) {
+          var lo = lonOf(i);
+          var d = curve3(function (t) {
+            var la = (LAT0 - 2 * LAT0 * t) * RAD;
+            return { x: Math.cos(la) * Math.sin(lo), y: Math.sin(la), z: Math.cos(la) * Math.cos(lo) };
+          }, 56);
+          if (d) gBase.appendChild(el("path", { "class": "sgMer", d: d, fill: "none", stroke: GRIDC, "stroke-width": .9 }));
+        }
+        /* 纬线 */
+        for (var j = 0; j < ROWS; j++) {
+          var la2 = latOf(j), eq = Math.abs(LAT0 - DLAT * j) < 1e-6;
+          var d2 = curve3(function (t) {
+            var lo2 = t * Math.PI * 2;
+            return { x: Math.cos(la2) * Math.sin(lo2), y: Math.sin(la2), z: Math.cos(la2) * Math.cos(lo2) };
+          }, 100);
+          if (d2) gBase.appendChild(el("path", { "class": "sgPar", d: d2, fill: "none",
+            stroke: eq ? GRIDD : GRIDC, "stroke-width": eq ? 1.2 : .9 }));
+        }
+        /* 球缘暗角 + 轮廓 */
+        gBase.appendChild(el("circle", { cx: CX, cy: CY, r: R, fill: "url(#sgRim)", stroke: "none" }));
+        gBase.appendChild(el("circle", { cx: CX, cy: CY, r: R - .6, fill: "none",
+          stroke: "rgba(150,172,196,.7)", "stroke-width": 1.6 }));
+      }
+
+      /* ---------- 棋子 ---------- */
+      function stoneAt(g, x, y, rad, s, op, flat) {
+        var gg = el("g", {});
+        if (op != null) gg.setAttribute("opacity", op);
+        gg.appendChild(el("circle", { cx: x, cy: y + rad * 0.12, r: rad, fill: "rgba(12,26,16,.26)" }));
+        /* 展开图是另一张 svg，渐变 defs 在球面那张里取不到，平面直接用实色 */
+        gg.appendChild(el("circle", { cx: x, cy: y, r: rad,
+          fill: flat ? (s === "b" ? "#1b1d1a" : "#fbfaf1") : (s === "b" ? "url(#sgB)" : "url(#sgW)"),
+          stroke: s === "b" ? "rgba(4,6,5,.9)" : "rgba(104,114,128,.7)", "stroke-width": .7 }));
+        g.appendChild(gg);
+        return gg;
+      }
+      function drawStones3() {
+        while (gStone3.firstChild) gStone3.removeChild(gStone3.firstChild);
+        var k, i, j, r, s, rad, gg;
+        for (k = 0; k < NP; k++) {
+          if (!B[k]) continue;
+          i = k % M; j = (k - i) / M;
+          r = rot(p3(i, j));
+          if (r.z <= 0.05) continue;               /* 背面的子看不见 */
+          s = scr(r); rad = stoneR(j) * (0.74 + 0.26 * r.z);
+          gg = stoneAt(gStone3, s.x, s.y, rad, B[k]);
+          if (k === last) {
+            gg.appendChild(el("circle", { cx: s.x, cy: s.y, r: rad * 0.3,
+              fill: B[k] === "b" ? "#f4f2e6" : "#1a1c19", opacity: .92 }));
+          }
+        }
+        if (hover >= 0) {                          /* 悬停处画个提示圈 */
+          i = hover % M; j = (hover - i) / M;
+          r = rot(p3(i, j));
+          if (r.z > 0.05) {
+            s = scr(r);
+            gStone3.appendChild(el("circle", { cx: s.x, cy: s.y, r: stoneR(j) * (0.74 + 0.26 * r.z),
+              fill: "none", stroke: turn === "b" ? "rgba(20,22,20,.85)" : "rgba(255,255,255,.9)",
+              "stroke-width": 1.6, "stroke-dasharray": "3 3" }));
+          }
+        }
+      }
+
+      /* ---------- 展开图（横向绕球一周，左右贴边是同一处） ---------- */
+      function my(j) { return MPAD + MOY + j * MSY; }
+      function mapR() { return Math.min(13, MSY * 0.45); }   /* 19 条纬线时格距变窄，子跟着缩一点 */
+      (function () {
+        var g = el("g", {});
+        g.appendChild(el("rect", { x: 0, y: 0, width: MW, height: MH2, fill: "#fbfcfd" }));
+        var cap = el("text", { x: MW / 2, y: 34, "text-anchor": "middle",
+          fill: "#2b7d73", "font-size": 14, "font-weight": 600,
+          "font-family": "Cambria,'Songti SC','Noto Serif SC',serif" });
+        cap.textContent = "球面展开图 · 左右两边是同一条经线（贴边棋子两侧各画一枚淡影）";
+        g.appendChild(cap);
+        var gg = el("g", {});
+        gg.setAttribute("clip-path", "url(#sgClipMap)");
+        LAND.forEach(function (poly) {
+          var d = "", k;
+          for (k = 0; k < poly.length; k++) {
+            d += (k ? "L" : "M") + (MPAD + (poly[k][0] + 180) / 360 * M * MSX).toFixed(1) + " " +
+              (MPAD + MOY + (LAT0 - poly[k][1]) / DLAT * MSY).toFixed(1);
+          }
+          gg.appendChild(el("path", { d: d + "Z", fill: LANDF, stroke: LANDS, "stroke-width": .4, "stroke-linejoin": "round" }));
+        });
+        g.appendChild(gg);
+        var i, j;
+        for (i = 0; i <= M; i++) {                 /* 经线：两侧各多画半格，暗示绕球相连 */
+          var x = MPAD + i * MSX;
+          g.appendChild(el("line", { x1: x, y1: i % M === 0 ? my(0) : my(0) - MSY * 0.5,
+            x2: x, y2: i % M === 0 ? my(ROWS - 1) : my(ROWS - 1) + MSY * 0.5,
+            stroke: i === 0 || i === M ? GRIDD : GRIDC, "stroke-width": i === 0 || i === M ? 1.4 : .9 }));
+        }
+        for (j = 0; j < ROWS; j++) {
+          var y = my(j), eq2 = Math.abs(LAT0 - DLAT * j) < 1e-6;
+          g.appendChild(el("line", { x1: MPAD - MSX * 0.5, y1: y, x2: MPAD + M * MSX + MSX * 0.5, y2: y,
+            stroke: eq2 ? GRIDD : GRIDC, "stroke-width": eq2 ? 1.2 : .9 }));
+        }
+        g.appendChild(el("rect", { x: MPAD, y: my(0), width: M * MSX, height: (ROWS - 1) * MSY,
+          fill: "none", stroke: "rgba(24,112,104,.55)", "stroke-width": 1.4 }));
+        svgM.appendChild(g);
+      })();
+      var gStoneM = el("g", {}); svgM.appendChild(gStoneM);
+
+      function drawStonesMap() {
+        while (gStoneM.firstChild) gStoneM.removeChild(gStoneM.firstChild);
+        var k, i, j, x, y, gg, rr = mapR();
+        for (k = 0; k < NP; k++) {
+          if (!B[k]) continue;
+          i = k % M; j = (k - i) / M;
+          x = MPAD + i * MSX; y = my(j);
+          gg = stoneAt(gStoneM, x, y, rr, B[k], null, true);
+          if (k === last) gg.appendChild(el("circle", { cx: x, cy: y, r: rr * 0.3,
+            fill: B[k] === "b" ? "#f4f2e6" : "#1a1c19" }));
+          /* 贴边的子：另一侧补一枚淡影，说明绕球相连 */
+          if (i === 0) stoneAt(gStoneM, x + M * MSX, y, rr, B[k], .26, true);
+          if (i === M - 1) stoneAt(gStoneM, x - M * MSX, y, rr, B[k], .26, true);
+        }
+        if (fsel != null) {
+          i = fsel % M; j = (fsel - i) / M;
+          gStoneM.appendChild(el("circle", { cx: MPAD + i * MSX, cy: my(j), r: rr + 3,
+            fill: "none", stroke: "#e0574a", "stroke-width": 2.4 }));
+        }
+      }
+
+      /* ---------- 邻接 / 提子 / 计空 ---------- */
+      function iOf(k) { var i = k % M; return [i, (k - i) / M]; }
+      function nbs(k) {
+        var i = k % M, j = (k - i) / M, out = [j * M + (i + 1) % M, j * M + (i + M - 1) % M];
+        if (j > 0) out.push(k - M);
+        if (j < ROWS - 1) out.push(k + M);
+        return out;
+      }
+      function cloneB(b) { return b.slice(); }
+      function group(b, k) {
+        var s = b[k], stack = [k], seen = {}, stones = [], libs = 0, t, ns, q;
+        seen[k] = 1;
+        while (stack.length) {
+          t = stack.pop(); stones.push(t); ns = nbs(t);
+          for (var i = 0; i < ns.length; i++) {
+            q = b[ns[i]];
+            if (!q) libs++;
+            else if (q === s && !seen[ns[i]]) { seen[ns[i]] = 1; stack.push(ns[i]); }
+          }
+        }
+        return { stones: stones, libs: libs };
+      }
+      function tryPlay(k, s) {
+        var nb2 = cloneB(B), killed = [], ns = nbs(k), i, q, g;
+        nb2[k] = s;
+        for (i = 0; i < ns.length; i++) {
+          q = nb2[ns[i]];
+          if (q && q !== s) {
+            g = group(nb2, ns[i]);
+            if (g.libs === 0) killed = killed.concat(g.stones);
+          }
+        }
+        for (i = 0; i < killed.length; i++) nb2[killed[i]] = null;
+        g = group(nb2, k);
+        if (g.libs === 0) return null;
+        if (ko >= 0 && killed.length === 1 && killed[0] === ko && g.stones.length === 1) return null;
+        return { b: nb2, killed: killed };
+      }
+      function score() {
+        var sc = { b: 0, w: 0 }, seen = {}, k, stack, region, touch, ns, q, i, keys;
+        for (k = 0; k < NP; k++) {
+          if (B[k]) { sc[B[k]]++; continue; }
+          if (seen[k]) continue;
+          stack = [k]; region = []; touch = {};
+          while (stack.length) {
+            var t = stack.pop();
+            if (seen[t]) continue;
+            seen[t] = 1; region.push(t);
+            ns = nbs(t);
+            for (i = 0; i < ns.length; i++) {
+              q = B[ns[i]];
+              if (q) touch[q] = 1;
+              else if (!seen[ns[i]]) stack.push(ns[i]);
+            }
+          }
+          keys = Object.keys(touch);
+          if (keys.length === 1) sc[keys[0]] += region.length;
+        }
+        return sc;
+      }
+
+      /* ---------- 一手棋 ---------- */
+      var hist = BG.hist(
+        function () {
+          return { b: cloneB(B), turn: turn, over: over, passes: passes,
+            cap: { b: cap.b, w: cap.w }, last: last, ko: ko, mvN: mvN, ln: BG.logCount() };
+        },
+        function (s) {
+          B = s.b; turn = s.turn; over = s.over; passes = s.passes; cap = s.cap; last = s.last; ko = s.ko; mvN = s.mvN;
+          fsel = null; hover = -1; BG.logTrim(s.ln); render();
+        }
+      );
+      function reset() {
+        B = [];
+        for (var k = 0; k < NP; k++) B.push(null);
+        turn = "b"; over = false; passes = 0; cap = { b: 0, w: 0 };
+        last = -1; ko = -1; aiPass = 0;
+        hist.clear(); mvN = 0; fsel = null; hover = -1;
+        render();
+        BG.touch();
+      }
+      function place(k) {
+        if (over || B[k]) return false;
+        var r = tryPlay(k, turn);
+        if (!r) { BG.log("此处不可落子（自杀或劫争）"); return false; }
+        hist.push();
+        B = r.b;
+        cap[turn] += r.killed.length;
+        ko = r.killed.length === 1 ? r.killed[0] : -1;
+        passes = 0; last = k; mvN++;
+        var ij = iOf(k);
+        BG.log((turn === "b" ? "黑" : "白") + " 经" + (ij[0] + 1) + " 纬" + (ij[1] + 1) +
+          (r.killed.length ? " 提 " + r.killed.length + " 子" : ""));
+        turn = turn === "b" ? "w" : "b";
+        render();
+        BG.touch();
+        maybeAI();
+        return true;
+      }
+      function pass() {
+        if (over) return;
+        hist.push();
+        passes++;
+        BG.log((turn === "b" ? "黑" : "白") + "方停一手");
+        turn = turn === "b" ? "w" : "b";
+        if (passes >= 2) {
+          over = true;
+          var sc = score();
+          BG.log("双方停手，终局：黑 " + sc.b + " ／ 白 " + sc.w);
+        }
+        render();
+        BG.touch();
+        maybeAI();
+      }
+
+      /* ---------- 点棋盘 ---------- */
+      function svgPt(ev, boxEl, w) {
+        var rc = boxEl.getBoundingClientRect();
+        var z = rc.width / w || 1;
+        return { x: (ev.clientX - rc.left) / z, y: (ev.clientY - rc.top) / z };
+      }
+      function pick3(ev) {
+        var p = svgPt(ev, box3, SW), best = -1, bd = 1e9, k, i, j, r, s, dx, dy, d;
+        for (j = 0; j < ROWS; j++) for (i = 0; i < M; i++) {
+          k = j * M + i;
+          r = rot(p3(i, j));
+          if (r.z <= 0.10) continue;
+          s = scr(r); dx = s.x - p.x; dy = s.y - p.y; d = dx * dx + dy * dy;
+          if (d < bd) { bd = d; best = k; }
+        }
+        return bd <= 21 * 21 ? best : -1;
+      }
+      function pickMap(ev) {
+        var p = svgPt(ev, boxM, MW);
+        var i = Math.round((p.x - MPAD) / MSX), j = Math.round((p.y - MPAD - MOY) / MSY);
+        if (i < 0) i += M;
+        if (i >= M) i -= M;
+        if (j < 0 || j >= ROWS) return -1;
+        var cx = MPAD + Math.round((p.x - MPAD) / MSX) * MSX;
+        var cy = my(j);
+        return (Math.abs(p.x - cx) <= MSX * 0.62 && Math.abs(p.y - cy) <= MSY * 0.62) ? j * M + i : -1;
+      }
+      function hit(k) {
+        if (k < 0) return;
+        if (free) {
+          if (fsel == null) {
+            if (B[k]) { fsel = k; render(); }
+            return;
+          }
+          if (fsel === k) { fsel = null; render(); return; }
+          hist.push();
+          var mv = B[fsel], cap0 = B[k];
+          B[k] = mv; B[fsel] = null;
+          var a = iOf(fsel), b = iOf(k);
+          BG.log("自由摆放 经" + (a[0] + 1) + "纬" + (a[1] + 1) + " → 经" + (b[0] + 1) + "纬" + (b[1] + 1) +
+            (cap0 ? "（吃掉 " + (cap0 === "b" ? "黑" : "白") + "子）" : ""));
+          fsel = null; last = k; ko = -1;
+          render(); BG.touch();
+          return;
+        }
+        if (over || aiS[turn] || !GT.ready()) return;
+        place(k);
+      }
+      box3.addEventListener("pointerdown", function (ev) {
+        drag = { x: ev.clientX, y: ev.clientY, y0: yaw, p0: pitch, moved: false };
+        if (box3.setPointerCapture) { try { box3.setPointerCapture(ev.pointerId); } catch (e) { } }
+        box3.style.cursor = "grabbing";
+      });
+      box3.addEventListener("pointermove", function (ev) {
+        if (!drag) {
+          var h = pick3(ev);
+          if (h !== hover) { hover = h; drawStones3(); }
+          return;
+        }
+        var dx = ev.clientX - drag.x, dy = ev.clientY - drag.y;
+        if (!drag.moved && Math.abs(dx) + Math.abs(dy) > 4) drag.moved = true;
+        if (drag.moved) {
+          yaw = drag.y0 + dx * 0.0075;
+          pitch = Math.max(-1.16, Math.min(1.16, drag.p0 + dy * 0.0075));
+          hover = -1;
+          drawBase3(); drawStones3();
+        }
+      });
+      box3.addEventListener("pointerup", function (ev) {
+        var d = drag; drag = null;
+        box3.style.cursor = "grab";
+        if (!d) return;
+        if (!d.moved) hit(pick3(ev));
+        else render();                              /* 松手后重画一次，确保子与网对齐 */
+      });
+      box3.addEventListener("pointerleave", function () {
+        if (!drag && hover >= 0) { hover = -1; drawStones3(); }
+      });
+      boxM.addEventListener("click", function (ev) { hit(pickMap(ev)); });
+
+      /* ---------- 陪玩 ---------- */
+      var aiS = { b: false, w: true };
+      var GT = BG.gate(function () { return aiS.b || aiS.w; }, function () { maybeAI(); });
+      function maybeAI() {
+        if (over || free || !aiS[turn] || !GT.ready()) return;
+        BG.delay(aiMove, 320);
+      }
+      function aiMove() {
+        if (over || free || !aiS[turn] || !GT.ready()) return;
+        var foe = turn === "b" ? "w" : "b", cand = [], k, r, ns, q, g0, g1;
+        for (k = 0; k < NP; k++) {
+          if (B[k]) continue;
+          r = tryPlay(k, turn);
+          if (!r) continue;
+          cand.push({ k: k, killed: r.killed.length, b: r.b });
+        }
+        if (!cand.length) { aiPass++; pass(); return; }
+        aiPass = 0;
+        var m = BG.pick(cand, function (c) {
+          var near = 0, atari = 0, save = 0;
+          ns = nbs(c.k);
+          for (var i = 0; i < ns.length; i++) {
+            q = B[ns[i]];
+            if (!q) continue;
+            near += q === turn ? 1 : 1.2;
+            g0 = group(B, ns[i]);
+            if (q === foe && g0.libs === 1) atari += g0.stones.length;       /* 打吃对方 */
+            if (q === turn && g0.libs === 1) {                               /* 逃自己的打吃 */
+              g1 = group(c.b, c.k);
+              if (g1.libs >= 2) save += g0.stones.length;
+            }
+          }
+          var ij = iOf(c.k), edge = (ij[1] === 0 || ij[1] === ROWS - 1) ? -1.2 : 0;
+          return c.killed * 25 + atari * 6 + save * 8 + near * 2 + edge + Math.random() * 2;
+        });
+        if (m) place(m.k);
+      }
+
+      /* ---------- 渲染 ---------- */
+      function drawInfo() {
+        var who = turn === "b" ? "黑方" : "白方", tail;
+        if (mode === "3d") tail = "拖拽球体旋转 · 点交叉点落子";
+        else tail = "左右两边是同一条经线 · 点交叉点落子";
+        if (free) {
+          BG.info("自由摆放中：点一枚子选中，再点任意交叉点搬过去（无规则限制）");
+        } else if (!over) {
+          BG.info("轮到 <b>" + who + "</b> · 提子 黑 " + cap.b + " ／ 白 " + cap.w +
+            " · 停手 " + passes + " · " + tail);
+        } else {
+          var sc = score();
+          var res = sc.b > sc.w ? "黑方胜" : sc.b < sc.w ? "白方胜" : "和棋";
+          BG.info("<b>" + res + "</b> · 棋盘 " + NP + " 点 · 黑 " + sc.b + " ／ 白 " + sc.w);
+        }
+      }
+      function render() {
+        if (mode === "3d") { drawBase3(); drawStones3(); }
+        drawStonesMap();
+        drawInfo();
+      }
+
+      /* ---------- 右侧选项 ---------- */
+      BG.aiCtl({ b: "黑方", w: "白方" }, aiS, maybeAI);
+      BG.opt("停一手", function () { if (!free && !over && !aiS[turn] && GT.ready()) pass(); });
+      BG.undoBtn(hist, function (n) { if (!n) BG.log("已到开局，无可悔之棋"); render(); maybeAI(); },
+        function () { return !over && aiS[turn]; });
+      BG.freeOpt(function () { return free; }, function (v) { free = v; fsel = null; },
+        function () { render(); if (!free) maybeAI(); });
+      var vb = BG.opt(mode === "3d" ? "视角：球面" : "视角：展开图", function () {
+        mode = mode === "3d" ? "map" : "3d";
+        BG.savePref("view", mode);
+        box3.style.display = mode === "3d" ? "block" : "none";
+        boxM.style.display = mode === "map" ? "block" : "none";
+        vb.textContent = mode === "3d" ? "视角：球面" : "视角：展开图";
+        render();
+        BG.delay(function () { BG.fit(); }, 30);
+      });
+      BG.opt("复位视角", function () {
+        yaw = 0.46; pitch = 0.52; hover = -1;
+        if (mode === "3d") { drawBase3(); drawStones3(); }
+      });
+      function setSize(s) {
+        if (s === SZ) return;
+        BG.savePref("sz", s);
+        Store.del("spherego.game");                 /* 盘面变了，旧局作废 */
+        BG.restart();
+      }
+      BG.opt("盘面 19×10" + (SZ === "19x10" ? " ✓" : ""), function () { setSize("19x10"); }, SZ === "19x10" ? 1 : 0);
+      BG.opt("盘面 19×19" + (SZ === "19x19" ? " ✓" : ""), function () { setSize("19x19"); }, SZ === "19x19" ? 1 : 0);
+
+      cur.dump = function () {
+        return { n: mvN, b: B.slice(), turn: turn, over: over, passes: passes,
+          cap: cap, last: last, ko: ko, v: mode, sz: SZ };
+      };
+      cur.load = function (d) {
+        if (d.sz && d.sz !== SZ) return;            /* 盘面不一样，不硬塞 */
+        B = d.b.slice(); turn = d.turn; over = d.over; passes = d.passes || 0;
+        cap = d.cap || { b: 0, w: 0 }; last = d.last == null ? -1 : d.last;
+        ko = d.ko == null ? -1 : d.ko; mvN = d.n || 0;
+        if (d.v) mode = d.v === "map" ? "map" : "3d";
+        hist.clear(); fsel = null; hover = -1;
+        BG.resetLog(); BG.log("已恢复上局");
+        render(); maybeAI();
+      };
+
+      /* 视角：先按记忆的模式显示 */
+      if (mode === "map") {
+        box3.style.display = "none"; boxM.style.display = "block";
+      } else { box3.style.display = "block"; boxM.style.display = "none"; }
+      reset();
+      BG.delay(function () { BG.fit(); }, 60);
+      if (window.requestAnimationFrame) requestAnimationFrame(function () { BG.fit(); });       /* 球面 560px 宽，缩到框里 */
     }
   });
 
