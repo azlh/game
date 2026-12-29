@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>仓颉 · zi</title>
+<meta name="description" content="仓颉 —— 造字者的游戏。" />
+<link rel="preconnect" href="https://miaoda.feishu.cn" />
+<link rel="icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='5' fill='%23b0271c'/><text x='16' y='24' font-size='21' text-anchor='middle' fill='white' font-family='serif'>仓</text></svg>" />
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" />
+<link rel="stylesheet" href="css/base.css" />
+<link rel="stylesheet" href="css/zi.css" />
+</head>
+<body>
+<div id="app" class="app">
+
+  <!-- ====================== 舞台：主菜单 / 游戏画面 ====================== -->
+  <main class="stage" id="stage">
+
+    <!-- ============ 视图：主菜单 ============ -->
+    <section class="view view-menu is-active" id="viewMenu">
+      <div class="brand">
+        <div class="seal" aria-hidden="true"><span>仓</span></div>
+        <h1 class="title">仓颉</h1>
+        <p class="tagline">CANGJIE · 造字者的游戏</p>
+        <div class="rule" aria-hidden="true"></div>
+      </div>
+
+      <nav class="menu" aria-label="主菜单">
+        <button class="menu-item" data-action="story"><i>01</i><span>故事模式</span></button>
+        <button class="menu-item" data-action="free"><i>02</i><span>自由模式</span></button>
+        <button class="menu-item" data-action="puzzle"><i>03</i><span>解密模式</span></button>
+        <button class="menu-item" data-action="collection"><i>04</i><span>收藏</span></button>
+        <button class="menu-item" data-action="settings"><i>05</i><span>设置</span></button>
+        <button class="menu-item" data-action="about"><i>06</i><span>关于</span></button>
+        <button class="menu-item" data-action="save"><i>07</i><span>存档</span></button>
+      </nav>
+
+      <footer class="foot">
+        <span>v0.1.0</span><span class="foot-dot">/</span><span>阿左 × 豆包</span>
+      </footer>
+    </section>
+
+    <!-- ============ 视图：故事模式 · 选项 ============ -->
+    <section class="view view-select" id="viewSelect" hidden>
+      <div class="game-bar">
+        <button class="back" id="selectBack"><span>←</span><span>返回主菜单</span></button>
+        <span class="game-tag">故事模式</span>
+      </div>
+
+      <div class="select-inner">
+        <p class="select-kicker">第一章</p>
+        <h2 class="select-title">无极</h2>
+        <p class="select-sub">天地未分，字亦未生。</p>
+
+        <div class="select-list">
+          <button class="select-opt" data-sel="new">
+            <b>新游戏</b>
+            <span>从第一句开始</span>
+          </button>
+          <button class="select-opt" data-sel="continue">
+            <b>继续游戏</b>
+            <span id="continueHint">没有可继续的进度</span>
+          </button>
+          <button class="select-opt" data-sel="chapters">
+            <b>章节选择</b>
+            <span>已解锁的章节</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 视图：游戏画面（占位） ============ -->
+    <section class="view view-game" id="viewGame" hidden>
+      <div class="game-bar">
+        <button class="back" id="backBtn"><span>←</span><span>返回主菜单</span></button>
+        <span class="game-tag" id="modeTag">故事模式</span>
+      </div>
+
+      <div class="game-frame">
+        <div class="frame-title">
+          <h2 id="modeTitle">故事模式</h2>
+          <p id="modeSub">尚未实装</p>
+        </div>
+        <div class="frame-body" id="frameBody">
+          <div class="glyph-slot" aria-hidden="true">字</div>
+        </div>
+        <p class="frame-note">此模式正在搭建中，先借用「仓颉 demo」的方块与合成系统。</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ====================== 故事模式：全屏黑幕演出 ====================== -->
+  <div class="story" id="story" hidden>
+    <button class="story-close" id="storyClose" aria-label="退出故事">✕</button>
+    <button class="story-menu-btn" id="storyMenuBtn" aria-label="菜单（Tab）">☰</button>
+
+    <div class="gmenu" id="gmenu" hidden>
+      <header class="gmenu-head">
+        <h2 class="gmenu-title" id="gmenuTitle">背包</h2>
+        <nav class="gmenu-tabs" id="gmenuTabs" aria-label="游戏菜单">
+          <button type="button" class="gtab" data-tab="bag" title="背包">🎒</button>
+          <button type="button" class="gtab" data-tab="dict" title="字典">📝</button>
+          <button type="button" class="gtab" data-tab="col" title="收集">📖</button>
+          <button type="button" class="gtab" data-tab="set" title="设置">⚙</button>
+          <button type="button" class="gtab" data-tab="save" title="存档">📌</button>
+          <button type="button" class="gmenu-close" id="gmenuClose" title="关闭（Tab）">✕</button>
+        </nav>
+      </header>
+      <div class="gmenu-body" id="gmenuBody"></div>
+    </div>
+
+    <div class="story-stage" id="storyStage">
+      <div class="story-prop" id="storyProp" hidden></div>
+    </div>
+
+    <div class="dialogue" id="dialogue">
+      <div class="speaker" id="speaker" hidden>
+        <div class="portrait" id="portrait"></div>
+        <div class="speaker-name" id="speakerName"></div>
+      </div>
+      <div class="say">
+        <p class="say-text" id="sayText"></p>
+        <div class="choices" id="choices"></div>
+        <div class="say-hint" id="sayHint">点击继续</div>
+      </div>
+    </div>
+
+    <div class="hotbar" id="hotbar" aria-label="能力快捷栏"></div>
+  </div>
+
+  <!-- ====================== 弹层 ====================== -->
+  <div class="modal-root" id="modalRoot" hidden>
+    <div class="modal-mask" data-close="1"></div>
+
+    <!-- 章节选择 -->
+    <section class="modal" id="modalChapters" role="dialog" aria-modal="true" aria-labelledby="ttlChapters">
+      <header class="modal-head">
+        <h3 id="ttlChapters">章节选择</h3>
+        <button class="close" data-close="1" aria-label="关闭">✕</button>
+      </header>
+      <div class="modal-body">
+        <ul class="chapter-list">
+          <li>
+            <button class="chapter-item" data-chapter="intro">
+              <span class="chapter-no">第一章</span>
+              <span class="chapter-name">无极</span>
+              <span class="chapter-state">未开始</span>
+            </button>
+          </li>
+          <li>
+            <span class="chapter-item is-locked">
+              <span class="chapter-no">第二章</span>
+              <span class="chapter-name">——</span>
+              <span class="chapter-state">未解锁</span>
+            </span>
+          </li>
+        </ul>
+        <p class="hint">章节会随着故事推进解锁。</p>
+      </div>
+    </section>
+
+    <!-- 收藏 -->
+    <section class="modal" id="modalCollection" role="dialog" aria-modal="true" aria-labelledby="ttlCollection">
+      <header class="modal-head">
+        <h3 id="ttlCollection">收藏</h3>
+        <button class="close" data-close="1" aria-label="关闭">✕</button>
+      </header>
+      <div class="modal-body empty">
+        <div class="empty-mark" aria-hidden="true">▢</div>
+        <p class="empty-title">收藏夹是空的</p>
+        <p class="hint">游戏中收藏的方块会出现在这里（功能待实装）</p>
+      </div>
+    </section>
+
+    <!-- 设置 -->
+    <section class="modal" id="modalSettings" role="dialog" aria-modal="true" aria-labelledby="ttlSettings">
+      <header class="modal-head">
+        <h3 id="ttlSettings">设置</h3>
+        <button class="close" data-close="1" aria-label="关闭">✕</button>
+      </header>
+      <div class="modal-body">
+        <ul class="opt-list">
+          <li class="opt-row"><span class="opt-name">形象</span><span class="opt-status">未实装</span></li>
+          <li class="opt-row"><span class="opt-name">语言</span><span class="opt-status">未实装</span></li>
+          <li class="opt-row"><span class="opt-name">画面</span><span class="opt-status">未实装</span></li>
+          <li class="opt-row"><span class="opt-name">音量</span><span class="opt-status">未实装</span></li>
+        </ul>
+
+        <h4 class="opt-sub">控制 · 键位</h4>
+        <table class="key-table">
+          <tr><th>Tab</th><td>开 / 关游戏菜单</td></tr>
+          <tr><th>空格 / Enter</th><td>继续对话（打字中则立即显示全文）</td></tr>
+          <tr><th>1 – 9</th><td>选择对应编号的选项</td></tr>
+          <tr><th>Ctrl / ⌘ + Enter</th><td>自动播放开关（遇到选项自动停）</td></tr>
+          <tr><th>Esc</th><td>关闭菜单 / 停止自动播放 / 退出故事</td></tr>
+          <tr><th>拖动方块</th><td>把能力或字块拖到舞台目标上</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- 关于 -->
+    <section class="modal" id="modalAbout" role="dialog" aria-modal="true" aria-labelledby="ttlAbout">
+      <header class="modal-head">
+        <h3 id="ttlAbout">关于</h3>
+        <button class="close" data-close="1" aria-label="关闭">✕</button>
+      </header>
+      <div class="modal-body">
+        <div class="about-seal" aria-hidden="true">仓</div>
+        <dl class="kv">
+          <div class="kv-row"><dt>作者</dt><dd>阿左</dd></div>
+          <div class="kv-row"><dt>感谢</dt><dd>豆包、GitHub</dd></div>
+          <div class="kv-row"><dt>引擎</dt><dd>原生 HTML / CSS / JavaScript</dd></div>
+          <div class="kv-row"><dt>版本</dt><dd>v0.1.0</dd></div>
+        </dl>
+        <p class="hint about-note">一个字，一块砖。愿你在笔画之间找到自己的路。</p>
+      </div>
+    </section>
+
+    <!-- 存档 -->
+    <section class="modal" id="modalSave" role="dialog" aria-modal="true" aria-labelledby="ttlSave">
+      <header class="modal-head">
+        <h3 id="ttlSave">存档</h3>
+        <button class="close" data-close="1" aria-label="关闭">✕</button>
+      </header>
+      <div class="modal-body">
+        <p class="save-status" id="saveStatus">尚未检测到存档</p>
+        <div class="save-actions">
+          <button class="save-btn" id="exportBtn"><b>↓</b><span>导出存档</span></button>
+          <button class="save-btn" id="importBtn"><b>↑</b><span>导入存档</span></button>
+        </div>
+        <p class="hint">存档保存在本机浏览器中，导出后可换成文件带到别处。</p>
+        <input type="file" id="importInput" accept="application/json,.json" hidden />
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script src="data/hanzi-data.js"></script>
+<script src="js/core.js"></script>
+<script src="js/story.js"></script>
+<script src="js/menu.js"></script>
+<script src="js/zi.js"></script>
+</body>
+</html>
