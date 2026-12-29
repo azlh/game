@@ -775,6 +775,74 @@
   [data-g="jj"] .gc.mx{background:rgba(43,110,168,.10)}
   [data-g="jj"] .gc.q{box-shadow:inset 0 0 0 2px rgba(212,158,64,.85), inset 0 0 14px rgba(212,158,64,.22)}
 
+  /* ===== 成三棋（三层方框 24 点）===== */
+  [data-g="morris"] .gc{border-radius:50%}
+  [data-g="morris"] .pc{width:78%; height:78%; border-radius:50%; font-size:0; display:grid; place-items:center}
+  [data-g="morris"] .pc.b{background:radial-gradient(circle at 32% 26%, #6b6054, #241d16 60%, #0c0906 100%);
+    box-shadow:0 2px 4px rgba(0,0,0,.45), inset 0 1px 2px rgba(255,255,255,.3)}
+  [data-g="morris"] .pc.w{background:radial-gradient(circle at 32% 26%, #ffffff, #f1ede2 56%, #b6afa0 100%);
+    box-shadow:0 2px 4px rgba(0,0,0,.32), inset 0 1px 2px rgba(255,255,255,.95)}
+  [data-g="morris"] .gc.mv::after{width:54%; height:54%; background:rgba(52,150,90,.14);
+    box-shadow:inset 0 0 0 2.4px rgba(52,150,90,.7), 0 0 6px rgba(52,150,90,.25)}
+  [data-g="morris"] .gc.pick{box-shadow:0 0 0 2px rgba(46,138,86,.5)}
+  [data-g="morris"] .gc.sel{box-shadow:0 0 0 3px #2e8a56}
+  [data-g="morris"] .gc.mill{box-shadow:0 0 0 3px #e0a93a, 0 0 12px rgba(224,169,58,.55)}
+  [data-g="morris"] .gc.canCap{box-shadow:0 0 0 3px #e0574a; animation:mrCap .9s ease-in-out infinite}
+  [data-g="morris"] .gc.canCap .pc{filter:brightness(1.1)}
+  @keyframes mrCap{0%,100%{box-shadow:0 0 0 2px rgba(224,87,74,.5)} 50%{box-shadow:0 0 0 5px rgba(224,87,74,.8)}}
+  /* ===== 六博棋（12 道博局 · 六箸 · 成枭牵鱼）===== */
+  .lbFrame{display:flex; flex-direction:column; gap:6px; align-items:center}
+  .lbBd{background:radial-gradient(120% 120% at 30% 14%, #e7d6ab, #cdb37a 60%, #b2925a 100%) !important;
+    box-shadow:inset 0 0 28px rgba(110,74,26,.3), inset 0 0 0 2px rgba(90,62,28,.34) !important}
+  .lbDice{display:flex; align-items:center; gap:5px; min-height:34px}
+  .lbDiceL{font-size:12px; color:#6f563a; letter-spacing:.4px; margin-right:2px}
+  .lbStick{width:9px; height:30px; border-radius:5px; transition:transform .18s;
+    background:linear-gradient(180deg, #efe6cd, #cbb995);
+    box-shadow:inset 0 0 0 1px rgba(90,62,28,.35), 0 1px 2px rgba(90,62,28,.28)}
+  .lbStick.w{background:linear-gradient(180deg, #fffdf3, #f0e3c2);
+    box-shadow:inset 0 0 0 1px rgba(90,62,28,.4), 0 1px 3px rgba(90,62,28,.3)}
+  .lbStick.b{background:linear-gradient(180deg, #5c4b35, #32271a);
+    box-shadow:inset 0 1px 1px rgba(255,255,255,.16), 0 1px 2px rgba(0,0,0,.35)}
+  .lbRoll{padding:7px 16px; border:0; border-radius:10px; cursor:pointer; font-size:14px; font-weight:700;
+    color:#fff8e8; background:linear-gradient(160deg, #c98a2e, #a4641a);
+    box-shadow:0 2px 0 #7a4a10, 0 4px 9px rgba(90,60,20,.28)}
+  .lbRoll:disabled{opacity:.42; cursor:default; box-shadow:none; background:#bda98b}
+  .lbTray{display:flex; align-items:center; gap:5px; padding:3px 8px; border-radius:10px;
+    background:rgba(255,248,232,.5); box-shadow:inset 0 0 0 1px rgba(120,80,30,.16)}
+  .lbTray.on{background:rgba(255,236,190,.86); box-shadow:inset 0 0 0 1.5px rgba(190,140,50,.5)}
+  .lbCampL{font-size:11.5px; color:#7a5f42; letter-spacing:.4px; white-space:nowrap}
+  .lbSlot{width:25px; height:25px; border-radius:50%; display:grid; place-items:center;
+    background:rgba(255,255,255,.3); box-shadow:inset 0 0 0 1px rgba(120,80,30,.28); cursor:pointer}
+  .lbSlot.has{background:none}
+  [data-g="liubo"] .gc{border:0; background:none}
+  [data-g="liubo"] .pc{width:80%; height:80%; border-radius:50%; font-size:0; display:grid;
+    place-items:center; position:relative}
+  [data-g="liubo"] .pc.b{background:radial-gradient(circle at 34% 26%, #6f6459, #241d16 62%, #0d0906 100%);
+    box-shadow:0 2px 5px rgba(0,0,0,.5), inset 0 1px 2px rgba(255,255,255,.28), inset 0 -2px 4px rgba(0,0,0,.55)}
+  [data-g="liubo"] .pc.w{background:radial-gradient(circle at 34% 26%, #fffef9, #f3e9ce 56%, #cdbd96 100%);
+    box-shadow:0 2px 5px rgba(60,40,20,.42), inset 0 0 0 1.8px rgba(122,92,52,.55),
+    inset 0 1px 2px rgba(255,255,255,.95), inset 0 -2px 4px rgba(140,110,70,.28)}
+  [data-g="liubo"] .pc.xiao{box-shadow:0 2px 6px rgba(0,0,0,.42), 0 0 0 3px #e0a93a, 0 0 13px rgba(224,169,58,.6)}
+  [data-g="liubo"] .pc.xiao::after{content:""; width:34%; height:34%; border-radius:50%;
+    background:radial-gradient(circle at 38% 32%, #ffeeb2, #d59a1c); box-shadow:0 1px 2px rgba(0,0,0,.35)}
+  [data-g="liubo"] .gc.lbSpk{background:radial-gradient(circle at 36% 30%, rgba(255,251,235,.92), rgba(212,188,140,.92));
+    box-shadow:0 1px 3px rgba(90,62,28,.32), inset 0 0 0 1px rgba(90,62,28,.3)}
+  [data-g="liubo"] .gc.lbFang{box-shadow:0 0 0 2px rgba(90,62,28,.5)}
+  [data-g="liubo"] .gc.sel{box-shadow:0 0 0 3px #2e8a56, 0 0 10px rgba(46,138,86,.4)}
+  [data-g="liubo"] .gc.mv::after{width:34%; height:34%; background:rgba(52,150,90,.42);
+    box-shadow:0 0 8px rgba(52,150,90,.45)}
+  .lbFish{border-radius:56% 44% 46% 54%; cursor:default; transition:opacity .3s, transform .2s;
+    background:radial-gradient(circle at 38% 32%, #cfeef5, #7fb9c8 66%, #4f8b9a);
+    box-shadow:0 1px 3px rgba(20,60,70,.38)}
+  .lbFish::after{content:""; position:absolute; right:-10px; top:50%; margin-top:-6px;
+    border:6px solid transparent; border-left:10px solid #6aa3b1}
+  .lbFish.eat{cursor:pointer; box-shadow:0 0 0 3px #e0a93a, 0 0 17px rgba(224,169,58,.9);
+    animation:lbFish 1.1s ease-in-out infinite}
+  .lbFish.eat:hover{transform:scale(1.08)}
+  .lbFish.gone{opacity:0; pointer-events:none; transform:scale(.6)}
+  @keyframes lbFish{0%,100%{filter:brightness(1)} 50%{filter:brightness(1.18)}}
+
+
   /* ===== 播棋（卡拉哈）===== */
   .manWrap{display:flex; flex-direction:column; align-items:center; margin:0 auto; width:max-content;
     padding:18px 20px}
@@ -953,7 +1021,7 @@
 <main class="wrap home" id="view-home">
   <section class="homeBox">
     <h1 class="homeTitle">桌 游 大 厅</h1>
-    <p class="homeSub">棋类 · 牌类 · 特色类 · 共 28 款，点卡片直接进入</p>
+    <p class="homeSub">棋类 · 牌类 · 特色类 · 共 30 款，点卡片直接进入</p>
     <div id="homeGrid"></div>
   </section>
 </main>
@@ -2913,6 +2981,8 @@ if (typeof document !== "undefined") (function () {
     othello: { t: "◐", bg: "linear-gradient(150deg,#e7fae6,#bfe9bd)", fg: "#17120e" },
     gomoku:  { t: "五", bg: "linear-gradient(150deg,#ffeaf0,#ffb9cb)", fg: "#b62b1e" },
     jj:      { t: "井", bg: "linear-gradient(150deg,#f0eaff,#c3b0ff)", fg: "#6b4f9e" },
+    morris:  { t: "三", bg: "linear-gradient(150deg,#eef1f7,#b9c4d6)", fg: "#3b4a63" },
+    liubo:   { t: "博", bg: "linear-gradient(150deg,#f2e3bd,#cbb07a)", fg: "#6b4a17" },
     ludo:    { t: "✈", bg: "linear-gradient(150deg,#e2f5ff,#7fd0f6)", fg: "#c5342a" },
     mancala: { t: "🌰", bg: "linear-gradient(150deg,#ffe9c9,#d9a55f)", fg: "#6b4320" },
     peg:     { t: "◉", bg: "linear-gradient(150deg,#fff0e0,#ffc59e)", fg: "#8a4a1f" },
@@ -2932,7 +3002,7 @@ if (typeof document !== "undefined") (function () {
 
   var CATS = [
     { key: "board", name: "棋 类", order: ["xiangqi", "chess", "cnchk", "draughts", "jungle", "shogi", "hive", "junqi",
-      "go", "othello", "gomoku", "jj", "ludo", "mancala", "peg", "backgammon", "baghchal"] },
+      "go", "othello", "gomoku", "jj", "morris", "liubo", "ludo", "mancala", "peg", "backgammon", "baghchal"] },
     { key: "card", name: "牌 类", order: ["ddz", "pdk", "w50k", "turtle", "mahjong", "uno", "tarot", "nimmt", "yezixi"] },
     { key: "special", name: "特色类", order: ["spherego", "sanguo"] }
   ];
@@ -2972,7 +3042,7 @@ if (typeof document !== "undefined") (function () {
     listEl.innerHTML = "";
     var h = E("div", "gitem" + (viewId === "home" ? " on" : ""));
     h.appendChild(E("b", null, "桌游大厅"));
-    h.appendChild(E("span", null, "全部 28 款棋牌桌游"));
+    h.appendChild(E("span", null, "全部 30 款棋牌桌游"));
     h.onclick = function () { menu.classList.remove("show"); show("home"); };
     listEl.appendChild(h);
     CATS.forEach(function (cat) {
@@ -11206,6 +11276,878 @@ if (typeof document !== "undefined") (function () {
   });
 
   /* ============================================================
+   *  24. 成三棋（三层方框 24 点 · 布子 / 走子 / 飞子 · 成三提子）
+   * ============================================================ */
+  BG.reg({
+    id: "morris", name: "成三棋", desc: "24 点 · 各 9 子 · 成三吃子",
+    help: "<p>棋盘是三层同心方框，共 <b>24 个落点</b>，双方各 <b>9 子</b>，黑先行。三个阶段：<b>布子</b>（轮流在空点放子，各放满 9 子）、<b>走子</b>（沿连线走一格到相邻空点）、<b>飞子</b>（盘上只剩 3 子时可飞到任意空点，右侧可关）。</p>" +
+      "<p>己方三子在同一条线上连成一排即<b>成三</b>，立刻提掉对方一子；<b>已在三中的对方子不能提</b>，只有对方所有子都在三里才可任提。拆开再合上的「双三」，每一手都能提子。</p>" +
+      "<p>把对方吃到只剩 2 子、或让对方无子可走即胜；双方各 50 手无成三判和。</p>",
+    build: function () {
+      var SIZE = 56, PAD = 42;
+      /* 24 个落点在 7×7 网格上的坐标：0–7 外圈、8–15 中圈、16–23 内圈 */
+      var PT = [[0, 0], [3, 0], [6, 0], [6, 3], [6, 6], [3, 6], [0, 6], [0, 3],
+                [1, 1], [3, 1], [5, 1], [5, 3], [5, 5], [3, 5], [1, 5], [1, 3],
+                [2, 2], [3, 2], [4, 2], [4, 3], [4, 4], [3, 4], [2, 4], [2, 3]];
+      var i, j, NB = [], MILLS = [], AT = [];
+      for (i = 0; i < 24; i++) { NB[i] = []; AT[i] = []; }
+      function lk(a, b) { NB[a].push(b); NB[b].push(a); }
+      /* 每圈首尾相接 */
+      [0, 8, 16].forEach(function (r) {
+        for (var k = 0; k < 8; k++) lk(r + k, r + (k + 1) % 8);
+      });
+      /* 四条横贯线：外圈边中点 → 中圈边中点 → 内圈边中点 */
+      [[1, 9], [9, 17], [3, 11], [11, 19], [5, 13], [13, 21], [7, 15], [15, 23]].forEach(function (p) { lk(p[0], p[1]); });
+      /* 16 条成三线：每圈 4 条边 + 4 条横贯线 */
+      [0, 8, 16].forEach(function (r) {
+        MILLS.push([r, r + 1, r + 2], [r + 2, r + 3, r + 4], [r + 4, r + 5, r + 6], [r + 6, r + 7, r]);
+      });
+      MILLS.push([1, 9, 17], [3, 11, 19], [5, 13, 21], [7, 15, 23]);
+      MILLS.forEach(function (m) { m.forEach(function (p) { AT[p].push(m); }); });
+
+      /* 棋盘：三层方框 + 四条横贯线由 SVG 画，.gc 只做点击与棋子承托 */
+      var NS = "http://www.w3.org/2000/svg", W = PAD * 2 + 6 * SIZE;
+      var f = E("div", "gbf"), g = E("div", "gbs gp-surface");
+      g.dataset.g = BG.gid || "";
+      g.style.width = W + "px"; g.style.height = W + "px";
+      var svg = document.createElementNS(NS, "svg");
+      svg.setAttribute("width", W); svg.setAttribute("height", W);
+      svg.setAttribute("viewBox", "0 0 " + W + " " + W);
+      svg.style.cssText = "position:absolute;left:0;top:0;pointer-events:none";
+      var LINE = "rgba(96,64,26,.85)";
+      function px(v) { return PAD + v * SIZE; }
+      g.appendChild(svg);
+      [0, 1, 2].forEach(function (o) {
+        svg.appendChild(SvgEl("rect", { x: px(o), y: px(o), width: (6 - 2 * o) * SIZE,
+          height: (6 - 2 * o) * SIZE, rx: 3, fill: "none",
+          stroke: LINE, "stroke-width": o === 0 ? 2.2 : 1.6 }));
+      });
+      [[3, 0, 3, 1], [3, 1, 3, 2], [6, 3, 5, 3], [5, 3, 4, 3],
+       [3, 6, 3, 5], [3, 5, 3, 4], [0, 3, 1, 3], [1, 3, 2, 3]].forEach(function (p) {
+        svg.appendChild(SvgEl("line", { x1: px(p[0]), y1: px(p[1]), x2: px(p[2]), y2: px(p[3]),
+          stroke: LINE, "stroke-width": 1.6 }));
+      });
+      var cel = [];
+      PT.forEach(function (p, idx) {
+        svg.appendChild(SvgEl("circle", { cx: px(p[0]), cy: px(p[1]), r: 4.6, fill: "rgba(80,52,20,.8)" }));
+        var d = E("div", "gc");
+        d.style.cssText = "position:absolute;width:" + SIZE + "px;height:" + SIZE + "px;" +
+          "left:" + (px(p[0]) - SIZE / 2) + "px;top:" + (px(p[1]) - SIZE / 2) + "px;" +
+          "font-size:" + Math.round(SIZE * 0.66) + "px";
+        d.dataset.x = p[0]; d.dataset.y = p[1]; d.dataset.i = idx;
+        g.appendChild(d); cel[idx] = d;
+      });
+      /* 上一手轨迹层：走子画连线、落点画圈（与跳棋、飞行棋一致，便于看清上家动作） */
+      var lastG = document.createElementNS(NS, "g");
+      svg.appendChild(lastG);
+      f.appendChild(g);
+      host.appendChild(f);
+
+      var B = [], turn = "b", up = { b: 9, w: 9 }, over = false;
+      var sel = null, pend = null, last = null, mvN = 0, quiet = 0;
+      var free = false, fly = BG.pref("fly", true) !== false;
+      var aiS = { b: false, w: false }, hist, GT;
+
+      function opp(s) { return s === "b" ? "w" : "b"; }
+      function nm(s) { return s === "b" ? "黑方" : "白方"; }
+      function total(s) { var n = up[s]; for (var k = 0; k < 24; k++) if (B[k] === s) n++; return n; }
+      function cntOf(b, s) { var n = 0; for (var k = 0; k < 24; k++) if (b[k] === s) n++; return n; }
+      /* 该点所在的某条三线上是否三子同色 */
+      function millAt(b, p, s) {
+        for (var k = 0; k < AT[p].length; k++) {
+          var m = AT[p][k];
+          if (b[m[0]] === s && b[m[1]] === s && b[m[2]] === s) return m;
+        }
+        return null;
+      }
+      /* 可提的对方子：三里的子受保护；若对方所有子都在三里，则可任提一子 */
+      function caps(b, o) {
+        var out = [], blocked = false;
+        for (var k = 0; k < 24; k++) if (b[k] === o) {
+          if (millAt(b, k, o)) blocked = true; else out.push(k);
+        }
+        if (!out.length && blocked) for (var q = 0; q < 24; q++) if (b[q] === o) out.push(q);
+        return out;
+      }
+      function flyOK(b, s, upS) { return fly && upS === 0 && cntOf(b, s) === 3; }
+      function destOf(b, p, s, upS) {
+        var out = [], any = flyOK(b, s, upS);
+        for (var k = 0; k < 24; k++) if (!b[k] && (any || NB[p].indexOf(k) >= 0)) out.push(k);
+        return out;
+      }
+      /* 着法：f = -1 表示布子；成三时每个可提子各生成一条着法（吃子与走子算一手） */
+      function pushMv(b, fr, to, s, o, out) {
+        var nb = b.slice(0), v = 6;
+        nb[to] = s; if (fr >= 0) nb[fr] = null;
+        var m = millAt(nb, to, s);
+        if (m) {
+          var cs = caps(nb, o);
+          if (cs.length) {
+            for (var k = 0; k < cs.length; k++) out.push({ f: fr, t: to, c: cs[k], v: 120 });
+            return;
+          }
+          v = 70;
+        }
+        out.push({ f: fr, t: to, c: -1, v: v });
+      }
+      function movesOf(b, s, upS) {
+        var out = [], o = opp(s), k;
+        if (upS > 0) {
+          for (k = 0; k < 24; k++) if (!b[k]) pushMv(b, -1, k, s, o, out);
+          return out;
+        }
+        for (k = 0; k < 24; k++) if (b[k] === s) {
+          var ds = destOf(b, k, s, upS);
+          for (var q = 0; q < ds.length; q++) pushMv(b, k, ds[q], s, o, out);
+        }
+        return out;
+      }
+      function millCnt(b, s) {
+        var n = 0;
+        for (var k = 0; k < MILLS.length; k++) {
+          var m = MILLS[k];
+          if (b[m[0]] === s && b[m[1]] === s && b[m[2]] === s) n++;
+        }
+        return n;
+      }
+      function loose2(b, s) {
+        var n = 0;
+        for (var k = 0; k < MILLS.length; k++) {
+          var m = MILLS[k], c = 0, e = 0;
+          for (var q = 0; q < 3; q++) { if (b[m[q]] === s) c++; else if (!b[m[q]]) e++; }
+          if (c === 2 && e === 1) n++;
+        }
+        return n;
+      }
+      function mobOf(b, s, upS) {
+        if (upS > 0) { var n = 0; for (var k = 0; k < 24; k++) if (!b[k]) n++; return n; }
+        var t = 0;
+        for (var p = 0; p < 24; p++) if (b[p] === s) t += destOf(b, p, s, upS).length;
+        return t;
+      }
+      function evalSt(st, sd) {
+        var o = opp(sd), ms = st.up[sd] + cntOf(st.b, sd), mo = st.up[o] + cntOf(st.b, o);
+        if (ms < 3) return -900000;
+        if (mo < 3) return 900000;
+        return 100 * (ms - mo) + 46 * (millCnt(st.b, sd) - millCnt(st.b, o)) +
+          9 * (mobOf(st.b, sd, st.up[sd]) - mobOf(st.b, o, st.up[o])) +
+          8 * (loose2(st.b, sd) - loose2(st.b, o));
+      }
+      var API = {
+        moves: function (st, s) { var sd = s ? "w" : "b"; return movesOf(st.b, sd, st.up[sd]); },
+        apply: function (st, m) {
+          var sd = st.turn, u = { f: m.f, prev: m.f >= 0 ? st.b[m.f] : null, capAt: -1, capPc: null };
+          if (m.f < 0) st.up[sd]--;
+          st.b[m.t] = sd; if (m.f >= 0) st.b[m.f] = null;
+          if (m.c >= 0) { u.capAt = m.c; u.capPc = st.b[m.c]; st.b[m.c] = null; }
+          st.turn = opp(sd);
+          return u;
+        },
+        undo: function (st, m, u) {
+          var sd = st.turn === "b" ? "w" : "b";
+          st.b[m.t] = null;
+          if (u.f >= 0) st.b[u.f] = u.prev;
+          if (u.capAt >= 0) st.b[u.capAt] = u.capPc;
+          if (m.f < 0) st.up[sd]++;
+          st.turn = sd;
+        },
+        eval: function (st, s) { return evalSt(st, s ? "w" : "b"); },
+        order: function (m) { return m.v; },
+        terminal: function (st) {
+          return st.up.b + cntOf(st.b, "b") < 3 || st.up.w + cntOf(st.b, "w") < 3;
+        }
+      };
+
+      hist = BG.hist(
+        function () {
+          return { b: B.slice(0), t: turn, u: { b: up.b, w: up.w }, o: over, s: sel,
+            p: pend && { by: pend.by, cs: pend.cs.slice(0), mt: pend.mt },
+            l: last && { f: last.f, t: last.t }, n: mvN, q: quiet, ln: BG.logCount() };
+        },
+        function (s) {
+          B = s.b; turn = s.t; up = { b: s.u.b, w: s.u.w }; over = s.o; sel = s.s;
+          pend = s.p; last = s.l; mvN = s.n; quiet = s.q;
+          BG.logTrim(s.ln); render(); maybeAI();
+        }
+      );
+
+      function drawLast() {
+        while (lastG.firstChild) lastG.removeChild(lastG.firstChild);
+        if (!last) return;
+        var col = "rgba(46,138,86,.9)", a = PT[last.f >= 0 ? last.f : last.t], z = PT[last.t];
+        if (last.f >= 0) {
+          lastG.appendChild(SvgEl("line", { x1: px(a[0]), y1: px(a[1]), x2: px(z[0]), y2: px(z[1]),
+            stroke: col, "stroke-width": 4, "stroke-linecap": "round", opacity: .8 }));
+          lastG.appendChild(SvgEl("circle", { cx: px(a[0]), cy: px(a[1]), r: 6, fill: "rgba(46,138,86,.3)" }));
+        }
+        lastG.appendChild(SvgEl("circle", { cx: px(z[0]), cy: px(z[1]), r: 8, fill: "none",
+          stroke: col, "stroke-width": 2.4 }));
+      }
+      function info() {
+        if (over) return;
+        if (pend) { BG.info("<b>成三！</b>" + nm(turn) + " 请点对方一子提掉（三中的子受保护）"); return; }
+        var ph = up[turn] > 0 ? "布子" : (flyOK(B, turn, up[turn]) ? "飞子" : "走子");
+        BG.info("轮到 <b>" + nm(turn) + "</b> · " + ph + "阶段 · 盘上 黑 " + cntOf(B, "b") +
+          "／白 " + cntOf(B, "w") + " · 待布 黑 " + up.b + "／白 " + up.w);
+      }
+      function render() {
+        var k;
+        for (k = 0; k < 24; k++) {
+          var c = cel[k];
+          c.className = "gc";
+          c.innerHTML = "";
+          if (B[k]) BG.put(c, "", B[k]);
+        }
+        if (pend) {
+          pend.cs.forEach(function (p) { cel[p].className += " canCap"; });
+          pend.mt.forEach(function (p) { cel[p].className += " mill"; });
+        }
+        if (sel != null) cel[sel].className += " sel";
+        if (!over && !pend && !free) {
+          if (up[turn] > 0) {
+            for (k = 0; k < 24; k++) if (!B[k]) cel[k].className += " mv";
+          } else if (sel != null) {
+            destOf(B, sel, turn, up[turn]).forEach(function (p) { cel[p].className += " mv"; });
+          } else {
+            for (k = 0; k < 24; k++) if (B[k] === turn && destOf(B, k, turn, up[turn]).length) cel[k].className += " pick";
+          }
+        }
+        drawLast();
+        info();
+      }
+      function checkEnd() {
+        var o = opp(turn);
+        if (total(turn) < 3) {
+          over = true;
+          BG.info("<b>" + nm(o) + "胜</b> · 对方只剩 " + total(turn) + " 子");
+          BG.log("终局 " + nm(o) + "胜（对方只剩 " + total(turn) + " 子）");
+          return;
+        }
+        if (up[turn] === 0 && !movesOf(B, turn, 0).length) {
+          over = true;
+          BG.info("<b>" + nm(o) + "胜</b> · 对方无子可走");
+          BG.log("终局 " + nm(o) + "胜（对方无子可走）");
+          return;
+        }
+        if (quiet >= 100) {
+          over = true;
+          BG.info("<b>和棋</b> · 双方各 50 手无成三");
+          BG.log("终局 和棋（双方各 50 手无成三）");
+        }
+      }
+      function finish(extra) {
+        var m = last ? millAt(B, last.t, turn) : null;
+        quiet = m ? 0 : quiet + 1;
+        mvN++;
+        BG.log(nm(turn) + (last.f >= 0 ? " (" + PT[last.f] + "→" + PT[last.t] + ")" : " 布子 (" + PT[last.t] + ")") +
+          (m ? " 成三" : "") + (extra || ""));
+        turn = opp(turn);
+        checkEnd();
+        render(); BG.touch();
+        if (!over && aiS[turn]) maybeAI();
+      }
+      /* 走一手（布子 fr = -1）；成三而未指定提子时转入待提子状态 */
+      function commit(fr, to, cap) {
+        hist.push();
+        if (fr < 0) up[turn]--;
+        B[to] = turn; if (fr >= 0) B[fr] = null;
+        last = { f: fr, t: to }; sel = null;
+        var m = millAt(B, to, turn), o = opp(turn), cs = m ? caps(B, o) : [];
+        if (m && cs.length && cap < 0) {
+          pend = { by: turn, cs: cs, mt: m };
+          BG.log(nm(turn) + (fr >= 0 ? " (" + PT[fr] + "→" + PT[to] + ")" : " 布子 (" + PT[to] + ")") + " 成三，待提子");
+          render(); BG.touch();
+          return;
+        }
+        var extra = "";
+        if (m && cap >= 0 && B[cap] === o) { B[cap] = null; extra = " 提(" + PT[cap] + ")"; }
+        finish(extra);
+      }
+      function doCap(i) {
+        if (!pend || pend.cs.indexOf(i) < 0) return;
+        B[i] = null; pend = null;
+        finish(" 提(" + PT[i] + ")");
+      }
+      /* 陪玩：α-β 搜索（成三提子与走子合为一手，时限 340ms） */
+      function maybeAI() {
+        if (over || free || pend || !aiS[turn] || !GT.ready()) return;
+        BG.delay(aiMove, 380);
+      }
+      function aiMove() {
+        if (over || free || pend || !aiS[turn] || !GT.ready()) return;
+        var st = { b: B.slice(0), turn: turn, up: { b: up.b, w: up.w } };
+        var r = BG.negamax(API, st, turn === "b" ? 0 : 1, 4, 340);
+        if (r && r.move) { commit(r.move.f, r.move.t, r.move.c); return; }
+        checkEnd(); render();
+      }
+      g.addEventListener("click", function (ev) {
+        var t = ev.target.closest ? ev.target.closest(".gc") : null;
+        if (!t) return;
+        var i = +t.dataset.i;
+        if (free) {
+          if (B[i]) { sel = (sel === i ? null : i); render(); return; }
+          if (sel != null) {
+            hist.push();
+            B[i] = B[sel]; B[sel] = null; last = { f: sel, t: i }; sel = null;
+            BG.log("自由摆放 (" + PT[last.f] + ")→(" + PT[i] + ")");
+            render(); BG.touch();
+          }
+          return;
+        }
+        if (over) return;
+        if (pend) { if (!aiS[turn]) doCap(i); return; }
+        if (aiS[turn] || !GT.ready()) return;
+        if (up[turn] > 0) { if (!B[i]) commit(-1, i, -1); return; }
+        if (B[i] === turn) { sel = (sel === i ? null : i); render(); return; }
+        if (B[i] || sel == null) { sel = null; render(); return; }
+        if (destOf(B, sel, turn, up[turn]).indexOf(i) < 0) return;
+        commit(sel, i, -1);
+      });
+
+      GT = BG.gate(function () { return aiS.b || aiS.w; }, function () { maybeAI(); });
+      BG.aiCtl({ b: "黑方", w: "白方" }, aiS, maybeAI);
+      BG.undoBtn(hist, function (n) { if (!n) BG.log("已到开局，无可悔之棋"); render(); maybeAI(); },
+        function () { return !over && aiS[turn]; });
+      BG.freeOpt(function () { return free; }, function (v) { free = v; sel = null; },
+        function () { render(); if (!free) maybeAI(); });
+      var flyBtn = BG.opt("飞子：" + (fly ? "开" : "关"), function () {
+        fly = !fly; BG.savePref("fly", fly);
+        flyBtn.textContent = "飞子：" + (fly ? "开" : "关");
+        flyBtn.classList.toggle("on", fly);
+        sel = null; render(); maybeAI();
+      });
+      flyBtn.classList.toggle("on", fly);
+      cur.dump = function () {
+        return { n: mvN, b: B.slice(0), t: turn, u: { b: up.b, w: up.w }, o: over, q: quiet,
+          l: last && { f: last.f, t: last.t } };
+      };
+      cur.load = function (d) {
+        B = d.b.slice(0); turn = d.t; up = { b: d.u.b, w: d.u.w }; over = !!d.o;
+        quiet = d.q || 0; last = d.l || null; mvN = d.n || 0;
+        sel = null; pend = null; hist.clear();
+        BG.resetLog(); BG.log("已恢复上局");
+        render(); BG.touch(); maybeAI();
+      };
+      function reset() {
+        for (var k = 0; k < 24; k++) B[k] = null;
+        turn = "b"; up = { b: 9, w: 9 }; over = false;
+        sel = null; pend = null; last = null; mvN = 0; quiet = 0;
+        hist.clear();
+        render(); BG.touch(); maybeAI();
+      }
+      reset();
+    }
+  });
+
+      /* ============================================================
+   *  25. 六博棋（12 道博局 · 六箸掷采 · 成枭牵鱼）
+   *  博法久佚，本局按《西京杂记》许博昌口诀与汉镜博局纹复原
+   * ============================================================ */
+  BG.reg({
+    id: "liubo", name: "六博棋", desc: "12 道博局 · 六箸掷采 · 成枭牵鱼",
+    help: "<p>六博是先秦两汉最盛的博戏，博法久已失传。本局按《西京杂记》许博昌口诀（<b>方畔揭道张…张究屈玄高</b>）与汉镜<b>博局纹</b>复原成一道可玩版。</p>" +
+      "<p><b>博局</b>：外圈 <b>12 道</b>——四侧各一「张」，四角各「玄」「高」；中央为 <b>水</b>，水中两尾<b>鱼</b>；四侧各有一条 <b>道—揭—畔</b> 辐条通向中央的 <b>方</b>。</p>" +
+      "<p><b>掷箸</b>：每回合掷六根竹箸，掷出的<b>白面数就是步数</b>（0 为「空过」）。<b>出营</b>花 1 步，把营中一子放到本方「张」（黑走北张、白走南张）。</p>" +
+      "<p><b>行棋</b>：散只沿外圈顺时针走；落到对方子上即把对方子打回其本营，每吃一子得 <b>1 筹</b>。<b>散走到对方「张」即竖为枭</b>；枭可顺、逆时针走，也能从「张」沿辐条进「方」。</p>" +
+      "<p><b>牵鱼</b>：枭在「方」时可牵水中一鱼，第一条 <b>2 筹</b>、第二条 <b>3 筹</b>。<b>先满 6 筹者胜</b>（两鱼尽牵正是 5 筹，还差一手吃子，与《古博经》「牵鱼二筹、翻鱼三筹、六筹大胜」之数相合）。</p>",
+    build: function () {
+      var W = 520, C = 260, NS = "http://www.w3.org/2000/svg";
+      /* 12 道（顺时针，起点为北「张」）：四侧张 + 四角玄／高 */
+      var RING = [[260, 56], [400, 56], [464, 120], [464, 260], [464, 400], [400, 464],
+                  [260, 464], [120, 464], [56, 400], [56, 260], [56, 120], [120, 56]];
+      /* 四条辐条：张 → 道 → 揭 → 畔（下标 12–23），中央方 = 24 */
+      var SPK = [[[260, 116], [260, 170], [260, 212]],
+                 [[404, 260], [350, 260], [308, 260]],
+                 [[260, 404], [260, 350], [260, 308]],
+                 [[116, 260], [170, 260], [212, 260]]];
+      var GATE = [0, 3, 6, 9];        /* 四侧「张」 */
+      var MYG = [0, 6];               /* 本方营门：黑 = 北张，白 = 南张 */
+      var ENEMY = [6, 0];             /* 对方「张」：散走到即成枭 */
+      var NAME = ["北张", "东北玄", "东北高", "东张", "东南玄", "东南高",
+                  "南张", "西南玄", "西南高", "西张", "西北玄", "西北高"];
+      var SPN = ["北", "东", "南", "西"], SPT = ["道", "揭", "畔"];
+      var POS = RING.slice(0), i, n, q;
+      for (n = 0; n < 4; n++) for (i = 0; i < 3; i++) POS.push(SPK[n][i]);
+      POS.push([C, C]);
+      function CN(x) {
+        if (x < 12) return NAME[x];
+        if (x === 24) return "方";
+        var s = Math.floor((x - 12) / 3), t = (x - 12) % 3;
+        return SPN[s] + SPT[t];
+      }
+      /* 邻接：外圈首尾相接；四条辐条各自成链；四「畔」通「方」 */
+      var NB = [];
+      for (i = 0; i < 25; i++) NB[i] = [];
+      function lk2(a, b) { NB[a].push(b); NB[b].push(a); }
+      for (i = 0; i < 12; i++) lk2(i, (i + 1) % 12);
+      GATE.forEach(function (g, m) { lk2(g, 12 + 3 * m); });
+      for (n = 0; n < 4; n++) { lk2(12 + 3 * n, 13 + 3 * n); lk2(13 + 3 * n, 14 + 3 * n); }
+      [14, 17, 20, 23].forEach(function (p) { lk2(p, 24); });
+
+      /* ---------- 画面 ---------- */
+      var f = E("div", "gbf lbFrame");
+      f.dataset.g = BG.gid || "";
+      var bar = E("div", "lbDice");
+      var trayB = E("div", "lbTray"), bd = E("div", "gbs gp-surface lbBd"), trayW = E("div", "lbTray");
+      bd.dataset.g = BG.gid || "";
+      bd.style.width = W + "px"; bd.style.height = W + "px";
+      var svg = document.createElementNS(NS, "svg");
+      svg.setAttribute("width", W); svg.setAttribute("height", W);
+      svg.setAttribute("viewBox", "0 0 " + W + " " + W);
+      svg.style.cssText = "position:absolute;left:0;top:0;pointer-events:none";
+      var INK = "rgba(58,42,24,.88)";
+      function sv(tag, at) { return SvgEl(tag, at); }
+      /* 博局：外框 + 内框（汉镜博局纹的两道边） */
+      svg.appendChild(sv("rect", { x: 14, y: 14, width: 492, height: 492, rx: 4, fill: "none", stroke: INK, "stroke-width": 2.6 }));
+      svg.appendChild(sv("rect", { x: 26, y: 26, width: 468, height: 468, rx: 2, fill: "none", stroke: "rgba(58,42,24,.36)", "stroke-width": 1.2 }));
+      /* 外圈棋道：角上自然折出「V」形 */
+      svg.appendChild(sv("polyline", {
+        points: RING.map(function (p) { return p[0] + "," + p[1]; }).join(" ") + " 260,56",
+        fill: "none", stroke: INK, "stroke-width": 2.6, "stroke-linejoin": "round"
+      }));
+      /* 12 道圆盘（棋子的落脚点，画在线上） */
+      RING.forEach(function (p) {
+        svg.appendChild(sv("circle", { cx: p[0], cy: p[1], r: 22, fill: "rgba(238,224,193,.72)",
+          stroke: "rgba(90,62,28,.5)", "stroke-width": 1.6 }));
+      });
+      /* 顺时针箭头：提示外圈行棋方向 */
+      [[330, 56, 0], [464, 190, 90], [330, 464, 180], [56, 190, 270]].forEach(function (q4) {
+        svg.appendChild(sv("polygon", {
+          points: "0,-7 12,0 0,7", fill: "rgba(58,42,24,.55)",
+          transform: "translate(" + q4[0] + "," + q4[1] + ") rotate(" + q4[2] + ")"
+        }));
+      });
+      /* 四条辐条（T 形曲道的竖笔） */
+      [0, 1, 2, 3].forEach(function (m) {
+        var g = RING[GATE[m]], pts = [g[0] + "," + g[1]];
+        for (var t = 0; t < 3; t++) pts.push(SPK[m][t][0] + "," + SPK[m][t][1]);
+        pts.push(C + "," + C);
+        svg.appendChild(sv("polyline", { points: pts.join(" "), fill: "none",
+          stroke: "rgba(58,42,24,.5)", "stroke-width": 1.8 }));
+      });
+      /* 中央「水」与「方」 */
+      svg.appendChild(sv("circle", { cx: C, cy: C, r: 86, fill: "rgba(104,158,176,.15)",
+        stroke: "rgba(70,110,130,.5)", "stroke-width": 1.6 }));
+      svg.appendChild(sv("rect", { x: C - 26, y: C - 26, width: 52, height: 52, rx: 3,
+        fill: "rgba(252,246,228,.66)", stroke: INK, "stroke-width": 1.8 }));
+      /* 太极 */
+      svg.appendChild(sv("circle", { cx: C, cy: C - 9, r: 14, fill: "#3d2c17" }));
+      svg.appendChild(sv("path", { d: "M " + C + " " + (C - 23) + " A 14 14 0 0 1 " + C + " " + (C + 5) +
+        " A 7 7 0 0 0 " + C + " " + (C - 9) + " A 7 7 0 0 1 " + C + " " + (C - 23) + " Z", fill: "#f7f0dc" }));
+      svg.appendChild(sv("circle", { cx: C, cy: C - 16, r: 2.8, fill: "#f7f0dc" }));
+      svg.appendChild(sv("circle", { cx: C, cy: C - 2, r: 2.8, fill: "#3d2c17" }));
+      var ft = sv("text", { x: C, y: C + 18, "text-anchor": "middle", "dominant-baseline": "middle",
+        fill: "rgba(58,42,24,.86)", "font-size": 17, "font-weight": "700",
+        "font-family": "Cambria,'Songti SC','Noto Serif SC',serif" });
+      ft.textContent = "博";
+      svg.appendChild(ft);
+      /* 位置名（口诀：方 畔 揭 道 张 究 玄 高） */
+      function lab(x, y, s, size, op) {
+        var t = sv("text", { x: x, y: y, "text-anchor": "middle", "dominant-baseline": "middle",
+          fill: "rgba(64,44,22," + (op || .82) + ")", "font-size": size || 15,
+          "font-family": "Cambria,'Songti SC','Noto Serif SC',serif", "font-weight": "600" });
+        t.textContent = s; svg.appendChild(t);
+      }
+      lab(260, 24, "张", 16); lab(496, 260, "张", 16); lab(260, 498, "张", 16); lab(24, 260, "张", 16);
+      [[398, 90], [398, 430], [122, 430], [122, 90]].forEach(function (p) { lab(p[0], p[1], "玄", 12, .58); });
+      [[440, 108], [440, 412], [80, 412], [80, 108]].forEach(function (p) { lab(p[0], p[1], "高", 12, .58); });
+      lab(292, 116, "道", 12, .58); lab(292, 170, "揭", 12, .58); lab(292, 212, "畔", 12, .58);
+      lab(404, 232, "道", 12, .58); lab(350, 232, "揭", 12, .58); lab(308, 232, "畔", 12, .58);
+      lab(228, 404, "道", 12, .58); lab(228, 350, "揭", 12, .58); lab(228, 308, "畔", 12, .58);
+      lab(116, 292, "道", 12, .58); lab(170, 292, "揭", 12, .58); lab(212, 292, "畔", 12, .58);
+      lab(302, 308, "水", 13, .5);
+      var lastG = document.createElementNS(NS, "g");
+      svg.appendChild(lastG);
+      bd.appendChild(svg);
+
+      /* 25 个棋位：外圈 12 道大格，辐条中格，中央方大格 */
+      var cel = [];
+      POS.forEach(function (p, idx) {
+        var sz = idx < 12 ? 46 : (idx === 24 ? 52 : 32);
+        var d = E("div", "gc" + (idx > 11 && idx < 24 ? " lbSpk" : "") + (idx === 24 ? " lbFang" : ""));
+        d.style.cssText = "position:absolute;width:" + sz + "px;height:" + sz + "px;" +
+          "left:" + (p[0] - sz / 2) + "px;top:" + (p[1] - sz / 2) + "px;" +
+          "font-size:" + Math.round(sz * 0.6) + "px";
+        d.dataset.x = p[0]; d.dataset.y = p[1]; d.dataset.i = idx;
+        bd.appendChild(d); cel[idx] = d;
+      });
+      /* 水中两尾鱼（可点） */
+      var fishes = [];
+      [[-46, 56, -16], [46, -56, 164]].forEach(function (q3, m) {
+        var fp = E("div", "lbFish");
+        fp.style.cssText = "position:absolute;width:44px;height:24px;left:" + (C + q3[0] - 22) + "px;top:" +
+          (C + q3[1] - 12) + "px;transform:rotate(" + q3[2] + "deg)";
+        fp.dataset.f = m;
+        bd.appendChild(fp); fishes[m] = fp;
+      });
+      f.appendChild(trayB); f.appendChild(bar); f.appendChild(bd); f.appendChild(trayW);
+      host.appendChild(f);
+
+      /* ---------- 局面 ---------- */
+      var B = [], X = [], camp = [6, 6], score = [0, 0], fishLeft = 2;
+      var turn = 0, roll = null, left = 0, sel = null;
+      var over = false, winner = -1, mvN = 0, last = null, free = false;
+      var hist, GT, aiS = { 0: false, 1: true };
+
+      function nm(s) { return s === 0 ? "黑方" : "白方"; }
+      /* 同时接受 0/1 与 "b"/"w"：盘面存的是色名，轮到谁用的是 0/1 */
+      function cl(s) { return (s === 0 || s === "b") ? "b" : "w"; }
+      function isXiao(i) { return !!X[i]; }
+      function canFish() { return fishLeft > 0 && !over && B[24] === cl(turn) && isXiao(24); }
+      /* 一步能到的邻格：散只顺时针；枭可顺逆，并能从「张」入辐条 */
+      function nextOf(from, xiao) {
+        if (from === 24) return xiao ? [14, 17, 20, 23] : [];
+        if (from < 12) {
+          var o = [(from + 1) % 12];
+          if (xiao) {
+            o.push((from + 11) % 12);
+            if (GATE.indexOf(from) >= 0) o.push(12 + 3 * GATE.indexOf(from));
+          }
+          return o;
+        }
+        return NB[from].slice(0);
+      }
+      /* steps 步内能落的位置 */
+      function reach(from, steps, xiao) {
+        var seen = {}, lvl = [from], d, t, nx;
+        for (d = 0; d < steps; d++) {
+          var q2 = [];
+          for (t = 0; t < lvl.length; t++) {
+            nx = nextOf(lvl[t], xiao);
+            for (var m = 0; m < nx.length; m++) q2.push(nx[m]);
+          }
+          lvl = q2;
+          if (!lvl.length) break;
+        }
+        lvl.forEach(function (c) { if (c !== from) seen[c] = 1; });
+        return Object.keys(seen).map(Number);
+      }
+      /* 轨迹：BFS 记录前驱 */
+      function pathTo(from, steps, xiao, to) {
+        var prev = {}, lvl = [from], d, t, nx;
+        prev[from] = -1;
+        for (d = 0; d < steps; d++) {
+          var q2 = [];
+          for (t = 0; t < lvl.length; t++) {
+            nx = nextOf(lvl[t], xiao);
+            for (var m = 0; m < nx.length; m++) {
+              if (prev[nx[m]] == null) { prev[nx[m]] = lvl[t]; q2.push(nx[m]); }
+            }
+          }
+          lvl = q2;
+          if (!lvl.length) break;
+        }
+        var p = [to], c = to, k = 0;
+        while (prev[c] != null && prev[c] >= 0 && k++ < 40) { c = prev[c]; p.unshift(c); }
+        return p;
+      }
+      /* 1..maxS 步内能落的位置（含最少步数） */
+      function legalDest(from, maxS, xiao) {
+        var s = cl(turn), seen = {}, out = [], k;
+        for (k = 1; k <= maxS; k++) {
+          reach(from, k, xiao).forEach(function (c) { if (seen[c] == null) seen[c] = k; });
+        }
+        Object.keys(seen).forEach(function (c) {
+          c = +c;
+          if (B[c] != null && B[c] === s) return;
+          out.push(c);
+        });
+        return out;
+      }
+      function stepsTo(from, maxS, xiao, to) {
+        for (var k = 1; k <= maxS; k++) if (reach(from, k, xiao).indexOf(to) >= 0) return k;
+        return 0;
+      }
+      function hasAction() {
+        if (canFish() || left < 1) return canFish();
+        if (camp[turn] > 0 && B[MYG[turn]] == null) return true;
+        for (var m = 0; m < 25; m++) {
+          if (B[m] === cl(turn) && legalDest(m, left, isXiao(m)).length) return true;
+        }
+        return false;
+      }
+      /* ---------- 渲染 ---------- */
+      function drawLast() {
+        while (lastG.firstChild) lastG.removeChild(lastG.firstChild);
+        if (!last || !last.path || last.path.length < 2) return;
+        lastG.appendChild(sv("polyline", {
+          points: last.path.map(function (x) { return POS[x][0] + "," + POS[x][1]; }).join(" "),
+          fill: "none", stroke: "rgba(46,138,86,.85)", "stroke-width": 3.4,
+          "stroke-linecap": "round", "stroke-linejoin": "round"
+        }));
+        var e = POS[last.path[last.path.length - 1]];
+        lastG.appendChild(sv("circle", { cx: e[0], cy: e[1], r: 15, fill: "none",
+          stroke: "rgba(46,138,86,.9)", "stroke-width": 2.2 }));
+      }
+      function renderTray() {
+        [0, 1].forEach(function (s) {
+          var box = s === 0 ? trayB : trayW;
+          box.className = "lbTray " + (s === 0 ? "lbTB" : "lbTW") + (s === turn && !over ? " on" : "");
+          box.innerHTML = "";
+          box.appendChild(E("span", "lbCampL", (s === 0 ? "黑营" : "白营") + " " + camp[s] + " 子"));
+          for (var m = 0; m < 6; m++) {
+            var d = E("div", "lbSlot" + (m < camp[s] ? " has" : ""));
+            d.dataset.c = s;
+            if (m < camp[s]) BG.put(d, "", cl(s));
+            box.appendChild(d);
+          }
+          box.appendChild(E("span", "lbCampL", "筹 " + score[s]));
+        });
+      }
+      function renderSticks() {
+        bar.innerHTML = "";
+        bar.appendChild(E("span", "lbDiceL", roll == null ? "掷六箸"
+          : (roll === 0 ? "六箸皆黑 · 空过"
+            : (left > 0 && left < roll ? "白面 " + roll + " · 余 " + left + " 步" : "白面 " + roll + " · 走 " + roll + " 步"))));
+        for (var m = 0; m < 6; m++) {
+          bar.appendChild(E("div", "lbStick" + (roll == null ? "" : (m < roll ? " w" : " b"))));
+        }
+        if (!over && !free && !aiS[turn] && GT.ready()) {
+          var btn = E("button", "lbRoll", roll == null ? "掷 箸" : "已掷");
+          btn.disabled = roll != null;
+          btn.onclick = function () { if (roll == null) doRoll(); };
+          bar.appendChild(btn);
+          if (roll != null) {
+            var pb = E("button", "lbPass", "换手");
+            pb.onclick = function () { if (!over && !aiS[turn] && roll != null) endTurn(); };
+            bar.appendChild(pb);
+          }
+        } else if (!over && left > 0) {
+          bar.appendChild(E("span", "lbDiceL", "余 " + left + " 步"));
+        }
+      }
+      function render() {
+        for (var m = 0; m < 25; m++) {
+          var c = cel[m];
+          c.className = "gc" + (m > 11 && m < 24 ? " lbSpk" : "") + (m === 24 ? " lbFang" : "");
+          c.innerHTML = "";
+          if (B[m] != null) BG.put(c, "", cl(B[m]) + (X[m] ? " xiao" : ""));
+        }
+        if (sel != null) {
+          cel[sel].className += " sel";
+          if (roll != null && left > 0) {
+            legalDest(sel, left, isXiao(sel)).forEach(function (p) { cel[p].className += " mv"; });
+          }
+        }
+        fishes.forEach(function (fp, m) {
+          fp.className = "lbFish" + (m < fishLeft ? "" : " gone") + (canFish() ? " eat" : "");
+        });
+        drawLast(); renderTray(); renderSticks();
+        if (over) {
+          BG.info("<b>" + nm(winner) + "胜</b> · 筹 黑 " + score[0] + "／白 " + score[1]);
+          return;
+        }
+        var tip;
+        if (free) tip = "自由摆放中：点己子选中，再点任意格落子";
+        else if (roll == null) tip = "轮到 <b>" + nm(turn) + "</b> · 点「掷 箸」开局";
+        else if (canFish()) tip = "轮到 <b>" + nm(turn) + "</b> · 枭在「方」，可点水中鱼<b>牵鱼</b>";
+        else if (left > 0) tip = "轮到 <b>" + nm(turn) + "</b> · 还可走 <b>" + left + "</b> 步 · 点己子再点落点";
+        else tip = "轮到 <b>" + nm(turn) + "</b> · 本回合已用尽";
+        BG.info(tip + " · 筹 黑 " + score[0] + "／白 " + score[1] + " · 水中鱼 " + fishLeft);
+      }
+      /* ---------- 流程 ---------- */
+      hist = BG.hist(
+        function () {
+          return { b: B.slice(0), x: X.slice(0), c: [camp[0], camp[1]], sc: [score[0], score[1]],
+            fl: fishLeft, t: turn, r: roll, l: left, o: over, w: winner, n: mvN,
+            la: last && { path: last.path.slice(0) }, ln: BG.logCount() };
+        },
+        function (s) {
+          B = s.b; X = s.x; camp = [s.c[0], s.c[1]]; score = [s.sc[0], s.sc[1]];
+          fishLeft = s.fl; turn = s.t; roll = s.r; left = s.l; over = s.o; winner = s.w;
+          mvN = s.n; last = s.la; sel = null;
+          BG.logTrim(s.ln); render(); maybeAI();
+        }
+      );
+      function doRoll() {
+        var w = 0, m;
+        for (m = 0; m < 6; m++) if (Math.random() < 0.5) w++;
+        roll = w; left = w; sel = null;
+        BG.log(nm(turn) + " 掷箸：" + (w === 0 ? "六箸皆黑，空过" : "白面 " + w));
+        render(); BG.touch();
+        if (w === 0 || !hasAction()) {
+          if (!canFish()) {
+            BG.delay(function () { if (roll != null && !canFish()) endTurn(); }, 620);
+          }
+          return;
+        }
+        if (aiS[turn]) BG.delay(aiAct, 480);
+      }
+      function endTurn() {
+        turn = 1 - turn; roll = null; left = 0; sel = null;
+        render(); BG.touch();
+        if (!over && aiS[turn]) BG.delay(aiRoll, 460);
+      }
+      function finish(txt) {
+        mvN++;
+        BG.log(nm(turn) + " " + txt);
+        if (score[0] >= 6 || score[1] >= 6) {
+          over = true; winner = score[0] >= 6 ? 0 : 1;
+          BG.log("终局 " + nm(winner) + "胜（筹 " + score[0] + ":" + score[1] + "）");
+          turn = winner;
+        } else {
+          turn = 1 - turn;
+        }
+        roll = null; left = 0; sel = null;
+        render(); BG.touch();
+        if (!over && aiS[turn]) BG.delay(aiRoll, 460);
+      }
+      function doEnter() {
+        var s = turn, g = MYG[s];
+        if (camp[s] <= 0 || B[g] != null || left < 1) return;
+        hist.push();
+        camp[s]--; left--;
+        B[g] = cl(s); X[g] = false;
+        last = { path: [g] };
+        BG.log(nm(s) + " 出营，落" + CN(g));
+        if (left <= 0) { finish("出营，换手"); return; }
+        render(); BG.touch();
+      }
+      function doMove(from, to, k) {
+        var s = turn, wasX = isXiao(from), got = B[to] != null && B[to] !== cl(s);
+        hist.push();
+        if (got) { camp[1 - s]++; score[s] += 1; }
+        B[from] = null; X[from] = false;
+        B[to] = cl(s); X[to] = wasX;
+        last = { path: pathTo(from, k, wasX, to) };
+        var became = false;
+        if (!wasX && to === ENEMY[s]) { X[to] = true; became = true; }
+        finish(CN(from) + "→" + CN(to) + (got ? "，吃子得 1 筹" : "") + (became ? "，竖为枭" : ""));
+      }
+      function doFish() {
+        if (!canFish()) return;
+        hist.push();
+        var v = fishLeft === 2 ? 2 : 3;
+        score[turn] += v; fishLeft--; last = null;
+        finish("牵鱼一尾，得 " + v + " 筹");
+      }
+      /* ---------- 点击 ---------- */
+      bd.addEventListener("click", function (ev) {
+        var ft2 = ev.target.closest ? ev.target.closest(".lbFish") : null;
+        if (ft2) { if (!free && canFish() && roll != null) doFish(); return; }
+        var c = ev.target.closest ? ev.target.closest(".gc") : null;
+        if (!c || c.dataset.i == null) return;
+        var i2 = +c.dataset.i;
+        if (free) {
+          if (B[i2] === cl(turn)) { sel = (sel === i2 ? null : i2); render(); return; }
+          if (sel != null && B[i2] !== cl(turn)) {
+            hist.push();
+            if (B[i2] != null) camp[1 - turn]++;
+            B[i2] = cl(turn); X[i2] = X[sel]; B[sel] = null; X[sel] = false;
+            last = { path: [sel, i2] }; sel = null;
+            BG.log("自由摆放 → " + CN(i2)); render(); BG.touch();
+          }
+          return;
+        }
+        if (over || free || aiS[turn] || !GT.ready() || roll == null) return;
+        if (B[i2] === cl(turn) && left > 0) { sel = (sel === i2 ? null : i2); render(); return; }
+        if (sel != null && B[i2] !== cl(turn) && left > 0) {
+          var k = stepsTo(sel, left, isXiao(sel), i2);
+          if (k > 0) { doMove(sel, i2, k); return; }
+        }
+        sel = null; render();
+      });
+      function trayClick(ev) {
+        var t = ev.target.closest ? ev.target.closest(".lbSlot") : null;
+        if (!t || over || free || aiS[turn] || !GT.ready() || roll == null || left < 1) return;
+        if (+t.dataset.c !== turn) return;
+        doEnter();
+      }
+      trayB.addEventListener("click", trayClick);
+      trayW.addEventListener("click", trayClick);
+
+      /* ---------- 陪玩 ---------- */
+      GT = BG.gate(function () { return aiS[0] || aiS[1]; }, function () { render(); maybeAI(); });
+      function maybeAI() {
+        if (over || free || !aiS[turn] || !GT.ready()) return;
+        if (roll == null) BG.delay(aiRoll, 420);
+      }
+      function aiRoll() {
+        if (over || free || !aiS[turn] || roll != null || !GT.ready()) return;
+        doRoll();
+      }
+      function optScore(o) {
+        var s = cl(turn), v = 0;
+        if (B[o.to] != null && B[o.to] !== s) v += 140;
+        if (o.from >= 0 && B[o.from] === s && !X[o.from] && o.to === ENEMY[turn]) v += 300;
+        if (o.to === 24) v += 420;
+        if (o.enter) v += 50;
+        if (o.to < 12) v += (12 - (ENEMY[turn] - o.to + 12) % 12) * 5;
+        else if (o.to === 24) v += 80;
+        else v += 30;
+        return v;
+      }
+      function aiAct() {
+        if (over || free || !aiS[turn] || roll == null || !GT.ready()) return;
+        if (canFish()) { doFish(); return; }
+        var s = turn, my = cl(s), g = MYG[s], opts = [], m, ds;
+        if (left >= 1) {
+          for (m = 0; m < 25; m++) {
+            if (B[m] !== my) continue;
+            ds = legalDest(m, left, isXiao(m));
+            for (var t = 0; t < ds.length; t++) opts.push({ enter: false, from: m, to: ds[t], k: stepsTo(m, left, isXiao(m), ds[t]) });
+          }
+        }
+        if (camp[s] > 0 && B[g] == null && left >= 1) {
+          if (left >= 2) {
+            ds = legalDest(g, left - 1, false);
+            for (var t2 = 0; t2 < ds.length; t2++) opts.push({ enter: true, from: g, to: ds[t2], k: stepsTo(g, left - 1, false, ds[t2]) });
+          }
+          opts.push({ enter: true, from: -1, to: g, k: 0 });
+        }
+        if (!opts.length) { endTurn(); return; }
+        var best = opts[0], bv = -1e18;
+        opts.forEach(function (o) {
+          if (o.from >= 0 && o.to === o.from) return;
+          var v = optScore(o) + Math.random() * 4;
+          if (v > bv) { bv = v; best = o; }
+        });
+        if (best.enter) {
+          hist.push();
+          camp[s]--; left--;
+          B[g] = my; X[g] = false;
+          last = { path: [g] };
+          BG.touch();
+          if (left <= 0 || best.to === g) { finish("出营，换手"); return; }
+          doMove(g, best.to, stepsTo(g, left, false, best.to) || 1);
+        } else {
+          doMove(best.from, best.to, best.k || 1);
+        }
+      }
+      /* ---------- 选项 ---------- */
+      BG.aiCtl({ 0: "黑方", 1: "白方" }, aiS, function () { render(); maybeAI(); });
+      BG.undoBtn(hist, function (n) { if (!n) BG.log("已到开局，无可悔之棋"); sel = null; render(); maybeAI(); },
+        function () { return !over && (aiS[turn] || aiS[1 - turn]); });
+      BG.freeOpt(function () { return free; }, function (v) { free = v; sel = null; },
+        function () { render(); if (!free) maybeAI(); });
+      cur.dump = function () {
+        return { n: mvN, b: B, x: X, c: camp, sc: score, fl: fishLeft, t: turn,
+          o: over, w: winner, la: last };
+      };
+      cur.load = function (d) {
+        B = d.b.slice(0); X = d.x.slice(0);
+        camp = [d.c[0], d.c[1]]; score = [d.sc[0], d.sc[1]];
+        fishLeft = d.fl; turn = d.t; over = !!d.o; winner = d.w == null ? -1 : d.w;
+        mvN = d.n || 0; last = d.la || null;
+        roll = null; left = 0; sel = null;
+        hist.clear(); BG.resetLog(); BG.log("已恢复上局");
+        render(); BG.touch(); maybeAI();
+      };
+      function reset() {
+        B = []; X = [];
+        for (var m = 0; m < 25; m++) { B[m] = null; X[m] = false; }
+        camp = [6, 6]; score = [0, 0]; fishLeft = 2;
+        turn = 0; roll = null; left = 0; sel = null;
+        over = false; winner = -1; mvN = 0; last = null;
+        hist.clear(); render(); BG.touch(); maybeAI();
+      }
+      reset();
+    }
+  });
+
+
+
+/* ============================================================
    *  28. 球面围棋（3D 球体表面 · 与标准围棋同规则）
    * ============================================================ */
   BG.reg({
