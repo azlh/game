@@ -494,11 +494,17 @@
     choicesEl.innerHTML = '';
     if (!node || node.locked) return;
     const list = node.choices || [];
-    list.forEach((c) => {
+    list.forEach((c, i) => {
       const b = document.createElement('button');
       b.className = 'choice';
       b.type = 'button';
       b.textContent = c.t;
+      if (i < 9) {
+        const no = document.createElement('i');
+        no.className = 'choice-no';
+        no.textContent = String(i + 1);
+        b.appendChild(no);
+      }
       b.addEventListener('click', (e) => { e.stopPropagation(); pickChoice(c); });
       choicesEl.appendChild(b);
     });
@@ -1260,6 +1266,7 @@
   function exit() {
     stopTyping();
     stopStarfield();
+    if (typeof stopAuto === 'function') stopAuto();
     document.body.classList.remove('gmenu-open');
     const gm = document.getElementById('gmenu');
     if (gm) { gm.classList.remove('on'); gm.hidden = true; }
@@ -1285,15 +1292,51 @@
 
   closeBtn.addEventListener('click', exit);
 
+  /* ---------------------------- 自动播放 ---------------------------- */
+  let autoTimer = 0;
+
+  function stopAuto() {
+    if (!autoTimer) return;
+    clearInterval(autoTimer);
+    autoTimer = 0;
+    sayHintEl.classList.remove('is-auto');
+    updateHint();
+  }
+
+  function toggleAuto() {
+    if (autoTimer) { stopAuto(); return; }
+    autoTimer = setInterval(() => {
+      if (root.hidden) { stopAuto(); return; }
+      if (document.body.classList.contains('gmenu-open')) return;
+      if (node && node.choices && !node.locked) { stopAuto(); return; }   // 有选项就停下等玩家
+      advance();
+    }, 1100);
+    sayHintEl.hidden = false;
+    sayHintEl.classList.add('is-auto');
+    sayHintEl.textContent = '自动播放中 · Ctrl+Enter 停止';
+  }
+
   window.addEventListener('keydown', (e) => {
     if (root.hidden) return;
     const menuOpen = document.body.classList.contains('gmenu-open');
     if (e.key === 'Escape') {
       if (menuOpen) return;              // 菜单自己处理
+      if (autoTimer) { stopAuto(); e.preventDefault(); return; }
       e.preventDefault(); exit(); return;
     }
     if (menuOpen) return;                // 菜单开着时不分发对话操作
-    if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); advance(); }
+
+    // Ctrl/⌘ + Enter：自动播放开关
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); toggleAuto(); return; }
+
+    // 数字键 1–9：选对应选项
+    if (/^[1-9]$/.test(e.key)) {
+      const btns = choicesEl.querySelectorAll('.choice');
+      const b = btns[Number(e.key) - 1];
+      if (b) { e.preventDefault(); stopAuto(); b.click(); return; }
+    }
+
+    if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (autoTimer) stopAuto(); advance(); }
   });
 
   /* ---------------------------- 对外接口 ---------------------------- */

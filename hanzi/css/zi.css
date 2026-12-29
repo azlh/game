@@ -2045,3 +2045,110 @@ input, textarea {
 /* 骤黑层压在特效之上、对话框之下 */
 .starfield, .solar { z-index: 1; }
 .blackout { z-index: 1; }
+
+
+/* =========================================================================
+   键位说明 / 选项编号 / 自动播放（在既有古风语言上做的收口优化）
+   ========================================================================= */
+
+/* ---------------- 设置页：控制键位 ---------------- */
+.opt-sub {
+  margin: 22px 0 4px;
+  font-family: var(--serif);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .18em;
+  color: var(--ink);
+}
+.opt-sub::before {
+  content: "";
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--seal);
+  opacity: .55;
+  vertical-align: middle;
+}
+
+.key-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+.key-table th, .key-table td {
+  padding: 9px 4px;
+  text-align: left;
+  border-bottom: 1px dashed var(--line);
+  vertical-align: top;
+}
+.key-table th {
+  width: 42%;
+  font-weight: 500;
+  font-family: ui-monospace, "Consolas", monospace;
+  font-size: 11.5px;
+  color: var(--ink-2);
+  letter-spacing: .02em;
+  white-space: nowrap;
+}
+.key-table td { color: var(--mute); line-height: 1.7; }
+.key-table tr:last-child th, .key-table tr:last-child td { border-bottom: 0; }
+
+/* ---------------- 选项编号 ---------------- */
+.choice { position: relative; padding-left: 30px; }
+.choice-no {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 14px;
+  height: 14px;
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  font-size: 9px;
+  line-height: 1;
+  border-radius: 2px;
+  border: 1px solid rgba(255, 255, 255, .3);
+  color: rgba(255, 255, 255, .55);
+  transition: border-color .2s var(--ease), color .2s var(--ease);
+}
+.choice:hover .choice-no { border-color: rgba(20, 17, 15, .28); color: rgba(20, 17, 15, .62); }
+
+/* ---------------- 自动播放提示 ---------------- */
+.say-hint.is-auto {
+  color: rgba(214, 178, 122, .78);
+  letter-spacing: .18em;
+  animation: none;
+}
+
+/* ---------------- 少量质感收口 ---------------- */
+.brand .title { text-shadow: 0 1px 0 rgba(20, 17, 15, .04); }
+
+.menu-item { position: relative; }
+.menu-item::before {
+  content: "";
+  position: absolute;
+  left: -14px;
+  top: 50%;
+  width: 2px;
+  height: 0;
+  background: var(--seal);
+  transform: translateY(-50%);
+  transition: height .26s var(--ease);
+}
+.menu-item:hover::before { height: 18px; }
+
+.modal {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(20, 17, 15, .028) 1px, transparent 0);
+  background-size: 16px 16px;
+}
+
+.toast {
+  background: #fffefa;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  box-shadow: 0 12px 30px rgba(20, 17, 15, .12);
+}

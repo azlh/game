@@ -3,12 +3,13 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>仓颉 · CANGJIE</title>
+<title>仓颉 · zi</title>
 <meta name="description" content="仓颉 —— 造字者的游戏。" />
 <link rel="preconnect" href="https://miaoda.feishu.cn" />
 <link rel="icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='5' fill='%23b0271c'/><text x='16' y='24' font-size='21' text-anchor='middle' fill='white' font-family='serif'>仓</text></svg>" />
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" />
-<link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="css/base.css" />
+<link rel="stylesheet" href="css/zi.css" />
 </head>
 <body>
 <div id="app" class="app">
@@ -184,8 +185,17 @@
           <li class="opt-row"><span class="opt-name">语言</span><span class="opt-status">未实装</span></li>
           <li class="opt-row"><span class="opt-name">画面</span><span class="opt-status">未实装</span></li>
           <li class="opt-row"><span class="opt-name">音量</span><span class="opt-status">未实装</span></li>
-          <li class="opt-row"><span class="opt-name">控制</span><span class="opt-status">未实装</span></li>
         </ul>
+
+        <h4 class="opt-sub">控制 · 键位</h4>
+        <table class="key-table">
+          <tr><th>Tab</th><td>开 / 关游戏菜单</td></tr>
+          <tr><th>空格 / Enter</th><td>继续对话（打字中则立即显示全文）</td></tr>
+          <tr><th>1 – 9</th><td>选择对应编号的选项</td></tr>
+          <tr><th>Ctrl / ⌘ + Enter</th><td>自动播放开关（遇到选项自动停）</td></tr>
+          <tr><th>Esc</th><td>关闭菜单 / 停止自动播放 / 退出故事</td></tr>
+          <tr><th>拖动方块</th><td>把能力或字块拖到舞台目标上</td></tr>
+        </table>
       </div>
     </section>
 
@@ -228,8 +238,10 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>
 
-<script src="story.js"></script>
-<script src="menu.js"></script>
-<script src="main.js"></script>
+<script src="data/hanzi-data.js"></script>
+<script src="js/core.js"></script>
+<script src="js/story.js"></script>
+<script src="js/menu.js"></script>
+<script src="js/zi.js"></script>
 </body>
 </html>

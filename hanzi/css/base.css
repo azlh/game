@@ -1,0 +1,41 @@
+/* =====================================================================
+   hanzi · 共用底座（两个页面都引用）
+   只放：字体栈、盒模型、基础排版、门户页样式；具体页面样式在 pz.css / zi.css
+   ===================================================================== */
+:root {
+  --sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --serif: "Noto Serif SC", "Songti SC", "SimSun", "Times New Roman", serif;
+  --ease: cubic-bezier(.22, .61, .36, 1);
+}
+* { box-sizing: border-box; }
+
+/* ---------- 门户页 ---------- */
+.portal {
+  min-height: 100dvh;
+  display: grid;
+  place-content: center;
+  gap: 28px;
+  padding: 48px 20px;
+  background: #faf8f4;
+  color: #14110f;
+  font-family: var(--sans);
+}
+.portal-head { text-align: center; }
+.portal-head h1 { font-family: var(--serif); font-size: 40px; letter-spacing: .12em; margin: 0 0 10px; }
+.portal-head p { color: #8b837c; margin: 0; letter-spacing: .06em; }
+.portal-cards { display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(240px, 1fr)); }
+@media (max-width: 620px) { .portal-cards { grid-template-columns: 1fr; } }
+.portal-card {
+  display: block;
+  padding: 26px 24px;
+  border: 1px solid #e7e3dd;
+  border-radius: 4px;
+  background: #fff;
+  text-decoration: none;
+  color: inherit;
+  transition: transform .28s var(--ease), box-shadow .28s var(--ease), border-color .28s var(--ease);
+}
+.portal-card:hover { transform: translateY(-3px); border-color: #b0271c; box-shadow: 0 10px 24px rgba(0,0,0,.06); }
+.portal-card b { display: block; font-size: 22px; font-family: var(--serif); letter-spacing: .08em; }
+.portal-card small { display: block; margin-top: 8px; color: #8b837c; line-height: 1.7; }
+.portal-foot { text-align: center; color: #b9b2aa; font-size: 12px; letter-spacing: .08em; }

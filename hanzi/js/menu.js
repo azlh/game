@@ -25,21 +25,11 @@
     { key: 'save', icon: '📌', name: '存档' },
   ];
 
-  /* 字典：128 个基础部件，分 12 区 */
-  const DICT = [
-    { name: '人', chars: [...'己子儿人亻大亣夭小尸厶㔾'] },
-    { name: '首', chars: [...'勹耂女目耳口舌自彡囟臼亾'] },
-    { name: '身', chars: [...'手龵又乆彐爪寸廾止𰆊夊乃'] },
-    { name: '天', chars: [...'心冎肉月日云气申火光雨'] },
-    { name: '地', chars: [...'水巛冫凵土𠂤山厂石玉金贝𡉅'] },
-    { name: '卉', chars: [...'不生艹木片干禾米个虫牛龙'] },
-    { name: '虫', chars: [...'马羊鸟犭𫧇甲习𠂆廿幺乚𰀁'] },
-    { name: '衣', chars: [...'巾衣冖千力田用勺匕午凡皿'] },
-    { name: '食', chars: [...'𠮛𠆢亠广宀冂𰃦户门'] },
-    { name: '住', chars: [...'几业𡆧囗车彳辶工'] },
-    { name: '行', chars: [...'丁册示卜㐅刀斤'] },
-    { name: '器', chars: [...'弋𢆉弓矢丶一八九'] },
-  ];
+  /* 字典：125 个基础部件，分 12 区（来自共用数据 data/hanzi-data.js） */
+  const DICT = (window.HANZI ? window.HANZI.regions : []).map((r) => ({
+    name: r.name,
+    chars: r.codes.map((code) => window.HanziCore.part(code).char),
+  }));
 
   const COLLECTIONS = [
     { key: 'shenzhu', icon: '👤', name: '神主' },
