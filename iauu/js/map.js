@@ -152,6 +152,7 @@
   // ---------- 物件表 ----------
   MapView.prototype.buildObjects = function () {
     var list = [];
+    var flats = [];
     var SP = window.ASSETS.sprites, BL = window.ASSETS.buildings;
     var def = this.def, i;
 
@@ -160,14 +161,15 @@
       if (!s) return;
       var img = G.IMG['prop:' + p.s];
       if (!img) return;
-      list.push({
+      var o = {
         kind: 'prop', name: p.s, img: img,
         x: p.tx * TS + 8 - s.ax,
         y: p.ty * TS + 16 - s.ay,
         w: s.w, h: s.h,
         baseY: p.ty * TS + 16 + (s.bias || 0),
         occl: !!s.occl
-      });
+      };
+      if (p.flat) flats.push(o); else list.push(o);
     });
 
     (def.buildings || []).forEach(function (b) {
@@ -187,6 +189,7 @@
 
     list.sort(function (a, b) { return a.baseY - b.baseY; });
     this.objects = list;
+    this.flats = flats;
 
     // 道具按锚点格建索引，供交互查询
     this.propTiles = {};
@@ -236,6 +239,16 @@
     var cs = chars.slice().sort(function (a, b) { return a.baseY - b.baseY; });
     var ci = 0;
     var bottom = camY + vh;
+
+    // 贴地层（门框之类）先画，永远在人物和家具后面
+    if (this.flats && this.flats.length) {
+      for (var f = 0; f < this.flats.length; f++) {
+        var fo = this.flats[f];
+        if (fo.x + fo.w < camX - 4 || fo.x > camX + vw + 4) continue;
+        if (fo.y + fo.h < camY - 4 || fo.y > camY + vh + 4) continue;
+        ctx.drawImage(fo.img, fo.x - camX, fo.y - camY);
+      }
+    }
 
     for (var i = 0; i < list.length; i++) {
       var o = list[i];

@@ -51,13 +51,35 @@
     this.moving = !!(ax || ay);
     if (this.moving) {
       var sp = (G.Input.down.run ? this.runSpeed : this.speed) * dt;
+      var HW = 5, HH = 6;
+      // 拐角修正：贴着墙边走时往空位挪几像素，才能顺滑走进一格宽的门
       if (ax) {
         var nx = this.x + ax * sp;
-        if (!map.solidBox(nx, this.y, 6, 6)) this.x = nx;
+        if (!map.solidBox(nx, this.y, HW, HH)) {
+          this.x = nx;
+        } else {
+          for (var d1 = 1; d1 <= 5; d1++) {
+            for (var s1 = -1; s1 <= 1; s1 += 2) {
+              if (!map.solidBox(nx, this.y + s1 * d1, HW, HH)) {
+                this.x = nx; this.y += s1 * d1; d1 = 99; break;
+              }
+            }
+          }
+        }
       }
       if (ay) {
         var ny = this.y + ay * sp;
-        if (!map.solidBox(this.x, ny, 6, 6)) this.y = ny;
+        if (!map.solidBox(this.x, ny, HW, HH)) {
+          this.y = ny;
+        } else {
+          for (var d2 = 1; d2 <= 5; d2++) {
+            for (var s2 = -1; s2 <= 1; s2 += 2) {
+              if (!map.solidBox(this.x + s2 * d2, ny, HW, HH)) {
+                this.y = ny; this.x += s2 * d2; d2 = 99; break;
+              }
+            }
+          }
+        }
       }
       // 朝向：以主轴为准
       if (Math.abs(ax) > Math.abs(ay)) this.dir = ax > 0 ? 'right' : 'left';

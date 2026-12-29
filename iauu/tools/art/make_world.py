@@ -284,13 +284,13 @@ for y in range(3, H - 3):
         if ground[y][x] not in ("g", "o") or blocked[y][x] or used[y][x]:
             continue
         r = rnd.random()
-        if r < 0.06:
+        if r < 0.145:
             add_prop(rnd.choice(["grass_tuft_a", "grass_tuft_b", "weed_a"]), x, y, solid=False)
-        elif r < 0.078:
+        elif r < 0.185:
             add_prop(rnd.choice(["flower_y", "flower_w", "flower_r", "flower_p"]), x, y, solid=False)
-        elif r < 0.086:
+        elif r < 0.198:
             add_prop(rnd.choice(["bush_a", "bush_b", "rock_a"]), x, y)
-        elif r < 0.089:
+        elif r < 0.204:
             add_prop("mushroom", x, y, solid=False)
 
 # 湖边芦苇 / 睡莲
@@ -471,6 +471,36 @@ interiors["barn"] = r
 interiors["house1"]["doors"].append({"x": 12, "y": 8, "to": "house2", "spawn": [1, 8, "up"], "label": "上楼"})
 
 # ---------------- 6. 输出 ----------------
+# 主路清障：土路/木桥格上不允许有实心道具，否则石碑、石头、花丛会把唯一的路堵死
+ROADISH = ("d", "w")
+road_zone = set()
+for y in range(H):
+    for x in range(W):
+        if ground[y][x] in ROADISH:
+            for dy in (-1, 0, 1):
+                for dx in (-1, 0, 1):
+                    if inb(x + dx, y + dy):
+                        road_zone.add((x + dx, y + dy))
+keep_props = []
+for p in props:
+    s = SP[p["s"]]
+    st = []
+    if s["solid"]:
+        for (ox, oy, ww, hh) in s["solid"]:
+            for yy in range(p["ty"] + oy - hh + 1, p["ty"] + oy + 1):
+                for xx in range(p["tx"] + ox, p["tx"] + ox + ww):
+                    st.append((xx, yy))
+    if any((x, y) in road_zone for (x, y) in st):
+        for (x, y) in st:
+            if inb(x, y):
+                blocked[y][x] = 0
+        continue
+    keep_props.append(p)
+cleared = len(props) - len(keep_props)
+props = keep_props
+if cleared:
+    print(f"cleared {cleared} props off the road")
+
 world = {
     "name": "云溪镇",
     "w": W, "h": H,
@@ -483,11 +513,19 @@ world = {
     "spawn": [28, 41, "down"],
     "legend": {"g": "grass", "d": "dirt", "s": "stone", "o": "cobble", "w": "wood",
                "a": "sand", "f": "soil", "m": "marble", "W": "water",
-               "P": "plank", "T": "tilefloor", "S": "stonefloor", "X": "wall_p", "Y": "wall_w"},
+               "P": "plank", "T": "tilefloor", "S": "stonefloor", "X": "wall_p", "Y": "wall_w",
+               "M": "marble"},
 }
+# 室内地面在 room() 里存的是材质全名，输出前统一换成单字母
+INT_LETTER = {"plank": "P", "tilefloor": "T", "stonefloor": "S", "marble": "M",
+              "wall_p": "X", "wall_w": "Y"}
 for k, r in interiors.items():
-    r["ground"] = ["".join(row) for row in r["ground"]]
+    r["ground"] = ["".join(INT_LETTER.get(v, "P") for v in row) for row in r["ground"]]
     r["blocked"] = ["".join("1" if v else "0" for v in row) for row in r["blocked"]]
+    # 出口画一道门框，否则玩家看不出哪里能出门（flat=贴地层，人物永远压在门前面）
+    for d in r["doors"]:
+        if d["to"] == "world":
+            r["props"].append({"s": "indoor_door", "tx": d["x"], "ty": d["y"], "flat": 1})
 
 out = {"world": world, "interiors": interiors}
 path = os.path.join(ROOT, "data", "world.json")

@@ -412,7 +412,9 @@
 
     m.drawWorld(ctx, rcx, rcy, vw, vh, chars, state.time);
 
-    var tn = tintAt(state.minutes);
+    // 室内不跟着天色变暗，改用暖光常亮的屋子氛围
+    var indoor = state.mapId !== 'world';
+    var tn = indoor ? { color: '#6b4a2c', a: 0.16, glow: 1 } : tintAt(state.minutes);
     if (tn.a > 0.002) {
       ctx.save();
       ctx.globalCompositeOperation = 'multiply';
