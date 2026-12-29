@@ -358,8 +358,41 @@ def paint_wallw(cv, alpha, frame, seed):
             cv.set(x, y, c)
 
 
+def paint_grasstall(cv, alpha, frame, seed):
+    """高草：整格铺满的密集草叶，底压暗、叶尖提亮，走进去会遇妖物。"""
+    for y in range(16):
+        for x in range(16):
+            n = hash2(x, y, seed) * 0.5 + hash2(x // 2, y // 2, seed + 51) * 0.5
+            c = mix(G_DARK, G_BASE, 0.35 + n * 0.45)
+            if n > 0.78:
+                c = mix(c, G_LIGHT, 0.35)
+            cv.set(x, y, c)
+    # 竖直叶簇：底部深、尖端亮
+    for i in range(5):
+        cx = 1.5 + (i * 3.1 + hash2(i, 3, seed) * 2.2) % 13.5
+        hgt = 7 + int(hash2(i, 7, seed) * 6)
+        top = 15 - hgt
+        lean = (hash2(i, 11, seed) - 0.5) * 2.0
+        for t in range(hgt):
+            xx = int(cx + lean * (t / max(hgt, 1)))
+            yy = 15 - t
+            c = G_DEEP if t < 2 else (G_DARK if t < hgt * 0.55 else (G_BASE if t < hgt - 2 else G_HL))
+            if 0 <= xx < 16 and 0 <= yy < 16:
+                cv.set(xx, yy, c)
+            if t > hgt * 0.45 and 0 <= xx + 1 < 16:
+                cv.set(xx + 1, yy, mix(c, G_DARK, 0.45))
+    # 少量干草尖
+    for i in range(3):
+        cx = int(hash2(i, 21, seed) * 15)
+        for t in range(4):
+            yy = 15 - t
+            if 0 <= yy < 16:
+                cv.set(cx, yy, mix(G_DRY, G_LIGHT, t / 4))
+
+
 MATS = {
     "grass":      dict(paint=paint_grass,      rim=(G_HL, G_DEEP, G_DARK, G_LIGHT), seed=101),
+    "grasstall":  dict(paint=paint_grasstall,  rim=None, seed=131, variants=3),
     "dirt":       dict(paint=paint_dirt,       rim=(D_HL, D_DEEP, D_DARK, D_LIGHT), seed=211),
     "stone":      dict(paint=paint_stone,      rim=(S_HL, S_DARK, S_DARK, S_HL), seed=307),
     "cobble":     dict(paint=paint_cobble,     rim=(S_HL, S_DARK, S_DARK, S_LIGHT), seed=409),
@@ -376,7 +409,7 @@ MATS = {
 }
 
 # 部分地表连续铺满时不需要拼接（室内），仍然走统一管线，只是只产出 mask=255
-FLAT = ("plank", "tilefloor", "stonefloor", "wall_p", "wall_w")
+FLAT = ("plank", "tilefloor", "stonefloor", "wall_p", "wall_w", "grasstall")
 
 
 def build(out_dir, meta):
@@ -385,7 +418,7 @@ def build(out_dir, meta):
     for name, spec in MATS.items():
         seed = spec["seed"]
         frames = spec.get("frames", 1)
-        variants = names.get(name, 1)
+        variants = names.get(name, spec.get("variants", 1))
         masks = [255] if name in FLAT else list(range(256))
         cols = 16
         files = []

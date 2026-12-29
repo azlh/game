@@ -140,6 +140,8 @@ html, body {
 .logo-line {
   display: flex; align-items: center; justify-content: center; gap: 14px;
   margin: 22px 0 30px;
+  padding: 5px 18px; border-radius: 999px;
+  background: rgba(10, 7, 4, .42);
   font-size: clamp(12px, 1.35vw, 16px);
   letter-spacing: .32em;
   color: #f4dcb0;

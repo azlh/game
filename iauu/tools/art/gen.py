@@ -51,12 +51,17 @@ if want("ui"):
     os.makedirs(os.path.join(ASSETS, "ui"), exist_ok=True)
     build_ui(os.path.join(ASSETS, "ui"), meta)
 
+if want("beasts"):
+    print("[6/6] 妖物立绘 + 战斗背景")
+    from beasts import build as build_beasts
+    build_beasts(ASSETS, meta)
+
 path = os.path.join(ASSETS, "assets.json")
 old = {}
 if os.path.exists(path):
     with open(path, "r", encoding="utf-8") as f:
         old = json.load(f)
-for k in ("materials", "sprites", "chars", "ui", "buildings"):
+for k in ("materials", "sprites", "chars", "ui", "buildings", "beasts", "battle"):
     if not meta[k] and k in old:
         meta[k] = old[k]
 with open(path, "w", encoding="utf-8") as f:

@@ -71,7 +71,7 @@
   // 先铺一层底色（草地/室内地板），再把各种地表逐层盖上：
   // 这样每种地表的镶嵌边只会露出「下面那层」，不会在地表交界处漏出黑缝。
   var PASS = ['sand', 'water', 'dirt', 'soil', 'cobble', 'stone', 'wood', 'marble',
-    'plank', 'tilefloor', 'stonefloor', 'wall_p', 'wall_w'];
+    'plank', 'tilefloor', 'stonefloor', 'wall_p', 'wall_w', 'grasstall'];
   var NB = [[0, -1, 1], [1, 0, 2], [0, 1, 4], [-1, 0, 8],
             [1, -1, 16], [1, 1, 32], [-1, 1, 64], [-1, -1, 128]];
 
@@ -147,6 +147,42 @@
     });
 
     this.baked = cv;
+
+    // 高草前景层：只留草梢，压在人物脚踝上，看起来像"人在草里"
+    var tall = false;
+    for (var q = 0; q < this.matGrid.length; q++) {
+      if (this.matGrid[q] === 'grasstall') { tall = true; break; }
+    }
+    if (tall) {
+      var ov = G.makeCanvas(w * TS, h * TS);
+      var oc = ov.getContext('2d');
+      var tm = AS['grasstall'] || {};
+      var tcols = tm.cols || 16;
+      oc.globalAlpha = 0.88;
+      for (var y3 = 0; y3 < h; y3++) {
+        for (var x3 = 0; x3 < w; x3++) {
+          if (this.matGrid[y3 * w + x3] !== 'grasstall') continue;
+          var v3 = (tm.variants > 1) ? Math.floor(G.hash2(x3 * 7 + 3, y3 * 13 + 5) * tm.variants) : 0;
+          var oa = G.IMG['tile:grasstall:' + v3];
+          if (!oa) continue;
+          oc.drawImage(oa, 0, 9, TS, 7, x3 * TS, y3 * TS + 9, TS, 7);
+        }
+      }
+      this.overlay = ov;
+    }
+  };
+
+  // 高草前景（画在人物之后）
+  MapView.prototype.drawOverlay = function (ctx, camX, camY, vw, vh) {
+    var b = this.overlay;
+    if (!b) return;
+    var dx = 0, dy = 0, sw = vw, sh = vh;
+    var sx0 = camX, sy0 = camY;
+    if (sx0 < 0) { dx = -sx0; sw += sx0; sx0 = 0; }
+    if (sy0 < 0) { dy = -sy0; sh += sy0; sy0 = 0; }
+    sw = Math.min(sw, b.width - sx0);
+    sh = Math.min(sh, b.height - sy0);
+    if (sw > 0 && sh > 0) ctx.drawImage(b, sx0, sy0, sw, sh, dx, dy, sw, sh);
   };
 
   // ---------- 物件表 ----------

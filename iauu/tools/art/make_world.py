@@ -168,6 +168,39 @@ for x in (45, 46, 47):
     blocked[74][x] = 0
     blocked[73][x] = 0
 
+# ---------------- 2.5 高草遇敌区 ----------------
+# 整格高草：走进去才会踩到野妖。四片草坡对应 data/rpg.js 里的 ENC 表名。
+ZONES = []
+
+
+def tall_patch(cx, cy, rx, ry, name):
+    cells = []
+    for y in range(int(cy - ry), int(cy + ry) + 1):
+        for x in range(int(cx - rx), int(cx + rx) + 1):
+            if not inb(x, y) or used[y][x]:
+                continue
+            if ground[y][x] != "g":
+                continue
+            if ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 > 1.0:
+                continue
+            setg(x, y, "G")
+            cells.append((x, y))
+    if not cells:
+        print(f"!! tall grass {name} 没落下任何格子")
+        return
+    ZONES.append({
+        "name": name,
+        "x0": min(c[0] for c in cells), "y0": min(c[1] for c in cells),
+        "x1": max(c[0] for c in cells), "y1": max(c[1] for c in cells),
+    })
+    print(f"tall grass {name}: {len(cells)} 格")
+
+
+tall_patch(11, 46, 6, 4, "田野草坡")
+tall_patch(62, 51, 4.5, 4, "河滩芦苇")
+tall_patch(96, 50, 8, 6, "后山林")
+tall_patch(43, 12, 8, 5, "夜路草丛")
+
 # ---------------- 3. 道具 ----------------
 SP = META["sprites"]
 
@@ -511,10 +544,11 @@ world = {
     "npcs": npcs,
     "doors": doors,
     "spawn": [28, 41, "down"],
+    "zones": ZONES,
     "legend": {"g": "grass", "d": "dirt", "s": "stone", "o": "cobble", "w": "wood",
                "a": "sand", "f": "soil", "m": "marble", "W": "water",
                "P": "plank", "T": "tilefloor", "S": "stonefloor", "X": "wall_p", "Y": "wall_w",
-               "M": "marble"},
+               "M": "marble", "G": "grasstall"},
 }
 # 室内地面在 room() 里存的是材质全名，输出前统一换成单字母
 INT_LETTER = {"plank": "P", "tilefloor": "T", "stonefloor": "S", "marble": "M",

@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>妖灵纪元 · 云溪镇</title>
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/rpg.css">
 </head>
 <body>
 <div id="app">
@@ -117,17 +118,49 @@
     </div>
   </div>
 
+  <!-- 战斗 -->
+  <div id="battle" class="screen hidden">
+    <div class="b-card foe">
+      <div class="b-name"><span id="b-foe-name">妖物</span><i id="b-foe-lv">Lv1</i></div>
+      <div class="b-hp"><i id="b-foe-hp"></i></div>
+      <div class="b-tag" id="b-foe-tag"></div>
+    </div>
+    <div class="b-card own">
+      <div class="b-name"><span id="b-own-name">妖物</span><i id="b-own-lv">Lv1</i></div>
+      <div class="b-hp"><i id="b-own-hp"></i></div>
+      <div class="b-foot"><span class="b-num" id="b-own-num"></span><span class="b-tag" id="b-own-tag"></span></div>
+    </div>
+    <div class="b-win hidden" id="b-moves"></div>
+    <div class="b-win hidden" id="b-list"></div>
+    <div class="b-btm">
+      <div class="b-msg" id="b-msg"></div>
+      <div class="b-acts" id="b-acts">
+        <button class="b-act" data-a="move">招式<span>按灵力出手</span></button>
+        <button class="b-act" data-a="talis">符箓<span>封印妖物</span></button>
+        <button class="b-act" data-a="team">换兽<span>换一只上场</span></button>
+        <button class="b-act" data-a="run">逃走<span>退出这场</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 符机：妖物 / 背包 / 图鉴 / 存档 -->
+  <div id="rpg" class="screen hidden"></div>
+
   <div id="toast"></div>
   <div id="fade"></div>
 </div>
 
 <script src="assets/assets.js"></script>
 <script src="data/world.js"></script>
+<script src="data/rpg.js"></script>
 <script src="js/core.js"></script>
 <script src="js/sprites.js"></script>
 <script src="js/map.js"></script>
 <script src="js/entity.js"></script>
 <script src="js/ui.js"></script>
+<script src="js/rpg.js"></script>
+<script src="js/battle.js"></script>
+<script src="js/menu.js"></script>
 <script src="js/game.js"></script>
 </body>
 </html>

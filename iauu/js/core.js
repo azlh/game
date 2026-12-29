@@ -45,6 +45,17 @@ window.G = window.G || {};
       });
     });
     L.push({ key: 'cover', url: 'assets/cover.png' });
+    // 妖物立绘：beast:<no>:<frame 0/1> 与 beast:<no>:icon
+    var B = A.beasts || {};
+    for (k in B) {
+      var bd = B[k];
+      (bd.frames || []).forEach(function (f, i) {
+        L.push({ key: 'beast:' + k + ':' + i, url: 'assets/beasts/' + f });
+      });
+      if (bd.icon) L.push({ key: 'beast:' + k + ':icon', url: 'assets/beasts/' + bd.icon });
+    }
+    var BG = A.battle || {};
+    for (k in BG) L.push({ key: 'bg:' + k, url: 'assets/battle/' + (BG[k].file || BG[k]) });
     return L;
   };
 
@@ -72,7 +83,7 @@ window.G = window.G || {};
     w: 'up', s: 'down', a: 'left', d: 'right',
     W: 'up', S: 'down', A: 'left', D: 'right',
     ' ': 'act', Enter: 'act', e: 'act', E: 'act',
-    Escape: 'menu', Shift: 'run',
+    Escape: 'menu', Shift: 'run', x: 'bag', X: 'bag', y: 'bag', Y: 'bag', Tab: 'bag',
     '1': 'slot1', '2': 'slot2', '3': 'slot3', '4': 'slot4', '5': 'slot5', '6': 'slot6'
   };
 

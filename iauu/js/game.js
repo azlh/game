@@ -195,6 +195,9 @@
   function doInteract(it) {
     if (it.kind === 'npc') {
       var n = it.npc;
+      if (n.id === 'liuqinghe') { talkLiu(); return; }
+      if (n.id === 'mom') { momTalk(); return; }
+      if (n.id === 'shopkeeper') { openShop(); return; }
       UI.openDialogue(n.name, [n.nextLine()]);
     } else if (it.kind === 'prop') {
       UI.openDialogue('', [propText(it.name)]);
@@ -233,7 +236,7 @@
   function saveGame(silent) {
     if (!state.player) return;
     var d = {
-      v: 1,
+      v: 2,
       look: state.look,
       map: state.mapId,
       x: Math.round(state.player.x),
@@ -241,7 +244,8 @@
       dir: state.player.dir,
       minutes: state.minutes,
       day: state.day,
-      gold: state.gold
+      gold: state.gold,
+      rpg: G.RPG.dump()
     };
     var ok = G.saveJSON(SAVE_KEY, d);
     if (!silent) UI.toast(ok ? '进度已保存' : '保存失败');
@@ -260,14 +264,16 @@
     state.map = getMap('world');
     state.minutes = 6 * 60;
     state.day = 1;
-    state.gold = 120;
+    G.RPG.reset();
+    state.gold = G.RPG.money;
 
     if (save) {
       state.mapId = save.map || 'world';
       state.map = getMap(state.mapId);
       state.minutes = save.minutes || 6 * 60;
       state.day = save.day || 1;
-      state.gold = save.gold || 120;
+      if (save.rpg) G.RPG.restore(save.rpg);
+      state.gold = (save.rpg && save.rpg.money) || save.gold || G.RPG.money;
       state.player.place(0, 0, save.dir || 'down');
       state.player.x = save.x;
       state.player.y = save.y;
@@ -298,6 +304,16 @@
 
   // ---------------- 输入分发 ----------------
   function handleInput() {
+    if (mode === 'battle') { G.Battle.input(); return; }
+    if (mode === 'rpg') { G.Menu.input(); return; }
+    if (mode === 'panel') {
+      if (G.Input.take('menu') || G.Input.take('act')) hidePanel();
+      return;
+    }
+    if (G.Input.take('bag')) {
+      if (mode === 'play') { mode = 'rpg'; G.Menu.open('party'); }
+      return;
+    }
     if (G.Input.take('menu')) {
       if (mode === 'play') {
         if (UI.dialogOpen()) UI.closeDialogue();
@@ -350,6 +366,11 @@
     var door = state.player.update(dt, state.map, blocked, state.map.npcs);
     if (door) { enterDoor(door); return; }
 
+    if (state.player.tileKey() !== state.player._encKey) {
+      state.player._encKey = state.player.tileKey();
+      if (!blocked) checkEncounter();
+    }
+
     for (var i = 0; i < state.map.npcs.length; i++) {
       state.map.npcs[i].update(dt, state.map, state.player);
     }
@@ -384,6 +405,11 @@
 
   // ---------------- 渲染 ----------------
   function draw(dt) {
+    if (mode === 'battle') {
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      G.Battle.draw(ctx, vw, vh, state.time);
+      return;
+    }
     if (!state.map || !state.player) {
       ctx.clearRect(0, 0, vw, vh);
       return;
@@ -411,6 +437,7 @@
     }
 
     m.drawWorld(ctx, rcx, rcy, vw, vh, chars, state.time);
+    if (m.drawOverlay) m.drawOverlay(ctx, rcx, rcy, vw, vh);
 
     // 室内不跟着天色变暗，改用暖光常亮的屋子氛围
     var indoor = state.mapId !== 'world';
@@ -426,6 +453,192 @@
     m.drawLights(ctx, rcx, rcy, tn.glow);
     if (vig) ctx.drawImage(vig, 0, 0);
   }
+
+  // ---------------- 妖物玩法：遇敌 / 战后 / 面板 ----------------
+  function worldZoneAt(tx, ty) {
+    var z = window.WORLD.world.zones || [];
+    for (var i = 0; i < z.length; i++) {
+      var q = z[i];
+      if (tx >= q.x0 && tx <= q.x1 && ty >= q.y0 && ty <= q.y1) return q;
+    }
+    return null;
+  }
+
+  function checkEncounter() {
+    if (state.mapId !== 'world' || mode !== 'play') return;
+    var p = state.player;
+    var tx = Math.floor(p.x / TS), ty = Math.floor((p.y - 2) / TS);
+    if (state.map.matAt(tx, ty) !== 'grasstall') { p._steps = 0; return; }
+    if (!G.RPG.hasHealthy()) {
+      if (!p._warn) { p._warn = 1; UI.toast('还没有能上阵的妖物，先去云溪观找柳青禾', 2400); }
+      return;
+    }
+    p._steps = (p._steps || 0) + 1;
+    if (p._steps < 2 || Math.random() > 0.16) return;
+    p._steps = 0;
+    var mon = G.RPG.roll(worldZoneAt(tx, ty));
+    if (!mon) return;
+    mode = 'battle';
+    UI.setHint('');
+    G.Battle.enter(mon, { bg: 'meadow' });
+  }
+
+  function afterBattle(result) {
+    mode = 'play';
+    UI.hud(true);
+    if (result === 'lose') {
+      G.RPG.healAll();
+      G.Game.addGold(-Math.floor(G.RPG.money * 0.1));
+      state.mapId = 'house1';
+      state.map = getMap('house1');
+      var sp = (window.WORLD.interiors.house1.spawn) || { x: 6, y: 5 };
+      state.player.place(sp.x, sp.y, 'down');
+      camX = state.player.x - vw / 2; camY = state.player.y - vh / 2;
+      UI.toast('醒来时，你躺在自家偏房里', 2600);
+    }
+    saveGame(true);
+  }
+
+  function panelEl() {
+    var p = document.getElementById('panel');
+    if (!p) {
+      p = document.createElement('div');
+      p.id = 'panel';
+      p.className = 'screen hidden';
+      p.innerHTML = '<div class="panel-box" id="panel-box"></div>';
+      document.body.appendChild(p);
+    }
+    return p;
+  }
+  function showPanel(html) {
+    panelEl().querySelector('#panel-box').innerHTML = html;
+    panelEl().classList.remove('hidden');
+    mode = 'panel';
+    UI.setHint('');
+    UI.hud(false);
+  }
+  function hidePanel() {
+    var p = document.getElementById('panel');
+    if (p) p.classList.add('hidden');
+    mode = 'play';
+    UI.hud(true);
+  }
+
+  function openStarter() {
+    var cards = G.RPG.STARTERS.map(function (n, i) {
+      var d = G.RPG.DEXBY[n] || {};
+      return '<button class="pickcard" data-starter="' + n + '">' +
+        '<img src="assets/beasts/' + d.no + '_icon.png" alt="">' +
+        '<b>' + n + '</b><em>' + (d.species || '') + '</em>' +
+        '<span>' + (d.type || '') + '系 · ' + (d.trait || '') + '</span></button>';
+    }).join('');
+    showPanel('<div class="pick-head">柳青禾摊开三枚玉牌<small>三只幼妖各自抬头，等你伸手</small></div>' +
+      '<div class="pick-row">' + cards + '</div>' +
+      '<div class="pick-foot">选一只带你上路　（Esc 稍后再选）</div>');
+  }
+
+  var SHOP = [['素符', 200], ['赤符', 700], ['灵砂', 300], ['灵膏', 800]];
+
+  function openShop() {
+    var rows = SHOP.map(function (s, i) {
+      var have = G.RPG.count(s[0]);
+      var it = G.RPG.ITEM[s[0]] || {};
+      return '<button class="shoprow" data-buy="' + s[0] + '">' +
+        '<b>' + s[0] + '</b><em>' + (it.effect || '') + '</em>' +
+        '<span class="coin">' + s[1] + ' 灵铢</span><span class="own">存 ' + have + '</span></button>';
+    }).join('');
+    showPanel('<div class="pick-head">符店 · 老掌柜<small>灵铢 ' + G.RPG.money + '</small></div>' +
+      '<div class="shop-list">' + rows + '</div>' +
+      '<div class="pick-foot">点一件买下　（Esc 离开）</div>');
+  }
+
+  function talkLiu() {
+    if (!G.RPG.flags.starter) { openStarter(); return; }
+    if (!G.RPG.hasHealthy()) {
+      showPanel('<div class="pick-head">柳青禾<small>观里的香还燃着</small></div>' +
+        '<div class="pick-row one"><button class="pickcard" data-heal="1"><b>替我照看它们</b><em>把队伍交给观中弟子调养</em></button></div>' +
+        '<div class="pick-foot">Esc 离开</div>');
+      return;
+    }
+    UI.openDialogue('柳青禾', ['妖物认主，靠的不是力气，是它愿意回头看你一眼。',
+      '往镇外的深草里走，那儿的野妖性子最烈，也最容易收。']);
+  }
+
+  function momTalk() {
+    G.RPG.healAll();
+    UI.openDialogue('母亲', ['回来啦？灶上还温着汤。',
+      '妖物也累了，让它们在檐下歇一歇吧。（队伍已恢复）']);
+    UI.toast('队伍全部恢复', 1800);
+  }
+
+  G.Game = {
+    setMode: function (m) { mode = m; },
+    save: function () { saveGame(false); },
+    toTitle: backToTitle,
+    addGold: function (n) {
+      G.RPG.money = Math.max(0, G.RPG.money + n);
+      state.gold = G.RPG.money;
+      UI.setGold(state.gold);
+    },
+    clockText: function () {
+      var h = Math.floor(state.minutes / 60), mi = Math.floor(state.minutes % 60);
+      return '第 ' + state.day + ' 日 ' + (h < 10 ? '0' : '') + h + ':' + (mi < 10 ? '0' : '') + mi;
+    },
+    loadFromSave: function () {
+      var s = G.loadJSON(SAVE_KEY);
+      if (!s) { UI.toast('还没有存档'); return; }
+      startGame(s.look || G.defaultLook(), s);
+    },
+    afterBattle: afterBattle,
+    panel: function (kind) { if (kind === 'shop') openShop(); else openStarter(); },
+    rt: function () {
+      var tx = state.player ? Math.floor(state.player.x / TS) : -1;
+      var ty = state.player ? Math.floor((state.player.y - 2) / TS) : -1;
+      return {
+        mode: mode,
+        tx: tx, ty: ty,
+        mat: state.map ? state.map.matAt(tx, ty) : '-',
+        steps: state.player ? (state.player._steps || 0) : 0
+      };
+    },
+    tp: function (tx, ty) {
+      if (!state.player) return;
+      state.player.place(tx, ty, state.player.dir);
+      state.player._encKey = state.player.tileKey();
+      camX = state.player.x - vw / 2; camY = state.player.y - vh / 2;
+    }
+  };
+
+  document.addEventListener('click', function (e) {
+    if (mode !== 'panel') return;
+    var t = e.target;
+    var b = t.closest ? t.closest('[data-starter],[data-buy],[data-heal],[data-leave]') : null;
+    if (!b) return;
+    if (b.dataset.starter) {
+      var nm = b.dataset.starter;
+      G.RPG.party.push(G.RPG.mkMon(nm, 5));
+      G.RPG.flags.starter = 1;
+      G.RPG.seeMon(nm);
+      hidePanel();
+      UI.openDialogue('柳青禾', [nm + ' 抬头嗅了嗅你的手，然后跟上了。',
+        '去吧。草丛里按空格，符箓能封的，别硬打。']);
+      saveGame(true);
+      return;
+    }
+    if (b.dataset.buy) {
+      var n = b.dataset.buy;
+      var price = 0;
+      for (var i = 0; i < SHOP.length; i++) if (SHOP[i][0] === n) price = SHOP[i][1];
+      if (G.RPG.money < price) { UI.toast('灵铢不够'); return; }
+      G.Game.addGold(-price);
+      G.RPG.addItem(n, 1);
+      UI.toast('买下 ' + n, 1200);
+      openShop();
+      return;
+    }
+    if (b.dataset.heal) { G.RPG.healAll(); hidePanel(); UI.toast('队伍全部恢复', 1600); return; }
+    if (b.dataset.leave) hidePanel();
+  });
 
   // ---------------- 主循环 ----------------
   function loop(now) {
